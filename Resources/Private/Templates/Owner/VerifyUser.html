@@ -1,0 +1,127 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:asset.css identifier="singleListingView"
+                 href="EXT:jaapp_site_package/Resources/Public/Css/pages/SingleListing/single-listing-final.css" />
+    <f:asset.css identifier="accountVerification"
+                 href="EXT:jaapp_site_package/Resources/Public/Css/pages/AccountVerification/account-verification-final.css" />
+
+    <div class="container">
+        <div class="get-approved-main-container my-3">
+            <main class="approval-main">
+                <h2 class="text-center">{jsp:translate(key: 'verifyYourAccount')}</h2>
+
+                <f:if condition="{user.accountVerificationStatus} == 'verified'">
+                    <f:then>
+                        <p class="fs-6">{jsp:translate(key: 'accountAlreadyVerified')}.</p>
+                        <p class="fs-6">
+                            {jsp:translate(key: 'click')}
+                            <a href="{f:uri.page(pageUid: 1)}" class="link-hover re-upload-link">
+                                {jsp:translate(key: 'here')}
+                            </a>
+                            {jsp:translate(key: 'toFindACarToRent')}</p>
+                    </f:then>
+                    <f:else if="{user.accountVerificationStatus} == 'in_progress'">
+                        <p class="fs-6">{jsp:translate(key: 'dataAlreadySubmitted')}.</p>
+                        <p class="fs-6">{jsp:translate(key: 'finalDecisionViaSMS')}.</p>
+                    </f:else>
+                    <f:else>
+                        <div id="accountApprovalSteps">
+                            <div class="intro">
+                                <div>
+                                    {jsp:translate(key: 'accountVerificationReason')}
+                                </div>
+                                <div class="span-gap">
+                                    {jsp:translate(key: 'threeStepsToGetApproved')}
+                                </div>
+                            </div>
+                            <ol type="1" start="1" class="approval-process mx-auto">
+                                <li class="approval-process_steps step">
+                                    <span>{jsp:translate(key: 'addProfilePicture')}</span>
+                                </li>
+                                <li class="approval-process_steps step">
+                                    <span>{jsp:translate(key: 'uploadIdentificationDocuments')}</span>
+                                </li>
+                                <li class="approval-process_steps step">
+                                    <span>{jsp:translate(key: 'reviewAndSubmit')}</span>
+                                </li>
+                            </ol>
+                            <div class="primary-btn begin-approval mx-auto" data-bs-toggle="modal" data-bs-target="#idCheck1">
+                                {jsp:translate(key: 'getStarted')}
+                            </div>
+                        </div>
+
+                        <div id="dataSubmittedForVerification" class="d-none text-center">
+                            <p class="fs-6">{jsp:translate(key: 'dataAlreadySubmitted')}.</p>
+                            <p class="fs-6">{jsp:translate(key: 'finalDecisionViaSMS')}.</p>
+                        </div>
+                    </f:else>
+                </f:if>
+            </main>
+        </div>
+    </div>
+
+    <!-- Identity check 1 modal -->
+    <div class="modal" id="idCheck1">
+        <div class="modal-dialog modal-fullscreen-sm-down" id="idCheck1Dialog">
+            <div class="modal-content" id="idCheck1Content">
+                <div class="modal-header id-check-header" id="idCheck1Header">
+                    <div class="id-check-header step-header"> {jsp:translate(key: 'step')} 1 </div>
+                    <div class="id-check-header step-header"> {jsp:translate(key: 'step')} 2 </div>
+                    <div class="id-check-header step-header"> {jsp:translate(key: 'step')} 3 </div>
+                </div>
+                <div class="modal-body" id="idCheck1Body">
+                    <form id="verify-form" action="" method="post" enctype="multipart/form-data">
+                        <f:render partial="AccountVerification/StepOne" arguments="{_all}" />
+                        <f:render partial="AccountVerification/StepTwo" arguments="{_all}" />
+                        <f:render partial="AccountVerification/StepThree" arguments="{_all}" />
+                    </form>
+                </div>
+                <div class="modal-footer id-check-footer" id="idCheck1Footer">
+                    <div class="back-btn cancel-process cursor-pointer" data-bs-dismiss="modal">
+                            <span>
+                                <img src="{settings.iconsDirectory}/arrow-left.svg" alt="icon" />
+                                <a class="link-hover" href="#">{jsp:translate(key: 'cancel')}</a>
+                            </span>
+                    </div>
+
+                    <div class="back-btn cursor-pointer" id="prevBtn" onclick="nextPrev(-1)">
+                        <span>
+                            <img src="{settings.iconsDirectory}/arrow-left.svg" alt="icon" />
+                            <a class="link-hover">{jsp:translate(key: 'previous')}</a>
+                        </span>
+                    </div>
+
+                    <button type="button" class="primary-btn nextButton-0 c-btn" id="nextBtn" onclick="nextPrev(1)">
+                        {jsp:translate(key: 'continue')}
+                    </button>
+
+                    <button type="button" class="primary-btn c-btn d-none" id="submitBtn"
+                            data-bs-target="#dataSubmittedModal" data-bs-toggle="modal">
+                        {jsp:translate(key: 'submit')}
+                    </button>
+
+                    <div class="d-none hiddenData">
+                        <span id="continueText">{jsp:translate(key: 'continue')}</span>
+                        <span id="submitText">{jsp:translate(key: 'submit')}</span>
+                        <span id="previousText">{jsp:translate(key: 'previous')}</span>
+                        <input type="hidden"
+                               value="{f:uri.action(action: 'verify', controller: 'Owner')}"
+                               id="verifyAjaxUrl"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <f:render partial="AccountVerification/DataSubmittedModal" arguments="{_all}" />
+
+    <f:asset.script identifier="multi-steps" src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/VerifyAccount/multiSteps.js" />
+    <f:asset.script identifier="profilePicUpload" src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/VerifyAccount/profilePhotoUpload.min.js" />
+    <f:asset.script identifier="id-document-upload" src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/VerifyAccount/idDocumentUpload.min.js" />
+    <f:asset.script identifier="form-comlete" src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/VerifyAccount/formSubmit.min.js" />
+</f:section>

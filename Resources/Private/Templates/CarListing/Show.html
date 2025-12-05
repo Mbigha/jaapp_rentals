@@ -1,0 +1,539 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:form.validationResults>
+        <f:if condition="{validationResults.flattenedErrors}">
+            <f:debug>{validationResults.flattenedErrors}</f:debug>
+        </f:if>
+    </f:form.validationResults>
+
+    <f:asset.css identifier="slickSliderCss" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.css" />
+    <f:asset.css identifier="slickSliderThemeCss" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.min.css" />
+    <f:asset.css identifier="timepickerCss"
+                 href="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.css" />
+    <f:asset.css identifier="singleListingView"
+                 href="EXT:jaapp_site_package/Resources/Public/Css/pages/SingleListing/single-listing-final.css" />
+
+    <f:variable name="maxRatingValue">5</f:variable>
+    <f:variable name="toUser" value="{listing.owner}" />
+    <div class="single-main-container placeholder-glow listing-detail">
+        <div id="listing-detail-section-nav" class="w-100 py-1">
+            <div class="">
+                <header>
+                    <div class="single-nav single-section-nav p-0">
+                        <div class="container d-flex justify-content-between">
+                            <div class="back-button-container">
+                                <i class="fas fa-chevron-left"></i>
+                                <a href="#" onclick="history.back()" class="back-button text-black text-decoration-none link-hover ms-1"
+                                   title="{jsp:translate(key: 'back')}">
+                                    {jsp:translate(key: 'back')}
+                                </a>
+                            </div>
+                            <ul class="scroll-nav" id="scroll-NavBar">
+                                <li class="scroll__item">
+                                    <a class="scroll__item-link active" id="link_jump_to_pictures" href="#jump_to_pictures">
+                                        {jsp:translate(key: 'photos')}
+                                    </a>
+                                </li>
+                                <li class="scroll__item">
+                                    <a class="scroll__item-link" href="#jump_to_overview" id="link_jump_to_overview">
+                                        {jsp:translate(key: 'overview')}
+                                    </a>
+                                </li>
+                                <li class="scroll__item">
+                                    <a class="scroll__item-link" href="#jump_to_amenities" id="link_jump_to_amenities">
+                                        {jsp:translate(key: 'amenities')}
+                                    </a>
+                                </li>
+                                <li class="scroll__item">
+                                    <a class="scroll__item-link text-capitalize" href="#jump_to_reviews" id="link_jump_to_reviews">
+                                        {jsp:translate(key: 'reviews')}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </div>
+        <main>
+            <div class="position-relative mb-2 slider-container" id="jump_to_pictures">
+                <div class="pictureSlider">
+                    <f:for each="{listing.pictures}" as="picture">
+                        <div class="position-relative">
+                            <div class="blurred pictureSlider-img"
+                                 style="background-image: url({f:uri.image(image: '{picture}')})"></div>
+                            <div class="unblurred rounded pictureSlider-img"
+                                 style="background-image: url({f:uri.image(image: '{picture}')})"></div>
+                        </div>
+                    </f:for>
+                </div>
+
+                <div class="image-counter small">
+                    <span class="current-image">
+                        <span class="current-slide">1</span>
+                        <span> / </span>
+                        <span class="total-image-count">10</span>
+                    </span>
+                </div>
+            </div>
+            <div class="container listing-search-details-content">
+                <div class="single-card-top mx-0 my-2">
+                    <span class="card-heading fs-4">
+                        {listing.make} {listing.model} {listing.year}
+                    </span>
+                    <f:if condition="{listing.ratingValue}">
+                        <div class="listing-rating">
+                            <i class="fas fa-star star icon"></i>
+                            <span class="listing-rating-text">{listing.ratingValue}</span>
+                        </div>
+                    </f:if>
+                </div>
+                <div class="activity-counter">
+                    <f:if condition="{listing.numberOfTrips}">
+                        <div class="trips-count ps-0 pe-2">
+                            <div>
+                                {listing.numberOfTrips}
+                                <f:render partial="CarListing/SingularPlural"
+                                          arguments="{items: listing.numberOfTrips, key: 'rental'}" />
+                            </div>
+                            <a tabindex="0"
+                               class="info-popover"
+                               role="button"
+                               data-bs-toggle="popover"
+                               data-bs-trigger="focus"
+                               data-bs-content="{jsp:translate(key: 'rentalsInfo')}">
+                                <img
+                                    class="info-icon"
+                                    src="{settings.iconsDirectory}/info-icon.svg"
+                                    alt="icon"
+                                    aria-label="click the icon to find out more"
+                                />
+                            </a>
+                        </div>
+                    </f:if>
+                    <f:if condition="{totalReviews}">
+                        <div class="reviews-count ps-0">
+                            <div>
+                                {totalReviews}
+                                <f:render partial="CarListing/SingularPlural"
+                                          arguments="{items: totalReviews, key: 'review'}" />
+                            </div>
+                            <a tabindex="0"
+                               class="info-popover"
+                               role="button"
+                               data-bs-toggle="popover"
+                               data-bs-trigger="focus"
+                               data-bs-content="{jsp:translate(key: 'reviewsInfo')}">
+                                <img class="info-icon"
+                                     src="{settings.iconsDirectory}/info-icon.svg"
+                                     alt="icon"
+                                     aria-label="click the icon to find out more"
+                                />
+                            </a>
+                        </div>
+                    </f:if>
+                </div>
+                <!-- show location details - not exact locations -->
+                <div class="location-container px-0">
+                    <h3>{jsp:translate(key: 'pickupAndReturnLocation')}</h3>
+                    <div class="primary-location">
+                        <div class="primary-location-text">
+                            <img
+                                class="map-location-dot"
+                                src="{settings.iconsDirectory}/map-location-dot.svg"
+                                alt="icon"
+                            />
+                            <div class="listing-location">
+                                <h4 class="mb-1">
+                                    {jsp:translate(key: 'around')}
+                                    {v:format.replace(substring: ', Cameroon', content: listing.address, replacement: '')}
+                                </h4>
+                                <span>{jsp:translate(key: 'receiveExactLocationAfterBooking')}</span>
+                            </div>
+                        </div>
+                        <div class="single-location-pin">
+                            <div id="carMapLocation" class="my-2"></div>
+                        </div>
+                        <div id="jump_to_overview">
+                            <div class="adjust-dates mt-3 mx-0">
+                                <div class="adjust-dates-heading fs-6">
+                                    <span class="days-count trip-days-count">{numberOfDays}</span>
+                                    <span class="dayString">
+                                        <f:render partial="CarListing/SingularPlural"
+                                                  arguments="{items: numberOfDays, key: 'day'}" />
+                                    </span>
+                                    <span>{jsp:translate(key: 'trip')}</span>
+                                </div>
+                                <!--adjust dates and times-->
+                                <form class="edit-search-form dates-edit-form">
+                                    <h3>{jsp:translate(key: 'adjustDates')}</h3>
+                                    <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: listing)}">
+                                        <f:then>
+                                            <span class="text-danger mt-2 d-inline-block small">
+                                                <f:format.raw>{jsp:translate(key: 'cannotBookOwnVehicle')}</f:format.raw>
+                                            </span>
+                                        </f:then>
+                                        <f:else>
+                                            <span id="listingNotAvailableMessage"
+                                                  class="text-danger d-none small mt-2 d-inline-block lh-base">
+                                                <f:format.raw value="{jsp:translate(key: 'listingNotAvailableMessage')}" />
+                                            </span>
+                                        </f:else>
+                                    </f:if>
+                                    <fieldset>
+                                        <div class="pickup-details">
+                                            <div class="input-container">
+                                                <label for="pickupDate">{f:translate(key: 'pickupDateAndTime')}</label>
+                                                <input
+                                                    class="form-control reset-height pickupDate datepickerToday pickupDate not-rounded-end"
+                                                    id="pickupDate"
+                                                    value="{pickupDropoffDatesAndTime.pickupDate}"
+                                                    readonly="readonly"
+                                                />
+                                                <img
+                                                    src="{settings.iconsDirectory}/calendar-icon.svg"
+                                                    alt="icons"
+                                                    class="re-icon"
+                                                />
+                                                <input type="hidden" id="presetPickupDate"
+                                                       value="{pickupDropoffDatesAndTime.pickupDate}" />
+                                            </div>
+                                            <div class="input-container">
+                                                <label for="pickupTime"></label>
+                                                <input
+                                                    class="form-control ed-se-input reset-height timepicker pickup-time not-rounded-start"
+                                                    id="pickupTime"
+                                                    readonly="readonly"
+                                                    value="{pickupDropoffDatesAndTime.pickupTime}"
+                                                />
+                                                <img
+                                                    src="{settings.iconsDirectory}/time-icon.svg"
+                                                    alt="icons"
+                                                    class="re-icon"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div class="dropoff-details">
+                                            <div class="input-container">
+                                                <label for="dropoffDate">{f:translate(key: 'returnDateAndTime')}</label>
+                                                <input
+                                                    class="form-control ed-se-input reset-height datepickerTomorrow
+                                                        returnDate dropoffDate not-rounded-end dropoffDate"
+                                                    readonly="readonly"
+                                                    id="dropoffDate"
+                                                    value="{pickupDropoffDatesAndTime.dropoffDate}"
+                                                />
+                                                <img
+                                                    src="{settings.iconsDirectory}/calendar-icon.svg"
+                                                    alt="icons"
+                                                    class="re-icon"
+                                                />
+                                                <input type="hidden" id="presetDroppoffDate"
+                                                       value="{pickupDropoffDatesAndTime.dropoffDate}" />
+                                            </div>
+                                            <div class="input-container">
+                                                <label for="dropoffTime"></label>
+                                                <input
+                                                    class="form-control ed-se-input reset-height timepicker dropoff-time not-rounded-start"
+                                                    id="dropoffTime"
+                                                    readonly="readonly"
+                                                    value="{pickupDropoffDatesAndTime.dropoffTime}"
+                                                />
+                                                <img
+                                                    src="{settings.iconsDirectory}/time-icon.svg"
+                                                    alt="icons"
+                                                    class="re-icon"
+                                                />
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="single-middle w-100">
+                    <div>
+                        <div class="host-details">
+                            <div>
+                                <h3>{jsp:translate(key: 'hostedBy')}</h3>
+                                <f:variable name="owner" value="{listing.owner}" />
+                                <div class="single-host-details">
+                                    <img
+                                        class="profile-photo-host"
+                                        src="{f:uri.image(image: owner.image.0)}"
+                                        alt="picture"
+                                    />
+                                    <div class="host-info">
+                                        <div class="host-name">{owner.verifiedFirstName} {owner.verifiedLastName}</div>
+                                        <div class="joined-on small">
+                                            {jsp:translate(key: 'hostSince')}
+                                            <span class="host-signup">
+                                                <f:format.date format="%B %Y">{owner.crdate}</f:format.date>
+                                            </span>
+                                        </div>
+                                        <div class="total-ratings-host">
+                                            <f:if condition="{jr:getOwnerRating(listings: listing.owner.carListings)} > 0">
+                                                <div class="listing-rating">
+                                                    <i class="fas fa-star star icon text-secondary"></i>
+                                                    <span>{jr:getOwnerRating(listings: listing.owner.carListings)}</span>
+                                                </div>
+                                                <div class="total-reviews-host small">
+                                                    <span>
+                                                        (
+                                                            <span class="total-reviews">
+                                                                {totalHostReviews}
+                                                                <span class="text-capitalize">
+                                                                    <f:render partial="CarListing/SingularPlural"
+                                                                              arguments="{items: totalHostReviews, key: 'review'}" />
+                                                                </span>
+                                                            </span>)
+                                                    </span>
+                                                </div>
+                                            </f:if>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="message-host-btn secondary-btn">
+                                <a class="d-block" href="tel:+{owner.username}">
+                                    <span class="text-capitalize">{jsp:translate(key: 'call')} </span>
+                                    <span class="host-name">{owner.verifiedFirstName}: +{owner.username}</span>
+                                </a>
+                            </div>
+                            <f:comment>
+                                <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: listing)}">
+                                    <f:else>
+                                        <f:if condition="{jr:booking.userLoggedInAndIsVerified()}">
+                                            <f:then>
+                                                <div class="message-host-btn secondary-btn">
+                                                    <a class="message-host-link"
+                                                       href="#"
+                                                       data-bs-toggle="modal"
+                                                       data-bs-target="#messageHostModal"></a>
+                                                    <span class="text-capitalize">{jsp:translate(key: 'message')} </span>
+                                                    <span class="host-name">{owner.verifiedFirstName}</span>
+                                                </div>
+                                            </f:then>
+                                            <f:else>
+                                                <div class="message-host-btn secondary-btn">
+                                                    <f:link.page class="d-block" pageUid="{settings.bookingConfirmationPage}">
+                                                        <span class="text-capitalize">{jsp:translate(key: 'message')} </span>
+                                                        <span class="host-name">{owner.verifiedFirstName}</span>
+                                                    </f:link.page>
+                                                </div>
+                                            </f:else>
+                                        </f:if>
+                                    </f:else>
+                                </f:if>
+                            </f:comment>
+                        </div>
+
+                        <!-- conditions the guest must meet and respect during the rental like age requirements-->
+                        <div id="jump_to_amenities">
+                            <div>
+                                <f:if condition="{f:count(subject: listing.rentalConditions)} > 0">
+                                    <div class="rental-conditions">
+                                        <h3>{jsp:translate(key: 'rentalRulesAndConditions')}</h3>
+                                        <ul class="conditions">
+                                            <f:for each="{listing.rentalConditions}" as="condition">
+                                                <li class="conditions__item">
+                                                    <img
+                                                        src="{condition.icon.originalResource.publicUrl}"
+                                                        alt="icon"
+                                                        aria-disabled="true"
+                                                    />
+                                                    {condition.name}
+                                                </li>
+                                            </f:for>
+                                        </ul>
+                                        <f:if condition="{listing.additionalRentalRules}">
+                                            <div class="rules readmore">
+                                                <div class="host-rules-text item-list">
+                                                    {listing.additionalRentalRules -> f:format.raw()}
+                                                </div>
+                                                <div class="readmore-link d-flex align-items-center">
+                                                    <i class="fas fa-plus add-icon"></i>
+                                                    <span class="readmore-link__text">{jsp:translate(key: 'viewMore')}</span>
+                                                </div>
+                                            </div>
+                                        </f:if>
+                                    </div>
+                                </f:if>
+
+                                <!-- includes the general amenities of the car/details like transmission, number of seats, colour etc.-->
+                                <div class="vehicle-description height-reset">
+                                    <h3>{jsp:translate(key: 'vehicleDescription')}</h3>
+                                    <ul class="vehicle-amenities mt-0">
+                                        <li class="amenities">
+                                            <img src="{settings.iconsDirectory}/gear-icon.png" alt="icon" /><span
+                                            class="trasmission">{listing.transmission}</span>
+                                        </li>
+                                        <li class="amenities">
+                                            <img src="{settings.iconsDirectory}/fuel-pump.svg" alt="icon" />
+                                            {listing.fuelType}
+                                        </li>
+                                        <li class="amenities">
+                                            <img src="{settings.iconsDirectory}/car-seat.svg" alt="icon" />
+                                            <span class="number-of-seats">{listing.numberOfSeats}</span>
+                                            <span>{jsp:translate(key: 'seats')}</span>
+                                        </li>
+                                        <li class="amenities">
+                                            <span class="colour-box" style="background-color: {listing.color.code};"></span>
+                                            <span class="vehicle-colour">{listing.color.name}</span>
+                                        </li>
+                                        <f:if condition="{listing.instantBooking}">
+                                            <li class="amenities">
+                                                <img src="{settings.iconsDirectory}/bolt-solid.svg"
+                                                     class="fa-icon" />
+                                                <span>{jsp:translate(key: 'instantBooking')}</span>
+                                            </li>
+                                        </f:if>
+                                    </ul>
+                                    <!-- includes brief description of the vehicle, submitted by the host in the listing process-->
+                                    <f:if condition="{listing.carDescription}">
+                                        <div class="readmore">
+                                            <div class="guest-review-text pb-0">
+                                                {listing.carDescription -> f:format.raw()}
+                                            </div>
+                                            <div class="readmore-link d-flex align-items-center">
+                                                <i class="fas fa-plus add-icon"></i>
+                                                <span class="readmore-link__text">{jsp:translate(key: 'viewMore')}</span>
+                                            </div>
+                                        </div>
+                                    </f:if>
+                                </div>
+
+                                <!-- includes the features the listing has to offer-->
+                                <div class="vehicle-features-container readmore height-reset">
+                                    <h3>{jsp:translate(key: 'vehicleFeatures')}</h3>
+                                    <ul class="vehicle-features">
+                                        <f:for each="{listing.features}" as="feature">
+                                            <li class="btn vehicle-filter-item" data-id="{feature.id}">
+                                                <f:image
+                                                    image="{feature.icon}"
+                                                    alt="vehicle icon"
+                                                    class="veh-icon"
+                                                />
+                                                <span class="vehicle-type-title">{feature.name}</span>
+                                            </li>
+                                        </f:for>
+                                    </ul>
+                                    <f:if condition="{f:count(subject: listing.features)} > 4">
+                                        <div class="readmore-link d-flex align-items-center">
+                                            <i class="fas fa-plus add-icon"></i>
+                                            <span class="readmore-link__text">{jsp:translate(key: 'viewMore')}</span>
+                                        </div>
+                                    </f:if>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ratings and reviews includes the reviews for this specific listing and contirbutes to the hosts overall review-->
+                        <f:render partial="CarListing/Reviews" arguments="{_all}" />
+                    </div>
+                    <f:render partial="CarListing/SearchDetailsLargeDevices" arguments="{_all}" />
+                </div>
+            </div>
+
+            <!-- rental details summarizes the cost and duration fo the booking-->
+            <div class="rental-details-container border">
+                <div class="booking-details">
+                    <div class="rental-duration">
+                        {jsp:translate(key: 'duration')}:
+                        <span class="trip-days-count">{numberOfDays}</span>
+                        <span class="dayString">
+                            <f:render partial="CarListing/SingularPlural"
+                                      arguments="{items: numberOfDays, key: 'day'}" />
+                        </span>
+                    </div>
+                    <div class="total-rental-cost">
+                        {jsp:translate(key: 'total')}:
+                        <span class="currency">FCFA</span>
+                        <span class="amount amountFormat trip-amount">{totalAmount}</span>
+                    </div>
+                </div>
+                <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: listing)}">
+                    <f:else>
+                        <f:if condition="{jr:booking.userLoggedInAndIsVerified()}">
+                            <f:then>
+                                <div class="continue-btn primary-btn bookBtn {f:if(condition: listingAvailability, else: 'd-none')}">
+                                    <a href="#"
+                                       class="complete-booking__link"
+                                       data-bs-toggle="modal"
+                                       data-bs-target="#bokingConfirmationModal"
+                                    ></a>
+                                    <span>{jsp:translate(key: 'continue')}</span>
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <div class="continue-btn primary-btn bookBtn">
+                                    <f:link.page pageUid="{settings.bookingConfirmationPage}">
+                                        <span>{jsp:translate(key: 'continue')}</span>
+                                    </f:link.page>
+                                </div>
+                            </f:else>
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </div>
+        </main>
+
+        <div id="hiddenFields">
+            <input type="hidden" id="listingDetailPage" />
+            <span class="d-none" id="viewMoreText">{jsp:translate(key: 'viewMore')}</span>
+            <span class="d-none" id="viewLessText">{jsp:translate(key: 'viewLess')}</span>
+            <span class="d-none" id="dayText">{jsp:translate(key: 'day')}</span>
+            <span class="d-none" id="dayTextPlural">{jsp:translate(key: 'days')}</span>
+            <f:form.hidden id="presetPickupTime" value="{pickupDropoffDatesAndTime.pickupTime}" />
+            <f:form.hidden id="presetDroppoffTime" value="{pickupDropoffDatesAndTime.dropoffTime}" />
+            <input type="hidden" value="{listing.uid}" id="listingId" />
+            <input type="hidden" value="{listing.lattitude}" id="latitude" />
+            <input type="hidden" value="{listing.longitude}" id="longitude" />
+            <input type="hidden" value="{listing.pricePerDay}" id="pricePerDay" />
+            <input type="hidden" value="{toUser.uid}" id="toUserId" />
+            <input type="hidden" class="prevConvoId" value="{conversationData.conversation.uid}" id="conversationId" />
+            <input
+                type="hidden"
+                id="confirmBookingUrl"
+                value="{f:uri.action(action: 'confirmBooking', controller: 'Booking', pluginName: 'Rentals', pageType: 5050)}">
+            <input
+                type="hidden"
+                id="checkListingAvailabilityUrl"
+                value="{f:uri.action(action: 'checkListingAvailability', controller: 'CarListing', pluginName: 'Rentals', pageType: 5050, pageUid: '{settings.listingDetailPageId}')}">
+            <input
+                type="hidden"
+                id="createMessageUrl"
+                value="{f:uri.action(action: 'createMessage', controller: 'Conversation', pluginName: 'Conversations', pageType: 5080)}">
+        </div>
+    </div>
+
+    <!-- Booking confirmation modal -->
+    <f:render partial="CarListing/BookingConfirmationModal" arguments="{_all}" />
+
+    <!-- booking successful modal -->
+    <f:render partial="CarListing/BookingSuccessfulModal" arguments="{_all}" />
+
+    <!-- Messaging host modal-->
+    <f:render partial="CarListing/MessagingModal" arguments="{_all}" />
+
+    <f:asset.script identifier="slickSliderJs" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" />
+    <f:asset.script identifier="timepicker"
+                    src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js" />
+    <f:asset.script identifier="listingDetailHandler"
+                    type="module"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/Listing/listingDetailHandler.min.js" />
+    <f:asset.script identifier="googleMaps"
+                    async="false"
+                    defer="true"
+                    src="https://maps.googleapis.com/maps/api/js?key={settings.mapsApiKey}&libraries=localContext&libraries=localContext&v=beta&callback=initMap" />
+</f:section>
+</html>

@@ -1,0 +1,253 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:variable name="maxRatingValue">5</f:variable>
+
+    <f:asset.css identifier="timepickerCss"
+                 href="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.css" />
+    <f:asset.css identifier="select2Css" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+    <f:asset.css identifier="searchResultsCss"
+                 href="EXT:jaapp_site_package/Resources/Public/Css/pages/SearchResults/search-results-final.css" />
+
+    <div class="results-top" id="search-results">
+        <div class="edit-search">
+            <div class="initial-search-container">
+                <div class="edit-search-form-xs-sm">
+                    <input type="hidden" id="currentLocationSelected" value="0" />
+                    <a href="#"
+                        class="edit-search-link"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editSearchModal"
+                    ></a>
+                    <div>
+                        <span class="initial-search-location">
+                            {demand.location}
+                        </span>
+                    </div>
+                    <div class="initial-search-dates">
+                        <div class="initial-pickup-detials">
+                            <span class="initial-pickup-date">
+                                <span class="dayOfWeek">{demand.pickupDate -> f:format.date(format: 'D')}</span>
+                                <span class="date-separator">,</span>
+                            </span>
+                            <span class="initial-pickup-time">
+                                <span class="dayOfMonth">{demand.pickupDate -> f:format.date(format: 'd')}</span>
+                                <span class="month">{demand.pickupDate -> f:format.date(format: 'M')}</span>
+                                <span class="date-separator">.</span>
+                            </span>
+                        </div>
+                        <span
+                            class="material-symbols-sharp initial-search-dates-separator"
+                        >arrow_right_alt</span
+                        >
+                        <div class="initial-dropoff-details">
+									<span class="initial-dropoff-date">
+                                        <span class="dayOfWeek">{demand.returnDate -> f:format.date(format: 'D')}</span>
+                                        <span class="date-separator">,</span>
+                                    </span>
+                            <span class="initial-dropoff-time">
+                                <span class="dayOfMonth">{demand.returnDate -> f:format.date(format: 'd')}</span>
+                                <span class="month">{demand.returnDate -> f:format.date(format: 'M')}</span>
+                                <span class="date-separator">.</span></span>
+                        </div>
+                    </div>
+                </div>
+                <!--change to downward arrow and ass border left-->
+                <div
+                    class="expand-search-details primary-btn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editSearchModal"
+                >
+                    <span class="material-symbols-sharp">expand_more</span>
+                </div>
+            </div>
+            <f:form name="demand" object="{demand}"
+                  class="edit-search-form-md-lg listingSearchForm ajaxListingSearchForm">
+                <fieldset class="edit-search-fieldset">
+                    <div class="input-container" id="edit-location">
+                        <label>{f:translate(key: 'where')}</label>
+                        <f:form.textfield
+                            property="location"
+                            required="required"
+                            additionalAttributes="{autocomplete: 'off'}"
+                            class="form-control reset-height location searchFormField searchLocation"
+                            id="car-location"
+                            placeholder="Akwa, Douala"
+                        />
+                        <img
+                            src="{settings.iconsDirectory}/location-icon.svg"
+                            class="re-icon"
+                            alt="location icon"
+                        />
+                        <div class="locationSuggestions d-none">
+                            <ul>
+                                <li class="currentLocation locationSuggestions__suggestion"
+                                    data-value="{f:translate(id: 'listingSearchForm.yourCurrentLocation')}">
+                                    {f:translate(id: 'listingSearchForm.yourCurrentLocation')}
+                                </li>
+                            </ul>
+                            <ul class="locationSuggestions__googleMapsSuggestions"></ul>
+                            <ul class="locationSuggestions__nonGoogleMapsSuggestions"></ul>
+                        </div>
+                    </div>
+                    <div class="dt-container">
+                        <div class="pickup-details">
+                            <div class="input-container date-md-lg">
+                                <label>{f:translate(key: 'pickupDateAndTime')}</label>
+                                <f:form.textfield
+                                    class="form-control datepickerToday searchFormField pickupDate reset-height not-rounded-end"
+                                    additionalAttributes="{autocomplete: 'off', readonly: 'readonly'}"
+                                    property="pickupDate"
+                                />
+                                <img
+                                    src="{settings.iconsDirectory}/calendar-icon.svg"
+                                    alt="icons"
+                                    class="re-icon"
+                                />
+                            </div>
+                            <div class="input-container time-md-lg">
+                                <label></label>
+                                <f:form.textfield
+                                    class="form-control ed-se-input searchFormField timepicker pickup-time reset-height
+                                        editDropoffDate not-rounded-start"
+                                    additionalAttributes="{autocomplete: 'off', readonly: 'readonly'}"
+                                    property="pickupTime"
+                                />
+                                <img
+                                    src="{settings.iconsDirectory}/time-icon.svg"
+                                    alt="icons"
+                                    class="re-icon"
+                                />
+                            </div>
+                        </div>
+                        <div class="dropoff-details">
+                            <div class="input-container date-md-lg">
+                                <label for="dropOffDate">{f:translate(key: 'returnDateAndTime')}</label>
+                                <f:form.textfield
+                                    property="returnDate"
+                                    class="form-control ed-se-input datepickerTomorrow reset-height dropoffDate returnDate searchFormField"
+                                    additionalAttributes="{autocomplete: 'off', readonly: 'readonly'}"
+                                    id="dropOffDate"
+                                />
+                                <img
+                                    src="{settings.iconsDirectory}/calendar-icon.svg"
+                                    alt="icons"
+                                    class="re-icon"
+                                />
+                            </div>
+                            <div class="input-container time-md-lg">
+                                <label for="dropOffTime"></label>
+                                <f:form.textfield id="dropoffTime"
+                                                  class="searchFormField timepicker dropoff-time form-control ed-se-input reset-height not-rounded-start"
+                                                  additionalAttributes="{readonly: 'readonly'}"
+                                                  property="dropoffTime" />
+                                <img
+                                    src="{settings.iconsDirectory}/time-icon.svg"
+                                    alt="icons"
+                                    class="re-icon"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="edit-search-btn-containers">
+                        <f:comment>
+                            <f:form.button class="edit-search-btn primary-btn text-light-black">
+                                {f:translate(id: "search")}
+                            </f:form.button>
+                        </f:comment>
+                        <div class="filter-search-md-lg primary-btn" data-bs-toggle="modal" data-bs-target="#filterModal">
+                            <a
+                                href="#"
+                                class="filter-search-link"
+                                data-bs-toggle="modal"
+                                data-bs-target="#filterModal"
+                            ></a>
+                            <span class="filter-btn-text">{f:translate(key: 'filters')}</span>
+                            <span class="material-symbols-sharp">filter_list</span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="hiddenFields">
+                    <input type="hidden" id="errorModalHeader" value="{f:translate(key: 'error')}">
+                    <span class="warning location-error d-none">
+                        <f:translate id="locationError" />
+                    </span>
+                    <f:form.hidden id="selectedLongitude" property="longitude" />
+                    <f:form.hidden id="selectedLatitude" property="latitude" />
+                    <f:form.hidden id="count" value="{count}" />
+                    <f:form.hidden id="row" value="0" />
+                    <f:form.hidden id="numberOfItemsPerPage" value="{itemsPerPage}" />
+                    <f:form.hidden name="action" value="ajaxListingsSearchResult" />
+                    <f:form.hidden id="presetPickupDate" value="{demand.pickupDate}" />
+                    <f:form.hidden id="presetPickupTime" value="{demand.pickupTime}" />
+                    <f:form.hidden id="presetDroppoffDate" value="{demand.returnDate}" />
+                    <f:form.hidden id="presetDroppoffTime" value="{demand.dropoffTime}" />
+                    <f:form.hidden name="type" value="5050" />
+                    <f:form.hidden id="ajaxRequestUrl"
+                                   value="{f:uri.action(action: 'ajaxListingsSearchResult', pageType: 5050, noCacheHash: 1)}"/>
+                </div>
+            </f:form>
+        </div>
+
+        <!-- Filter button for mobile devices xs - s -->
+        <div class="filter-search primary-btn">
+            <a href="#"
+                class="filter-search-link"
+                data-bs-toggle="modal"
+                data-bs-target="#filterModal"
+            ></a>
+            <span class="filter-btn-text">{f:translate(key: 'filters')}</span>
+            <span class="material-symbols-sharp">filter_list</span>
+        </div>
+    </div>
+
+    <main class="result-middle" id="searchedListings">
+        <!-- end of edit search block -->
+        <f:if condition="{listings->f:count()} > 0">
+            <f:then>
+                <f:for each="{listings}" as="listing">
+                    <f:render partial="CarListing/SearchResultCarListing" arguments="{_all}" />
+                </f:for>
+            </f:then>
+            <f:else>
+                <f:render partial="CarListing/NoResults" />
+            </f:else>
+        </f:if>
+
+        <div class="col-lg-12">
+            <h3 id="loading" class="text-center d-none">{f:translate(key: 'loading')} .....</h3>
+        </div>
+        <div id="map" class="d-none"></div>
+
+        <div>
+            <input type="hidden" id="totalCount" value="{count}" />
+            <input type="hidden" id="offset" value="0" />
+            <input type="hidden" id="itemsPerPage" value="{itemsPerPage}" />
+        </div>
+    </main>
+
+    <!-- Filter form -->
+    <f:render partial="General/SearchResultsFilterModal" arguments="{_all}" />
+    <!-- edit search form -->
+    <f:render partial="General/EditSearchModal" arguments="{_all}" />
+
+
+    <f:asset.script identifier="googleMaps"
+                    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCsks3t3z5zq58GurGy1e90AtkxbAKktsA&libraries=places" />
+    <f:asset.script identifier="bootbox"
+                    src="https://cdnjs.cloudflare.com/ajax/libs/bootbox.js/5.5.2/bootbox.min.js" />
+    <f:asset.script identifier="timepicker"
+                    src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js" />
+    <f:asset.script identifier="select2Js" src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" />
+    <f:asset.script identifier="locationAutosuggestionProcessor"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/CarSearch/mapsLocationProcessing.min.js" />
+    <f:asset.script identifier="carSearchHandler"
+                    type="module"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/CarSearch/carSearchHandler.min.js" />
+    <f:asset.script identifier="ajaxFetchListings" src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/CarSearch/ajaxFetchDemandedListings.min.js" />
+</f:section>
+</html>

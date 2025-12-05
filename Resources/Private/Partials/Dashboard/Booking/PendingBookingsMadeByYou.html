@@ -1,0 +1,114 @@
+
+<f:for each="{pendingBookingsMadeByYou}" as="booking">
+    <div class="active-request pendingBooking booking pending-by-you" data-starttimestamp="{booking.startTimestamp}">
+        <div class="request-expiration-time d-none">{jsp:translate(key: 'timeLeft')}:
+            <span class="request-expiration-countdown">2:36:52</span>
+        </div>
+        <div class="active-request-details">
+            <div class="guest-profile">
+                <div class="profile-photo-request">
+                    <img class="profile-pic" src="{f:uri.image(image: booking.listing.pictures.0)}"/>
+                </div>
+                <div class="user-details">
+                    <div class="guest-name">
+                            <span class="username">
+                                <b>
+                                    {jr:listingFullName(listing: booking.listing)}
+                                </b>
+                            </span>
+                    </div>
+                    <f:if condition="{booking.listing.numberOfTrips} > 0">
+                        <div class="total-rentals">
+                            {booking.guest.numberOfRentals}
+                            <f:render partial="CarListing/SingularPlural"
+                                      arguments="{items: '{booking.listing.numberOfTrips}', key: 'rental'}" />
+                        </div>
+                    </f:if>
+                    <f:comment>
+                        <div class="guest-rating">
+                            <!-- This link will take the host to the guest's profile page where they can see the users detail and all the guest's reveiws - They can do that by clicking anywhere on the guest rating  -->
+                            <!-- <a href="#"></a> -->
+                            <div class="ratings">
+                                <f:if condition="{booking.guest.rating}">
+                                    <f:for each="{0:1, 1:2, 2:3, 3:4, 4:5}" as="ratingValue">
+                                        <f:if condition="{review.rating} >= {ratingValue}">
+                                            <f:then>
+                                                <img
+                                                    class="star"
+                                                    src="{settings.iconsDirectory}/star.svg"
+                                                    alt="ratings icon"
+                                                />
+                                            </f:then>
+                                        </f:if>
+                                    </f:for>
+                                </f:if>
+                                <span class="listing-rating-text">3.9</span>
+                            </div>
+                            <div class="listing-review-count">
+                                <span>(<span>19</span> <span>ratings</span>)</span>
+                            </div>
+                        </div>
+                    </f:comment>
+                </div>
+            </div>
+            <div class="request-details-container">
+                <div class="request-details">
+                    <div class="pick-up-date">
+                        <span class="title">{jsp:translate(key: 'pickupDate')}</span>
+                        <span>{jr:listing.modifyDateString(date: booking.startDate)}<b> | </b>{booking.startTime}</span>
+                    </div>
+                    <div class="drop-off">
+                        <span class="title">{jsp:translate(key: 'returnDate')}</span>
+                        <span>{jr:listing.modifyDateString(date: booking.endDate)}<b> | </b>{booking.endTime}</span>
+                    </div>
+                    <div class="rental-duration">
+                        <span class="title">{jsp:translate(key: 'rentalDuration')}</span>
+                        <div>
+                                <span>
+                                    <span class="total-duration">{booking.duration}</span>
+                                    <span class="day-text">
+                                        <f:render partial="CarListing/SingularPlural"
+                                                  arguments="{items: '{booking.duration}', key: 'day'}" />
+                                    </span>
+                                </span>
+                        </div>
+                    </div>
+                    <div class="total-booking-amount">
+                        <span class="title">{jsp:translate(key: 'totalAmount')}</span>
+                        <div>
+                                <span>
+                                    <span class="amount">{booking.totalAmount}</span>
+                                    <span class="currency">XAF</span>
+                                </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-container">
+                    <button type="button" class="secondary-btn" data-bs-toggle="modal"
+                            data-vehicle="{jr:listingFullName(listing: booking.listing)}"
+                            data-pickup-date="{jr:listing.modifyDateString(date: booking.startDate)}"
+                            data-pickup-time="{booking.startTime}"
+                            data-return-date="{jr:listing.modifyDateString(date: booking.endDate)}"
+                            data-return-time="{booking.endTime}"
+                            data-duration="{booking.duration}"
+                            data-location="{booking.location}"
+                            data-amount="{booking.totalAmount}"
+                            data-host="{booking.owner.verifiedFirstName} {booking.owner.verifiedLastName}"
+                            data-guest="{booking.guest.verifiedFirstName} {booking.guest.verifiedLastName}"
+                            data-bs-target="#bookingDetailModal">
+                        {jsp:translate(key: 'view')}
+                        <span class="day-text d-none">
+                            <f:render partial="CarListing/SingularPlural"
+                                          arguments="{items: '{booking.duration}', key: 'day'}" />
+                        </span>
+                    </button>
+                    <button type="button" class="danger-btn cancel"
+                            data-staus="{booking.status}"
+                            data-id="{booking.uid}">
+                        {jsp:translate(key: 'cancel')}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:for>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_booking.xlf" date="2022-09-17T13:45:14Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="status.description" resname="status.description">
+				<source>status</source>
+			</trans-unit>
+			<trans-unit id="start_date.description" resname="start_date.description">
+				<source>startDate</source>
+			</trans-unit>
+			<trans-unit id="start_time.description" resname="start_time.description">
+				<source>startTime</source>
+			</trans-unit>
+			<trans-unit id="end_time.description" resname="end_time.description">
+				<source>endTime</source>
+			</trans-unit>
+			<trans-unit id="end_date.description" resname="end_date.description">
+				<source>endDate</source>
+			</trans-unit>
+			<trans-unit id="location.description" resname="location.description">
+				<source>location</source>
+			</trans-unit>
+			<trans-unit id="timestamp_booking_accepted.description" resname="timestamp_booking_accepted.description">
+				<source>timestampBookingAccepted</source>
+			</trans-unit>
+			<trans-unit id="end_timestamp.description" resname="end_timestamp.description">
+				<source>endTimestamp</source>
+			</trans-unit>
+			<trans-unit id="start_timestamp.description" resname="start_timestamp.description">
+				<source>startTimestamp</source>
+			</trans-unit>
+			<trans-unit id="review_open.description" resname="review_open.description">
+				<source>reviewOpen</source>
+			</trans-unit>
+			<trans-unit id="review_ready_for_posting.description" resname="review_ready_for_posting.description">
+				<source>reviewReadyForPosting</source>
+			</trans-unit>
+			<trans-unit id="guest_has_written_review.description" resname="guest_has_written_review.description">
+				<source>guestHasWrittenReview</source>
+			</trans-unit>
+			<trans-unit id="owner_has_written_review.description" resname="owner_has_written_review.description">
+				<source>ownerHasWrittenReview</source>
+			</trans-unit>
+			<trans-unit id="review_window_close_timestamp.description" resname="review_window_close_timestamp.description">
+				<source>reviewWindowCloseTimestamp</source>
+			</trans-unit>
+			<trans-unit id="after_two_days_review_reminder_sent.description" resname="after_two_days_review_reminder_sent.description">
+				<source>afterTwoDaysReviewReminderSent</source>
+			</trans-unit>
+			<trans-unit id="reconfirmation_status.description" resname="reconfirmation_status.description">
+				<source>reconfirmationStatus</source>
+			</trans-unit>
+			<trans-unit id="reconfirmation_status_set_timestamp.description" resname="reconfirmation_status_set_timestamp.description">
+				<source>reconfirmationStatusSetTimestamp</source>
+			</trans-unit>
+			<trans-unit id="guest.description" resname="guest.description">
+				<source>guest</source>
+			</trans-unit>
+			<trans-unit id="owner.description" resname="owner.description">
+				<source>owner</source>
+			</trans-unit>
+			<trans-unit id="listing.description" resname="listing.description">
+				<source>listing</source>
+			</trans-unit>
+			<trans-unit id="reviews.description" resname="reviews.description">
+				<source>reviews</source>
+			</trans-unit>
+			<trans-unit id="shortlink.description" resname="shortlink.description">
+				<source>shortlink</source>
+			</trans-unit>
+			<trans-unit id="conversation.description" resname="conversation.description">
+				<source>conversation</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

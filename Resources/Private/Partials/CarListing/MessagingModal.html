@@ -1,0 +1,36 @@
+<div class="modal" id="messageHostModal">
+    <div class="modal-dialog modal-fullscreen-sm-down" id="modal-dialog-messageHost">
+        <div class="modal-content" id="modal-content-messageHost">
+            <div class="modal-header" id="modal-header-messageHost">
+                <div class="receiver-info">
+                    <img class="host-profile-chat" src="{f:uri.image(image: owner.image.0)}" />
+                    <div class="host-details-chat">
+                        <span class="host-name">{owner.verifiedFirstName} {owner.verifiedLastName}</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" aria-label="Close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modal-body-messageHost">
+                <f:render partial="Conversation/Messages"
+                          arguments="{groupedMessages: conversationData.messageGroups, toUser: toUser}" />
+            </div>
+            <div class="modal-footer" id="modal-footer-messageHost">
+                <div class="message-wrapper">
+                    <!--                    <div class="message-text" contenteditable></div>-->
+                    <textarea id="message" class="message-text" placeholder="{jsp:translate(key: 'enterYourMessage')} ..." rows="1"></textarea>
+                </div>
+                <div class="send-message" id="sendMessage">
+                    <img
+                        class="send-message-icon"
+                        src="{settings.iconsDirectory}/send-icon.svg"
+                        alt="send"
+                    />
+                </div>
+                <p class="messageError text-danger small mb-2" style="display: none;">
+                    {jsp:translate(key: 'youMustEnterAMessage')}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,166 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <f:render partial="Dashboard/ContentHeader" arguments="{localisationId: 'carListing.editListing'}" />
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3">
+                        <f:render partial="Dashboard/FormNavigation" arguments="{_all}" />
+                    </div>
+                    <!-- /.col (LEFT) -->
+                    <div class="col-md-8">
+                        <f:form action="update" controller="CarListing"
+                                objectName="carListing"
+                                object="{carListing}"
+                                pluginName="Listings"
+                                method="post">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="listCarForm-7-car-location">
+                                            {f:translate(id: 'carListing.location')}
+                                        </label>
+                                        <f:form.textfield class="form-control"
+                                               placeholder="{f:translate(id: 'carListing.locationPlaceholder')}"
+                                               property="address"
+                                               required="required"
+                                               id="listCarForm-7-car-location" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.address'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>
+                                            {f:translate(id: 'carListing.pricePerDay')}
+                                        </label>
+                                        <div class="input-group">
+                                            <f:form.textfield class="form-control number-separator"
+                                                              placeholder="{f:translate(id: 'carListing.pricePerDayPlaceholder')}"
+                                                              property="pricePerDay"
+                                                              required="required" />
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">FCFA</span>
+                                            </div>
+                                        </div>
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.pricePerDay'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="year">{f:translate(id: 'carListing.year')}</label>
+                                        <f:form.select class="form-control"
+                                                       property="year"
+                                                       options="{years}"
+                                                       required="required"
+                                                       disabled="1"
+                                                       id="year" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.year'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="listCarForm-7-vehicle-mark">{f:translate(id: 'carListing.make')}</label>
+                                        <f:form.select class="form-control"
+                                                       property="make"
+                                                       options="{make}"
+                                                       required="required"
+                                                       disabled="1"
+                                                       optionValueField="name"
+                                                       optionLabelField="name"
+                                                       id="listCarForm-7-vehicle-mark" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.make'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="listCarForm-7-vehicle-model">{f:translate(id: 'carListing.model')}</label>
+                                        <f:form.select class="form-control"
+                                                       property="model"
+                                                       disabled="1"
+                                                       options="{models}"
+                                                       optionValueField="name"
+                                                       optionLabelField="name"
+                                                       required="required"
+                                                       id="listCarForm-7-vehicle-model" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.model'}" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="fuelType">{f:translate(id: 'carListing.fuelType')}</label>
+                                        <f:form.select property="fuelType" class="form-control"
+                                                       options="{fuelTypes}"
+                                                       required="required"
+                                                       id="fuelType" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.fuelType'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="transmission">{f:translate(id: 'carListing.transmission')}</label>
+                                        <f:form.select property="transmission" class="form-control"
+                                                       id="transmission"
+                                                       required="required"
+                                                       options="{transmission}" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.transmission'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Availability</label>
+                                    <div>
+                                        <f:form.radio property="availability" class="d-inline-block mr-3"
+                                                      id="active"
+                                                      checked="{carListing.availability} == 1"
+                                                      value="1" /> <label for="active">Available</label>
+                                    </div>
+                                    <div>
+                                        <f:form.radio property="availability" class="d-inline-block mr-3"
+                                                      id="notActive"
+                                                      checked="{carListing.availability} == 0"
+                                                      value="0" /> <label for="notActive">Not Available</label>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <f:form.hidden id="listCarForm-7-latitude" property="lattitude" />
+                                <f:form.hidden id="listCarForm-7-longitude" property="longitude" />
+                                <f:form.hidden name="controllerAction" value="vehicleInfo" />
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <f:link.action class="btn btn-default" action="list">
+                                        {f:translate(id: 'dashboardForm.backToList')}
+                                    </f:link.action>
+                                    <f:form.submit class="btn btn-primary ml-3" value="{f:translate(key: 'dashboardForm.save')}" />
+                                    <f:link.action class="btn btn-primary ml-3"
+                                                   arguments="{carListing: carListing, templateName: 'ViewVehicleInfo'}"
+                                                   action="viewVehicleListingData">
+                                        {f:translate(id: 'view')} {f:translate(id: 'dashboardFormNav.vehicleInfo')}
+                                    </f:link.action>
+                                </div>
+                            </div>
+                        </f:form>
+                    </div>
+                    <!-- /.col (RIGHT) -->
+                    <div class="col-md-1"></div>
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

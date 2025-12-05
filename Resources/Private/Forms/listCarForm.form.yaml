@@ -1,0 +1,310 @@
+
+renderingOptions:
+  submitButtonLabel: Publish
+type: Form
+identifier: listCarForm
+label: 'List Car Form'
+prototypeName: standard
+finishers:
+  -
+    identifier: StoreListCarFormData
+  -
+    options:
+      pageUid: '15'
+      additionalParameters: ''
+    identifier: Redirect
+renderables:
+  -
+    renderingOptions:
+      previousButtonLabel: Back
+      nextButtonLabel: Next
+    type: Page
+    identifier: page-1
+    label: 'Step 1 of 3'
+    renderables:
+      -
+        defaultValue: ''
+        type: Text
+        identifier: car-location
+        label: 'Location of Vehicle'
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: 'Enter Location'
+            required: required
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        defaultValue: ''
+        type: Text
+        identifier: price-per-day
+        label: 'Price per day (in CFA)'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            placeholder: 'Price per day to rent vehicle'
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        type: GridRow
+        identifier: gridrow-1
+        label: 'Grid: Row'
+        renderables:
+          -
+            properties:
+              prependOptionLabel: Select
+              autogenerateOptions: 1
+              fluidAdditionalAttributes:
+                required: required
+            type: SingleSelectWithVehicleYears
+            identifier: vehicle-year
+            label: 'Year of Vehicle'
+            validators:
+              -
+                identifier: NotEmpty
+          -
+            properties:
+              prependOptionLabel: Select
+              optionsFromDatabase: 1
+              fluidAdditionalAttributes:
+                required: required
+            type: SingleSelectWithVehicleMark
+            identifier: vehicle-mark
+            label: 'Vehicle Mark'
+            validators:
+              -
+                identifier: NotEmpty
+          -
+            properties:
+              prependOptionLabel: Select
+              optionsFromDatabase: 1
+              fluidAdditionalAttributes:
+                required: required
+            type: SingleSelectWithVehicleModel
+            identifier: vehicle-model
+            label: 'Vehicle Model'
+            validators:
+              -
+                identifier: NotEmpty
+          -
+            defaultValue: ''
+            type: Hidden
+            identifier: preset-vehicle-year
+            label: 'Preset Vehicle Year'
+          -
+            defaultValue: ''
+            type: Hidden
+            identifier: preset-vehicle-make
+            label: 'Preset Vehicle Make'
+          -
+            defaultValue: ''
+            type: Hidden
+            identifier: preset-vehicle-model
+            label: 'Preset Vehicle Model'
+          -
+            defaultValue: ''
+            type: Hidden
+            identifier: preset-vehicle-color
+            label: 'Preset Vehicle Color'
+      -
+        type: GridRow
+        identifier: gridrow-2
+        label: 'Grid: Row'
+        renderables:
+          -
+            properties:
+              prependOptionLabel: Select
+              options:
+                'Not specified': ''
+                Petrol: Petrol
+                Gas: Gas
+                Hybrid: Hybrid
+            type: SingleSelect
+            identifier: fuel-type
+            label: 'Fuel Type'
+          -
+            properties:
+              prependOptionLabel: Select
+              options:
+                Manual: Manual
+                Automatic: Automatic
+              fluidAdditionalAttributes:
+                required: required
+            type: SingleSelect
+            identifier: transmission
+            label: Transmission
+            validators:
+              -
+                identifier: NotEmpty
+          -
+            properties:
+              prependOptionLabel: Select
+              optionsFromDatabase: 1
+              fluidAdditionalAttributes:
+                required: required
+                placeholder: 'Enter car color'
+            type: SingleSelectWithVehicleColors
+            identifier: color
+            label: 'Vehicle Color'
+            validators:
+              -
+                identifier: NotEmpty
+      -
+        defaultValue: ''
+        type: Text
+        identifier: other-color
+        label: ''
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: 'Enter a color'
+      -
+        type: GridRow
+        identifier: gridrow-3
+        label: 'Grid: Row'
+        renderables:
+          -
+            properties:
+              prependOptionLabel: Select
+              optionsFromDatabase: 1
+              fluidAdditionalAttributes:
+                required: required
+              gridColumnClassAutoConfiguration:
+                viewPorts:
+                  md:
+                    numbersOfColumnsToUse: '4'
+                  lg:
+                    numbersOfColumnsToUse: '4'
+            type: SingleSelectWithVehicleTypes
+            identifier: vehicle-type
+            label: 'Type of Vehicle'
+            validators:
+              -
+                identifier: NotEmpty
+          -
+            defaultValue: ''
+            type: Text
+            identifier: number-of-seats
+            label: 'Number of seats'
+            properties:
+              gridColumnClassAutoConfiguration:
+                viewPorts:
+                  md:
+                    numbersOfColumnsToUse: '3'
+                  lg:
+                    numbersOfColumnsToUse: '3'
+              fluidAdditionalAttributes:
+                required: required
+            validators:
+              -
+                identifier: Integer
+              -
+                identifier: NotEmpty
+      -
+        defaultValue: '0'
+        type: Hidden
+        identifier: latitude
+        label: Latitude
+      -
+        defaultValue: '0'
+        type: Hidden
+        identifier: longitude
+        label: Longitude
+      -
+        defaultValue: ''
+        type: Hidden
+        identifier: location-name
+        label: 'Location Name'
+  -
+    renderingOptions:
+      previousButtonLabel: Back
+      nextButtonLabel: Next
+    type: Page
+    identifier: page-2
+    label: 'Step 2 of 3'
+    renderables:
+      -
+        properties:
+          listType: ''
+          optionsFromDatabase: 1
+        type: MultiCheckboxWithVehicleFeatures
+        identifier: car-features
+        label: 'Vehicle Features'
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        properties:
+          options:
+            - 'No'
+            - 'Yes'
+          elementDescription: ''
+          fluidAdditionalAttributes:
+            required: required
+        type: RadioButton
+        identifier: instant-booking
+        label: 'Booking requests for this vehicle should be automatically accepted without my confirmation?'
+        defaultValue: 0
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        defaultValue: ''
+        type: Textarea
+        identifier: car-description
+        label: 'Additional Car Description (short description) (optional)'
+        properties:
+          rows: 12
+          cols: 30
+  -
+    renderingOptions:
+      previousButtonLabel: Back
+      nextButtonLabel: 'Next step'
+    type: Page
+    identifier: page-3
+    label: 'Step 3 of 3'
+    renderables:
+      -
+        properties:
+          text: "Choose a maximum of 10 pictures. \nTake photos showing both the interior and exterior of your car.\nThe first picture will be the main picture of the car"
+        type: StaticText
+        identifier: picture-taking-advice
+        label: 'Pictures of the vehicle'
+      -
+        properties:
+          saveToFileMount: '1:/user_upload/'
+          allowedMimeTypes:
+            - image/jpeg
+            - image/png
+            - image/jpg
+          fluidAdditionalAttributes:
+            required: required
+        type: MultipleUpload
+        identifier: vehicle-pictures
+        label: 'Car pictures'
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        defaultValue: ''
+        type: Hidden
+        identifier: pictures-sort-data
+        label: ''
+      -
+        properties:
+          listType: rental_conditions
+          optionsFromDatabase: 1
+        type: MultiCheckboxWithVehicleFeatures
+        identifier: rental-conditions
+        label: 'Rental Conditions'
+        validators:
+          -
+            identifier: NotEmpty
+      -
+        defaultValue: ''
+        type: Textarea
+        identifier: additional-rental-rules
+        label: 'Additional Rental rules (optional)'
+        properties:
+          rows: 10
+          cols: 30

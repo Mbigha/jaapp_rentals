@@ -1,0 +1,245 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:asset.css identifier="singleListingView"
+                 href="EXT:jaapp_site_package/Resources/Public/Css/pages/AccountVerification/account-verification-final.css" />
+
+    <div class="container">
+        <h2>Verify your account</h2>
+
+        <f:if condition="{user.accountVerificationStatus} == 'verified'">
+            <f:then>
+                <p>Your account has already been verified.</p>
+                <p>Click <a href="{f:uri.page(pageUid: 1)}">here</a> to find a car to rent</p>
+            </f:then>
+            <f:else if="{user.accountVerificationStatus} == 'in_progress'">
+                <p>Your data has already been submitted for verification.</p>
+                <p>We will let you know via SMS of the final decision.</p>
+            </f:else>
+            <f:else>
+                <p class="text-danger lead">
+                    For the safety of everyone on the platform, you must verify your account before you can list or book a car.
+                </p>
+
+                <form id="verify-form" action="#" enctype="multipart/form-data">
+                    <!-- Circles which indicates the steps of the form: -->
+                    <div style="text-align:center;margin-top:40px;">
+                        <span class="step ">1. Profile Photo</span>
+                        <span class="step">2. Identification Document</span>
+                        <span class="step">3. Confirmation</span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="tab tab-0">
+                                <div class="imgUp">
+                                    <label>Upload your profile picture (picture must show your face clearly)</label>
+                                    <div class="imagePreview" style="background-image: url('');"></div>
+                                    <input type="hidden" id="profilePicPlaceholder" value="{f:uri.image(src: settings.userProfilePicPlaceholder)}" />
+
+                                    <input id="existingProfilePhoto" type="hidden" value="{profilePhotoUrl}" />
+                                    <label class="btn btn-primary my-2">
+                                        Upload photo
+                                        <input type="file"
+                                               name="profilePhoto"
+                                               value="upload Photo"
+                                               style="width: 0px; height: 0px; overflow: hidden;"
+                                               class="uploadFile img border-0 p-0" />
+                                    </label><br />
+                                    <span class="text-danger imageSelectError d-none">Selected file must be an image.</span>
+                                </div>
+
+                                <div>
+                                    <button id="tab-0-save" class="btn btn-primary mr-2">Save</button>
+                                    <span id="tab-0-success-message" class="text-success" style="display: none;">
+                                        Data saved successfully
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="tab tab-1">
+                                <h4>Personal Information:</h4>
+
+                                <div class="row">
+                                    <div class="col-md-7">
+                                        <div class="form-group">
+                                            <label for="given-names">Given Name(s) as on ID*:</label>
+                                            <input class="form-control" id="given-names" value="{user.verifiedFirstName}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form-group">
+                                            <label for="surname">Surname/Family name (as on ID)*:</label>
+                                            <input class="form-control" id="surname" value="{user.verifiedLastName}">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="dob">Date of birth*</label>
+                                            <input class="form-control datepicker-field"
+                                                   value="{f:format.date(date: user.dateOfBirth, format: 'm/d/Y')}"
+                                                   id="dob">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="id-document">Identification Document*:</label>
+                                            <select id="id-document" class="form-select">
+                                                <option value="nic" {f:if(condition: '{user.idDocument} == \'nic\'', then: 'selected' )}>
+                                                National ID Card
+                                                </option>
+                                                <option value="passport" {f:if(condition: '{user.idDocument} == \'passport\'', then: 'selected' )}>
+                                                Passport
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="nic-upload" class="mb-3 id-document-upload">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="nic-number">ID Card Number*:</label>
+                                                <input class="form-control" id="nic-number" value="{user.nicNumber}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6"></div>
+
+                                        <div class="col-md-6">
+                                            <div class="imgUp">
+                                                <div class="imagePreview nic-front-page-preview imagePreview-lg" style="background-image: url('');"></div>
+
+                                                <input id="existingNicFrontPagePhotoUrl" type="hidden" value="{nicFrontPageUrl}" />
+                                                <label class="btn btn-primary mt-2">
+                                                    Upload ID card front page*
+                                                    <input type="file"
+                                                           id=""
+                                                           name="idFrontPage"
+                                                           value="upload Photo"
+                                                           style="width: 0px; height: 0px; overflow: hidden;"
+                                                           class="uploadFile img border-0 p-0 id-front-page" />
+                                                </label><br />
+                                                <span class="text-danger imageSelectError d-none">Selected file must be an image.</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="imgUp">
+                                                <div class="imagePreview nic-back-page-preview imagePreview-lg" style="background-image: url('');"></div>
+
+                                                <input id="existingNicBackPagePhotoUrl" type="hidden" value="{nicBackPageUrl}" />
+                                                <label class="btn btn-primary mt-2">
+                                                    Upload ID card back page*
+                                                    <input type="file"
+                                                           name="idBackPage"
+                                                           value="upload Photo"
+                                                           style="width: 0px; height: 0px; overflow: hidden;"
+                                                           class="uploadFile img border-0 p-0 id-back-page" />
+                                                </label><br />
+                                                <span class="text-danger imageSelectError d-none">Selected file must be an image.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="pass-upload" class="mb-3 id-document-upload" style="display: none;">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="pass-number">Passport Number*:</label>
+                                                <input class="form-control" id="pass-number" value="{user.passportNumber}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6"></div>
+
+                                        <div class="col-md-6">
+                                            <div class="imgUp">
+                                                <div class="imagePreview pass-preview imagePreview-lg" style="background-image: url('');"></div>
+
+                                                <input id="existingPassportPhotoUrl" type="hidden" value="{passportPhotoUrl}" />
+                                                <label class="btn btn-primary mt-2">
+                                                    Upload passport information page*
+                                                    <input type="file"
+                                                           name="passport"
+                                                           value="upload Photo"
+                                                           style="width: 0px; height: 0px; overflow: hidden;"
+                                                           class="uploadFile img border-0 p-0 passportPage" />
+                                                </label><br />
+                                                <span class="text-danger imageSelectError d-none">Selected file must be an image.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <button id="tab-1-save" class="btn btn-primary mr-2">Save</button>
+                                    <span id="tab-1-success-message" class="text-success" style="display: none;">
+                                        Data saved successfully
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="tab tab-2">
+                                <h4>Confirmation:</h4> <br />
+                                <div>
+                                    <ul class="pl-4">
+                                        <li style="list-style-type: initial;">Check all information entered if every thing is correct</li>
+                                        <li style="list-style-type: initial;">If everything OK, click on <b>Submit</b> to submit your data for verification</li>
+                                        <li style="list-style-type: initial;">We will notify you via SMS after verification is completed</li>
+                                    </ul>
+                                </div>
+                                <br />
+                            </div>
+
+                            <!-- Ajax urls-->
+                            <input type="hidden"
+                                   value="{f:uri.action(action: 'verify', controller: 'Owner')}"
+                                   id="verifyAjaxUrl"/>
+
+                            <!-- Steps navigation buttons -->
+                            <div style="overflow:auto;">
+                                <div class="my-3">
+                                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="nextPrev(-1)">Previous</button>
+                                    <button type="button" class="btn btn-primary nextButton-0" id="nextBtn" onclick="nextPrev(1)">Next</button>
+                                    <button type="button" class="btn btn-primary d-none" id="submitBtn">Submit</button>
+                                </div>
+                            </div>
+                            <f:link.page pageUid="{settings.verifyAccountGuidelinesId}" target="_blank">
+                                Guidelines to successfully verify your account
+                            </f:link.page>
+                        </div>
+                    </div>
+
+                    <div id="form-completed-message" class="d-none">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="alert alert-success alert-dismissible">
+                                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                    <strong>Success!</strong> Your information has been submitted for verification.
+                                </div>
+                            </div>
+                        </div>
+                        <p>We will notify you via SMS after verification is completed.</p>
+                        <p>Check out our <a href="#">listings</a> for your trip.</p>
+                    </div>
+                </form>
+            </f:else>
+        </f:if>
+    </div>
+
+    <f:asset.script identifier="bootstrapDatepickerJs"
+                    src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js" />
+    <f:asset.script identifier="multi-steps" src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/VerifyAccount/multiSteps.js" />
+    <f:asset.script identifier="profilePicUpload" src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/VerifyAccount/profilePhotoUpload.js" />
+    <f:asset.script identifier="id-document-upload" src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/VerifyAccount/idDocumentUpload.js" />
+    <f:asset.script identifier="form-comlete" src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/VerifyAccount/formSubmit.js" />
+</f:section>

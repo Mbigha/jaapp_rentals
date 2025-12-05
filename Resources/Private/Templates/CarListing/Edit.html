@@ -1,0 +1,124 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+
+<f:section name="content">
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <f:render partial="Dashboard/ContentHeader" arguments="{localisationId: 'carListing.editListing'}" />
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-4">
+                        <nav class="navbar bg-light">
+                            <!-- Links -->
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">Link 1</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">Link 2</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">Link 3</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                    <!-- /.col (LEFT) -->
+                    <div class="col-md-8">
+                        <f:form action="vehicleInfo" controller="CarListing"
+                                objectName="{carListing}"
+                                object="{carListing}"
+                                method="post"
+                        >
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="location">{f:translate(id: 'carListing.location')}</label>
+                                        <input class="form-control"
+                                               placeholder="{f:translate(id: 'carListing.locationPlaceholder')}"
+                                               property="address"
+                                               id="location" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="pricePerDay">{f:translate(id: 'carListing.pricePerDay')}</label>
+                                        <input class="form-control"
+                                               placeholder="{f:translate(id: 'carListing.pricePerDayPlaceholder')}"
+                                               property="pricePerDay"
+                                               id="pricePerDay" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="year">{f:translate(id: 'carListing.year')}</label>
+                                        <f:form.select property="year" id="year">
+                                            <select id="year">
+                                                <option>dummy</option>
+                                            </select>
+                                        </f:form.select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="make">{f:translate(id: 'carListing.make')}</label>
+                                        <f:form.select property="make" id="make">
+                                            <select id="make">
+                                                <option>dummy</option>
+                                            </select>
+                                        </f:form.select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="model">{f:translate(id: 'carListing.model')}</label>
+                                        <f:form.select property="model" id="model">
+                                            <select id="model">
+                                                <option>dummy</option>
+                                            </select>
+                                        </f:form.select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="fuelType">{f:translate(id: 'carListing.fuelType')}</label>
+                                        <f:form.select property="fuelType" id="fuelType">
+                                            <select id="fuelType">
+                                                <option>dummy</option>
+                                            </select>
+                                        </f:form.select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="transmission">{f:translate(id: 'carListing.transmission')}</label>
+                                        <f:form.select property="transmission" id="transmission">
+                                            <select id="transmission">
+                                                <option>dummy</option>
+                                            </select>
+                                        </f:form.select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <f:form.submit class="button" value="{f:translate(key: 'form.save')}" />
+                            </div>
+                        </f:form>
+                    </div>
+                    <!-- /.col (RIGHT) -->
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

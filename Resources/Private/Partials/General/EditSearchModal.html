@@ -1,0 +1,119 @@
+<div class="modal" id="editSearchModal">
+    <div class="modal-dialog mx-sm-auto mt-sm-3" id="modal-dialog-edit-search">
+        <div class="modal-content" id="modal-content-edit-search">
+            <div class="modal-header" id="modal-header-edit-search">
+                <span class="edit-search-heading">{f:translate(key: 'editYourSearch')}</span>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modal-body-edit-search">
+                <f:form name="demand" object="{demand}"
+                        class="edit-search-form listingSearchForm ajaxListingSearchForm">
+                    <fieldset class="edit-search-fieldset">
+                        <div class="input-container mb-2" id="edit-location">
+                            <label>{f:translate(key: 'where')}</label>
+                            <f:form.textfield class="form-control ed-se-input reset-height location searchFormField editSearchLocation"
+                                              property="location"
+                                              required="required"
+                                              additionalAttributes="{autocomplete: 'off'}"
+                                              id="car-location"
+                                              placeholder="Akwa, Douala" />
+                            <img
+                                src="{settings.iconsDirectory}/location-icon.svg"
+                                class="re-icon"
+                                alt="location icon"
+                            />
+                            <div class="locationSuggestions d-none">
+                                <ul>
+                                    <li class="currentLocation locationSuggestions__suggestion"
+                                        data-value="{f:translate(id: 'listingSearchForm.yourCurrentLocation')}">
+                                        {f:translate(id: 'listingSearchForm.yourCurrentLocation')}
+                                    </li>
+                                </ul>
+                                <ul class="locationSuggestions__googleMapsSuggestions"></ul>
+                                <ul class="locationSuggestions__nonGoogleMapsSuggestions"></ul>
+                            </div>
+                        </div>
+                        <div class="dt-container">
+                            <div class="pickup-details">
+                                <div class="input-container">
+                                    <label>{f:translate(key: 'pickupDateAndTime')}</label>
+                                    <f:form.textfield
+                                        class="searchFormField datepickerToday pickupDate form-control reset-height
+                                            pickupDateEdit not-rounded-end"
+                                        additionalAttributes="{readonly: 'readonly'}"
+                                        property="pickupDate" />
+                                    <img
+                                        src="{settings.iconsDirectory}/calendar-icon.svg"
+                                        alt="icons"
+                                        class="re-icon"
+                                    />
+                                </div>
+                                <div class="input-container">
+                                    <label></label>
+                                    <f:form.textfield
+                                        class="timepicker searchFormField pickup-time form-control ed-se-input
+                                            reset-height not-rounded-start"
+                                        additionalAttributes="{autocomplete: 'off', readonly: 'readonly'}"
+                                        property="pickupTime" />
+                                    <img
+                                        src="{settings.iconsDirectory}/time-icon.svg"
+                                        alt="icons"
+                                        class="re-icon"
+                                    />
+                                </div>
+                            </div>
+                            <div class="dropoff-details">
+                                <div class="input-container">
+                                    <label>{f:translate(key: 'returnDateAndTime')}</label>
+                                    <f:form.textfield id="dropOffDate"
+                                                      class="searchFormField datepickerTomorrow returnDate dropoffDate
+                                                        form-control ed-se-input reset-height dropoffDateEdit not-rounded-end"
+                                                      additionalAttributes="{readonly: 'readonly'}"
+                                                      property="returnDate" />
+                                    <img
+                                        src="{settings.iconsDirectory}/calendar-icon.svg"
+                                        alt="icons"
+                                        class="re-icon"
+                                    />
+                                </div>
+                                <div class="input-container">
+                                    <label for="dropOffTime"></label>
+                                    <f:form.textfield id="dropoffTime"
+                                                      class="searchFormField timepicker dropoff-time form-control
+                                                        ed-se-input reset-height not-rounded-start"
+                                                      additionalAttributes="{readonly: 'readonly'}"
+                                                      property="dropoffTime" />
+                                    <img
+                                        src="{settings.iconsDirectory}/time-icon.svg"
+                                        alt="icons"
+                                        class="re-icon"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </f:form>
+            </div>
+            <div class="modal-footer" id="modal-footer-edit-search">
+                <div class="view-filter-results primary-btn"
+                     data-bs-dismiss="modal">
+                    <f:if condition="{count} > 0">
+                        <f:then>
+                            <span class="results-counter">
+                                {f:translate(key: 'viewResults', arguments: {0: count})}
+                            </span>
+                        </f:then>
+                        <f:else>
+                            <span class="d-none" id="noResultsText">{f:translate(key: 'noResult')}</span>
+                            <span class="results-counter">{f:translate(key: 'noResults')}</span>
+                        </f:else>
+                    </f:if>
+                </div>
+
+<!--                <div class="edit-search-btn primary-btn" data-bs-dismiss="modal">-->
+<!--                    <span>{f:translate(id: "search")}</span>-->
+<!--                </div>-->
+            </div>
+        </div>
+    </div>
+</div>

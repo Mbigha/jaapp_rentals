@@ -1,0 +1,169 @@
+
+<div class="tab tab-1">
+    <div class="id-check-guidelines">
+        <h3>{jsp:translate(key: 'addPersonalDetails')}</h3>
+        <ul class="guidelines-text">
+            <li>
+                <img src="{settings.iconsDirectory}/important-12-filled.svg" />
+                {jsp:translate(key: 'personalInfoMatchesIdDocument')}
+            </li>
+            <li>
+                <img src="{settings.iconsDirectory}/picture-filled.svg" />
+                {jsp:translate(key: 'ensureEveryImageIsCrisp')}
+            </li>
+            <li>
+                <img src="{settings.iconsDirectory}/save-filled.svg" />
+                {jsp:translate(key: 'saveProgressNotice')}.
+            </li>
+        </ul>
+    </div>
+
+    <fieldset class="details-edit-fields">
+        <div class="input-container">
+            <label for="given-names">{jsp:translate(key: 'givenName')}<span class="small">(s)</span>:&#42;</label>
+            <input class="form-control reset-height" id="given-names" value="{user.verifiedFirstName}" placeholder=""/>
+        </div>
+        <div class="input-container">
+            <label for="surname">{jsp:translate(key: 'surname')}<span>({jsp:translate(key: 'familyName')})</span>:&#42;</label>
+            <input class="form-control reset-height" value="{user.verifiedLastName}" id="surname" placeholder=""/>
+        </div>
+        <div class="input-container">
+            <label for="dob">{jsp:translate(key: 'dateOfBirth')}:&#42;</label>
+            <input class="form-control reset-height" type="date"
+                   value="{f:format.date(date: user.dateOfBirth, format: 'Y-m-d')}"
+                   id="dob"
+            />
+            <img
+                src="{settings.iconsDirectory}/calendar-icon.svg"
+                alt="icons"
+                class="re-icon"
+            />
+        </div>
+        <div class="input-container">
+            <label for="id-document">{jsp:translate(key: 'identificationDocument')}:&#42;</label>
+            <select class="id-document form-select nav nav-tabs reset-height" id="id-document">
+                <option id="nic" value="nic" {f:if(condition: '{user.idDocument} == \'nic\'', then: 'selected' )}>
+                    {jsp:translate(key: 'nationalIdCard')}
+                </option>
+                <option id="pass" value="passport" {f:if(condition: '{user.idDocument} == \'passport\'', then: 'selected' )}>
+                    {jsp:translate(key: 'passport')}
+                </option>
+            </select>
+        </div>
+    </fieldset>
+    <fieldset>
+        <!-- Upload ID picture -->
+        <div class="upload-id-card tab-content" id="nic-upload">
+            <div class="form-text">
+                {jsp:translate(key: 'optionAvailableCameroonianId')}
+            </div>
+            <div class="id-card-number input-container">
+                <label for="nic-number">{jsp:translate(key: 'idCardNumber')}:&#42;</label>
+                <input class="form-control reset-height"
+                       value="{user.nicNumber}"
+                       id="nic-number"/>
+            </div>
+            <div class="upload-id-card-photo">
+                <input id="existingNicFrontPagePhotoUrl" type="hidden" value="{nicFrontPageUrl}" />
+                <input id="existingNicBackPagePhotoUrl" type="hidden" value="{nicBackPageUrl}" />
+
+                <div class="imgUp">
+                    <label class="id-card-front cursor-pointer id-doc-image-container fw-normal image-preview"
+                           for="upload-idcard-front">
+                        <img src="{settings.iconsDirectory}/id-front.svg" />
+                        <div>{jsp:translate(key: 'uploadFront')}</div>
+                        <div class="small info-text">{jsp:translate(key: 'pngAndJpegOnly')}</div>
+                    </label>
+                    <div class="mt-2">
+                        <span class="text-danger imageSelectError d-none">
+                            {jsp:translate(key: 'selectedFileMustBeAnImage')}
+                        </span>
+                        <label class="fw-normal re-upload-link link-hover cursor-pointer d-none id-front-reupload"
+                               for="upload-idcard-front">
+                            <a class="d-inline">{jsp:translate(key: 'reUploadFront')}</a>
+                        </label>
+                    </div>
+
+                    <input type="file"
+                           id="upload-idcard-front"
+                           name="idFrontPage"
+                           style="width: 0px; height: 0px; overflow: hidden;"
+                           class="uploadFile img border-0 p-0 id-front-page" />
+                </div>
+                <div class="imgUp">
+                    <label class="id-card-back cursor-pointer id-doc-image-container fw-normal image-preview"
+                           for="upload-idcard-back">
+                        <img src="{settings.iconsDirectory}/id-back.svg" />
+                        <div>{jsp:translate(key: 'uploadBack')}</div>
+                        <div class="small info-text">{jsp:translate(key: 'pngAndJpegOnly')}</div>
+                    </label>
+                    <div class="mt-2">
+                        <span class="text-danger imageSelectError d-none">
+                            {jsp:translate(key: 'selectedFileMustBeAnImage')}
+                        </span>
+                        <label class="fw-normal re-upload-link link-hover cursor-pointer d-none id-back-reupload d-none"
+                               for="upload-idcard-back">
+                            <a class="d-inline">{jsp:translate(key: 'reUploadBack')}</a>
+                        </label>
+                    </div>
+
+                    <input type="file"
+                           name="idBackPage"
+                           value="upload Photo"
+                           id="upload-idcard-back"
+                           style="width: 0px; height: 0px; overflow: hidden;"
+                           class="uploadFile img border-0 p-0 id-back-page" />
+                </div>
+            </div>
+        </div>
+        <!-- Upload passport picture -->
+        <div class="tab-content" id="pass-upload" style="display: none">
+            <input id="existingPassportPhotoUrl" type="hidden" value="{passportPhotoUrl}" />
+
+            <div class="passport-number input-container">
+                <label for="pass-number">{jsp:translate(key: 'passportNumber')}:&#42;</label>
+                <input
+                    class="form-control reset-height"
+                    value="{user.passportNumber}"
+                    id="pass-number"
+                />
+            </div>
+            <div class="passport-image-container imgUp">
+                <label class="passport-image cursor-pointer id-doc-image-container fw-normal image-preview pass-preview"
+                       for="upload-passport">
+                    <img src="{settings.iconsDirectory}/passport-icon.svg" alt="" />
+                    <div>{jsp:translate(key: 'passportInformationPage')}</div>
+                    <div class="small info-text">{jsp:translate(key: 'pngAndJpegOnly')}</div>
+                </label>
+                <div class="mt-2">
+                    <span class="text-danger imageSelectError d-none">
+                        {jsp:translate(key: 'selectedFileMustBeAnImage')}
+                    </span>
+                    <label class="fw-normal re-upload-link link-hover cursor-pointer d-none passport-reupload"
+                           for="upload-passport">
+                        <a class="d-inline">{jsp:translate(key: 'reUploadPassport')}</a>
+                    </label>
+                </div>
+
+                <input type="file"
+                       name="passport"
+                       id="upload-passport"
+                       value="upload Photo"
+                       style="width: 0px; height: 0px; overflow: hidden;"
+                       class="uploadFile img border-0 p-0 passportPage" />
+            </div>
+        </div>
+    </fieldset>
+
+    <span id="tab-1-success-message" class="text-success text-center tab-success-message" style="display: none;">
+        {jsp:translate(key: 'dataSavedSuccessfully')}
+    </span>
+    <span class="text-danger text-center required-field-empty d-none tab-success-message">
+        {jsp:translate(key: 'formFieldEmpty')}
+    </span>
+    <div id="tab-1-save" class="secondary-btn save-btn cursor-pointer c-btn">
+        <img src="{settings.iconsDirectory}/save-filled.svg" />
+        {jsp:translate(key: 'saveProgress')}
+    </div>
+</div>
+

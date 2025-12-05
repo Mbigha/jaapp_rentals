@@ -1,0 +1,189 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<div class="large-screen">
+    <div class="detailsContainer__large-screen">
+        <div class="adjust-dates__large-screen">
+            <div class="adjust-dates-heading fs-6">
+                <span class="days-count trip-days-count">{numberOfDays}</span>
+                <span class="dayString">
+                    <f:render partial="CarListing/SingularPlural"
+                              arguments="{items: numberOfDays, key: 'day'}" />
+                </span>
+                <span>{jsp:translate(key: 'trip')}</span>
+            </div>
+            <!--adjust dates and times-->
+            <form class="edit-search-form_single-listing dates-edit-form">
+                <h3>{jsp:translate(key: 'adjustDates')}</h3>
+                <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: listing)}">
+                    <f:then>
+                        <span class="text-danger mt-2 d-inline-block small">
+                            <f:format.raw>{jsp:translate(key: 'cannotBookOwnVehicle')}</f:format.raw>
+                        </span>
+                    </f:then>
+                    <f:else>
+                        <span id="listingNotAvailableMessage"
+                              class="text-danger d-none small mt-2 d-inline-block lh-base listingNotAvailableMessage">
+                            <f:format.raw value="{jsp:translate(key: 'listingNotAvailableMessage')}" />
+                        </span>
+                    </f:else>
+                </f:if>
+                <fieldset>
+                    <div class="pickup-details">
+                        <div class="input-container">
+                            <label>{f:translate(key: 'pickupDateAndTime')}</label>
+                            <input
+                                class="form-control reset-height pickupDate datepickerToday pickupDateMd not-rounded-end"
+                                id="pickupDateMd"
+                                value="{pickupDropoffDatesAndTime.pickupDate}"
+                                readonly="readonly"
+                            />
+                            <img
+                                src="{settings.iconsDirectory}/calendar-icon.svg"
+                                alt="icons"
+                                class="re-icon"
+                            />
+                        </div>
+                        <div class="input-container">
+                            <label for="pickupTimeMd"></label>
+                            <input
+                                class="form-control ed-se-input reset-height timepicker pickup-time-md pickup-time not-rounded-start"
+                                id="pickupTimeMd"
+                                readonly="readonly"
+                                value="{pickupDropoffDatesAndTime.pickupTime}"
+                            />
+                            <img
+                                src="{settings.iconsDirectory}/time-icon.svg"
+                                alt="icons"
+                                class="re-icon"
+                            />
+                        </div>
+                    </div>
+                    <div class="dropoff-details">
+                        <div class="input-container">
+                            <label for="dropoffDateMd">{f:translate(key: 'returnDateAndTime')}</label>
+                            <input
+                                class="form-control ed-se-input reset-height datepickerTomorrow
+                                    returnDate dropoffDate dropoffDateMd not-rounded-end dropoffDate"
+                                readonly="readonly"
+                                id="dropoffDateMd"
+                                value="{pickupDropoffDatesAndTime.dropoffDate}"
+                            />
+                            <img
+                                src="{settings.iconsDirectory}/calendar-icon.svg"
+                                alt="icons"
+                                class="re-icon"
+                            />
+                        </div>
+                        <div class="input-container">
+                            <label for="dropoffTimeMd"></label>
+                            <input
+                                class="form-control ed-se-input reset-height timepicker dropoff-time dropoff-time-md not-rounded-start"
+                                id="dropoffTimeMd"
+                                readonly="readonly"
+                                value="{pickupDropoffDatesAndTime.dropoffTime}"
+                            />
+                            <img
+                                src="{settings.iconsDirectory}/time-icon.svg"
+                                alt="icons"
+                                class="re-icon"
+                            />
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+        <div class="primary-location__large-screen">
+            <h3>{jsp:translate(key: 'pickupAndReturnLocation')}</h3>
+            <div class="primary-location-text">
+                <img
+                    class="map-location-dot"
+                    src="{settings.iconsDirectory}/map-location-dot.svg"
+                    alt="icon"
+                />
+                <div class="listing-location">
+                    <h4>
+                        {jsp:translate(key: 'around')}
+                        {v:format.replace(substring: ', Cameroon', content: listing.address, replacement: '')}
+                    </h4>
+                    <span>{jsp:translate(key: 'receiveExactLocationAfterBooking')}</span>
+                </div>
+            </div>
+        </div>
+        <div class="rental-details-container__large-screen">
+            <div class="booking-details fs-6">
+                <div class="rental-duration">
+                    {jsp:translate(key: 'duration')}:
+                    <span class="trip-days-count">{numberOfDays}</span>
+                    <span class="dayString">
+                        <f:render partial="CarListing/SingularPlural"
+                                  arguments="{items: numberOfDays, key: 'day'}" />
+                    </span>
+                </div>
+                <div class="total-rental-cost">
+                    {jsp:translate(key: 'total')}:
+                    <span class="currency">FCFA</span>
+                    <span class="amount amountFormat trip-amount">{totalAmount}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-host-btn__large-screen secondary-btn">
+            <a class="d-block" href="tel:+{owner.username}">
+                <span class="text-capitalize">{jsp:translate(key: 'call')} </span>
+                <span class="host-name">{owner.verifiedFirstName}: +{owner.username}</span>
+            </a>
+        </div>
+        <f:comment>
+            <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: listing)}">
+                <f:else>
+                    <f:if condition="{jr:booking.userLoggedInAndIsVerified()}">
+                        <f:then>
+                            <div class="message-host-btn__large-screen secondary-btn">
+                                <a class="message-host-link"
+                                   href="#"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#messageHostModal"></a>
+                                <span class="text-capitalize fs-6">{jsp:translate(key: 'message')} </span>
+                                <span class="host-name fs-6">{owner.verifiedFirstName}</span>
+                            </div>
+                        </f:then>
+                        <f:else>
+                            <div class="message-host-btn__large-screen secondary-btn">
+                                <f:link.page class="d-block" pageUid="{settings.bookingConfirmationPage}">
+                                    <span class="text-capitalize">{jsp:translate(key: 'message')} </span>
+                                    <span class="host-name">{owner.verifiedFirstName}</span>
+                                </f:link.page>
+                            </div>
+                        </f:else>
+                    </f:if>
+
+                </f:else>
+            </f:if>
+        </f:comment>
+
+        <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: listing)}">
+            <f:else>
+                <f:if condition="{jr:booking.userLoggedInAndIsVerified()}">
+                    <f:then>
+                        <div class="continue-btn__large-screen primary-btn bookBtn
+                                {f:if(condition: listingAvailability, else: 'd-none')}"
+                             data-bs-toggle="modal"
+                             data-bs-target="#bokingConfirmationModal">
+                            <span>{jsp:translate(key: 'continue')}</span>
+                        </div>
+                    </f:then>
+                    <f:else>
+                        <div class="continue-btn__large-screen primary-btn bookBtn">
+                            <f:link.page class="w-100 d-inline-block h-100"
+                                         pageUid="{settings.bookingConfirmationPage}">
+                                <span>{jsp:translate(key: 'continue')}</span>
+                            </f:link.page>
+                        </div>
+                    </f:else>
+                </f:if>
+            </f:else>
+        </f:if>
+    </div>
+</div>

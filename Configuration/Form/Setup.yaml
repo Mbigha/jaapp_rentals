@@ -1,0 +1,29 @@
+TYPO3:
+  CMS:
+    Form:
+      persistenceManager:
+        allowedExtensionPaths:
+          120: EXT:jaapp_rentals/Resources/Private/Forms/
+        allowSaveToExtensionPaths: true
+      prototypes:
+        standard:
+          formElementsDefinition:
+            Form:
+              renderingOptions:
+                templateRootPaths:
+                  20: 'EXT:jaapp_rentals/Resources/Private/Templates/Form/Frontend/'
+                partialRootPaths:
+                  20: 'EXT:jaapp_rentals/Resources/Private/Partials/Form/Frontend/'
+                layoutRootPaths:
+                  20: 'EXT:jaapp_rentals/Resources/Private/Layouts/Form/Frontend/'
+
+imports:
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/VehicleMarkSelect.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/VehicleModelSelect.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/VehicleFeatureMultiCheckbox.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/MultipleUpload.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/VehicleColorSelect.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/VehicleTypes.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/FormElements/VehicleYears.yaml" }
+  - { resource: "EXT:jaapp_rentals/Configuration/Yaml/Finishers/StoreListCarFormData.yaml" }
+

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_message.xlf" date="2022-09-17T13:45:14Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="content.description" resname="content.description">
+				<source>content</source>
+			</trans-unit>
+			<trans-unit id="created_timestamp.description" resname="created_timestamp.description">
+				<source>createdTimestamp</source>
+			</trans-unit>
+			<trans-unit id="unread.description" resname="unread.description">
+				<source>unread</source>
+			</trans-unit>
+			<trans-unit id="author.description" resname="author.description">
+				<source>author</source>
+			</trans-unit>
+			<trans-unit id="reciever.description" resname="reciever.description">
+				<source>reciever</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

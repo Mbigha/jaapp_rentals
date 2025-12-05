@@ -1,0 +1,45 @@
+<div class="guest-review review">
+    <div class="guest-review-top">
+        <f:if condition="{review.reviewer}">
+            <f:then>
+                <f:if condition="{review.reviewer.image}">
+                    <f:then>
+                        <f:image class="guest-profile-photo" image="{review.reviewer.image.0}" />
+                    </f:then>
+                    <f:else>
+                        <f:image class="guest-profile-photo" src="{settings.iconsDirectory}/user-profile-com.svg" />
+                    </f:else>
+                </f:if>
+            </f:then>
+            <f:else>
+                <f:image class="guest-profile-photo" src="{settings.abbreviatedLogo}" />
+            </f:else>
+        </f:if>
+        <div>
+            <div class="guest-reviewer-name">
+                {f:if(condition: review.reviewer, then: review.reviewer.firstName, else: settings.companyName)}
+            </div>
+            <div class="review-date">
+                <f:format.date format="d/m/Y">{review.dateSubmitted}</f:format.date>
+            </div>
+        </div>
+    </div>
+    <p class="guest-review-text mb-0">
+        {review.content}
+    </p>
+    <div class="guest-rating">
+        <f:if condition="{review.rating} && {review.reviewer}">
+            <f:for each="{0:1, 1:2, 2:3, 3:4, 4:5}" as="ratingValue">
+                <f:if condition="{review.rating} >= {ratingValue}">
+                    <f:then>
+                        <img
+                            class="star"
+                            src="{settings.iconsDirectory}/star.svg"
+                            alt="ratings icon"
+                        />
+                    </f:then>
+                </f:if>
+            </f:for>
+        </f:if>
+    </div>
+</div>

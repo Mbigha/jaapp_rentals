@@ -1,0 +1,36 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+
+<div class="booking d-flex my-3 {booking.uid}">
+    <div class="flex-grow-1">
+        {booking.listing.make} {booking.listing.model} {booking.listing.year}
+            <p class="{f:if(condition: '{jr:userLoggedInAndisOwnerOfListing(listing: booking.listing)}', then: 'd-none')}">
+                <f:if condition="{booking.timestampBookingAccepted} > {previousLastViewedBookingsTimestamp}">
+                    <span class="badge badge-info">
+                        New
+                    </span>
+                </f:if>
+                <f:if condition="{jr:booking.bookingIsToBeReconfirmed(booking: booking)}">
+                    <span class="badge badge-info to-be-confirmed">
+                        To be re-confirmed
+                    </span>
+                </f:if>
+            </p>
+    </div>
+    <div>
+        <a href="{f:uri.action(action: 'detail', arguments: '{booking: booking}')}"
+            class="btn btn-primary view mr-2">View</a>
+        <f:if condition="{jr:booking.bookingIsToBeReconfirmed(booking: booking)}">
+            <button class="btn btn-warning re-confirm mr-2" data-id="{booking.uid}">Re-confirm</button>
+        </f:if>
+        <f:if condition="{jr:bookingAcceptedAndPickupPast(booking: booking)}">
+            <f:then>
+                <span class="badge badge-secondary">
+                    {jr:displayAcceptedBookingStatus(booking: booking)}
+                </span>
+            </f:then>
+            <f:else>
+                <button class="btn btn-danger cancel" data-id="{booking.uid}">Cancel</button>
+            </f:else>
+        </f:if>
+    </div>
+</div>

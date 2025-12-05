@@ -1,0 +1,100 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<table class="tx-jaapp-rentals">
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.model" /></td>
+		<td>{carListing.model}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.year" /></td>
+		<td>{carListing.year}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.make" /></td>
+		<td>{carListing.make}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.transmission" /></td>
+		<td>{carListing.transmission}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.price_per_day" /></td>
+		<td>{carListing.pricePerDay}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.fuel_type" /></td>
+		<td>{carListing.fuelType}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.status" /></td>
+		<td>{carListing.status}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.rating_value" /></td>
+		<td>{carListing.ratingValue}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.address" /></td>
+		<td>{carListing.address}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.lattitude" /></td>
+		<td>{carListing.lattitude}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.longitude" /></td>
+		<td>{carListing.longitude}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.number_of_trips" /></td>
+		<td>{carListing.numberOfTrips}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.car_description" /></td>
+		<td>{carListing.carDescription}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.guest_location_delivery" /></td>
+		<td>{carListing.guestLocationDelivery}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.pictures" /></td>
+		<td>
+            <f:for each="{carListing.pictures}" as="image" >
+                <f:image src="{image.originalResource.publicUrl}" width="200"/>
+            </f:for>
+        </td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.instant_book_car_location" /></td>
+		<td>{carListing.instantBookCarLocation}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.instant_book_other_location" /></td>
+		<td>{carListing.instantBookOtherLocation}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.instant_book_guest_location" /></td>
+		<td>{carListing.instantBookGuestLocation}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.distance_from_choosen_location" /></td>
+		<td>{carListing.distanceFromChoosenLocation}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.availability" /></td>
+		<td>{carListing.availability}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.additional_rental_rules" /></td>
+		<td>{carListing.additionalRentalRules}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.instant_booking" /></td>
+		<td>{carListing.instantBooking}</td>
+	</tr>
+	<tr>
+		<td><f:translate key="tx_jaapprentals_domain_model_carlisting.number_of_seats" /></td>
+		<td>{carListing.numberOfSeats}</td>
+	</tr>
+</table>
+</html>

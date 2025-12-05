@@ -1,0 +1,329 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+    <f:layout name="Default" />
+
+    <f:section name="content">
+        <f:asset.css identifier="imageUploader" href="EXT:jaapp_rentals/Resources/Public/ImageUploader/dist/image-uploader.min.css" />
+        <f:asset.css identifier="googleIconMaterialFamily" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+        <f:asset.css identifier="dashboardListingEdit"
+                     href="EXT:jaapp_site_package/Resources/Public/Css/pages/Dashboard/listing-edit-final.css" />
+
+        <!-- Tab content for the edit listings page -->
+        <div class="tab-content">
+            <div class="edit-listing-details-container tab-pane active" id="editVehicleDetails" data-name="vehicleInfo">
+                <f:render partial="Dashboard/ListingEditHeader" arguments="{listing: listing, showButton: 'true'}" />
+                <div class="edit-vehicle-info-main mt-0 p-0">
+                    <div class="makers-info-container">
+                        <form action="" class="makers-info mx-0 mt-0">
+                            <div class="form-group">
+                                <label for="vehicleYear">{jsp:translate(key: 'year')}</label>
+                                <input type="number" class="form-control"
+                                       placeholder="{listing.year}"
+                                       id="vehicleYear" readonly disabled/>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleMake">{jsp:translate(key: 'make')}</label>
+                                <input type="text" class="form-control" id="vehicleMake" placeholder="{listing.make}"
+                                       disabled readonly />
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleModel">{jsp:translate(key: 'model')}</label>
+                                <input type="text" class="form-control" id="vehicleModel" placeholder="{listing.model}"
+                                       disabled readonly />
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleType">{jsp:translate(key: 'typeOfVehicle')}</label>
+                                <input type="text" class="form-control" id="vehicleType" placeholder="{listing.type.name}"
+                                       disabled readonly />
+                            </div>
+                        </form>
+                    </div>
+                    <div class="edit-listing-vehicle listing-info">
+                        <form action="#">
+                            <fieldset class="edit-listing-details mx-0">
+                                <div class="form-group edit-listing-location">
+                                    <label for="listCarForm-7-car-location">{jsp:translate(key: 'locationOfTheVehicle')}</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control vehicle-location form-field" id="listCarForm-7-car-location"
+                                            value="{listing.address}" name="location"
+                                        />
+                                    </div>
+                                    <div class="form-error d-none" id="wrongLocationSelectedText">
+                                        {jsp:translate(key: 'wrongLocationSelected')}
+                                    </div>
+
+                                    <input id="listCarForm-7-longitude" name="longitude"
+                                           class="longitude form-field" type="hidden" value="{listing.longitude}">
+                                    <input id="listCarForm-7-latitude" name="latitude" class="form-field"
+                                           type="hidden" value="{listing.lattitude}">
+                                </div>
+                                <div class="form-group edit-listing-price">
+                                    <label for="listingPrice">{jsp:translate(key: 'pricePerDay')}</label>
+                                    <div class="input-group">
+                                        <input class="form-control form-field" id="listingPrice" name="pricePerDay"
+                                               value="{listing.pricePerDay -> f:format.number(decimals: '0')}"/>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text" id="listingPriceAppend">CFA</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- the initial fuel type should be selected in the selected element and shouldn't show up in the list of options when editing the fuel type -->
+                                <div class="form-group edit-fuel-type">
+                                    <label for="listingFuelType">{jsp:translate(key: 'fuelType')}</label>
+                                    <select class="form-control form-field" id="listingFuelType" name="fuelType">
+                                        <f:for each="{fuelTypes}" as="type">
+                                            <option value="{type}" {f:if(condition: '{type} == {listing.fuelType}', then: 'selected')}>{type}</option>
+                                        </f:for>
+                                    </select>
+                                </div>
+                                <!-- the initial transmission should be selected in the selected element and shouldn't show up in the list of options when editing the transmission -->
+                                <div class="form-group edit-transmission-type">
+                                    <label for="listingTransmission">{jsp:translate(key: 'transmissionType')}</label>
+                                    <select class="form-control form-field" name="transmission" id="listingTransmission">
+                                        <f:alias map="{transmissions: {0: 'Manual', 1: 'Automatic'}}">
+                                            <f:for each="{transmissions}" as="trans">
+                                                <option value="{trans}" {f:if(condition: '{trans} == {listing.transmission}', then: 'selected')} >
+                                                    {trans}
+                                                </option>
+                                            </f:for>
+                                        </f:alias>
+                                    </select>
+                                </div>
+                                <!-- the initial colour should be selected in the selected element and shouldn't show up in the list of options when editing the colour -->
+                                <div class="form-group edit-vehicle-colour">
+                                    <label for="listingColour">{jsp:translate(key: 'vehicleColor')}</label>
+                                    <select class="form-control form-field" id="listingColour" name="color">
+                                        <f:for each="{colors}" as="color">
+                                            <option value="{color.uid}" {f:if(condition: '{color.uid} == {listing.color.uid}', then: 'selected')}>
+                                                {color.name}
+                                            </option>
+                                        </f:for>
+                                    </select>
+                                </div>
+                                <div class="form-group edit-listing-seat">
+                                    <label for="numberOfSeats">{jsp:translate(key: 'numberOfSeats')}</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control form-field" name="numberOfSeats"
+                                               id="numberOfSeats" value="{listing.numberOfSeats}"
+                                        />
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="edit-listing-features">
+                    <div>
+                        <div class="edit-features-heading">
+                            <h2>{jsp:translate(key: 'vehicleFeatures')}</h2>
+                            <span class="form-text">
+                                {jsp:translate(key: 'selectVehicleFeatures')}
+                            </span>
+                        </div>
+                        <div class="edit-features-container input-group">
+                            <form class="edit-features">
+                                <fieldset>
+                                    <ul class="inputs-list" id="carFeaturesList">
+                                        <f:for each="{features}" as="feature">
+                                            <f:if condition="{feature.uid} == 16">
+                                                <f:else>
+                                                    <li class="form-check">
+                                                        <input class="form-check-input form-feature" name="features[]" type="checkbox"
+                                                               value="{feature.uid}" id="feature-{feature.uid}"
+                                                               {f:if(condition: '{jr:inArray(needle: feature.uid, haystack: listingFeatureIds)}', then: 'checked')} />
+                                                        <label class="form-check-label" for="feature-{feature.uid}">
+                                                            {feature.name}
+                                                        </label>
+                                                        <f:if condition="{feature.uid} == 16">
+                                                            <span class="form-text d-block">
+                                                                {jsp:translate(key: 'driverIncludedNote')}
+                                                            </span>
+                                                        </f:if>
+                                                    </li>
+                                                </f:else>
+                                            </f:if>
+                                        </f:for>
+                                        <li class="form-check">
+                                            <input class="form-check-input form-feature" name="features[]" type="checkbox"
+                                                   value="{driverIncludedFeature.uid}" id="feature-{driverIncludedFeature.uid}"
+                                                   {f:if(condition: '{jr:inArray(needle: driverIncludedFeature.uid, haystack: listingFeatureIds)}', then: 'checked')} />
+                                            <label class="form-check-label" for="feature-{driverIncludedFeature.uid}">
+                                                {driverIncludedFeature.name}
+                                            </label>
+                                            <span class="form-text d-block">
+                                                    {jsp:translate(key: 'driverIncludedNote')}
+                                                </span>
+                                        </li>
+                                    </ul>
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group edit-vehicle-description">
+                    <div class="p-0">
+                        <form>
+                            <label for="editVehicleDescription">{jsp:translate(key: 'vehicleDescription')}</label>
+                            <textarea rows="10" class="form-control rich-text form-field" name="description"
+                                      id="editVehicleDescription"><f:format.raw>{listing.carDescription}</f:format.raw></textarea>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="confirm-updates">
+                    <button class="danger-btn revert-btn">
+                        <span>
+                            <span class="material-icons-sharp"> cancel </span>
+                            <span>{jsp:translate(key: 'revert')}</span>
+                        </span>
+                    </button>
+                    <button class="primary-btn" id="vehicleInfo-apply">
+                        <span>
+                            <span class="material-icons-sharp"> save </span>
+                            <span>{jsp:translate(key: 'apply')}</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <!-- Tab pane for listing rules -->
+            <div class="tab-pane edit-listing-details-container" id="editListingRules" data-name="rules">
+                <f:render partial="Dashboard/ListingEditHeader" arguments="{listing: listing, showButton: 'false'}" />
+                <div class="edit-rules mt-0 d-block">
+                    <form>
+                        <fieldset>
+                            <div class="edit-instant-book flex-row">
+                                <div>
+                                    <label class="label">{jsp:translate(key: 'instantBook')}</label>
+                                    <div class="form-text mt-0">
+                                        <f:format.raw>{jsp:translate(key: 'instantBookExplanation')}</f:format.raw>
+                                    </div>
+                                </div>
+                                <div class="edit-instant-book-check" id="EditBookOptions">
+                                    <div class="form-check">
+                                        <input class="form-check-input form-radio" type="radio" name="instantBook"
+                                               id="instantBookYes"
+                                               value="1"
+                                               {f:if(condition: '{listing.instantBooking}', then: 'checked')}
+                                        />
+                                        <label class="form-check-label" for="instantBookYes">
+                                            {jsp:translate(key: 'yes')}
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input form-radio" type="radio"
+                                               name="instantBook"
+                                               id="instantBookNo"
+                                               value="0"
+                                               {f:if(condition: '{listing.instantBooking}', else: 'checked')}
+                                        />
+                                        <label class="form-check-label" for="instantBookNo">
+                                            {jsp:translate(key: 'no')}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="edit-rental-rules">
+                                <div>
+                                    <h2 for="editRentalRules">{jsp:translate(key: 'rentalRules')}</h2>
+                                    <div class="form-text mt-0">
+                                        {jsp:translate(key: 'rulesAppliedToAllClients')}
+                                    </div>
+                                </div>
+                                <div class="edit-rules-container" id="editRentalRules">
+                                    <div class="edit-age-requirement-list" id="editRentalConditions">
+                                        <label class="label" for="ageRequirements">
+                                            {jsp:translate(key: 'ageRequirements')}
+                                        </label>
+                                        <div id="ageRequirements" class="d-block mt-0">
+                                            <f:for each="{rentalRules}" as="rule">
+                                                <f:if condition="{rule.uid} == 1 || {rule.uid} == 2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input form-feature" type="checkbox"
+                                                               value="{rule.uid}"
+                                                               name="rentalConditions[]"
+                                                               id="rule-{rule.uid}"
+                                                               {f:if(condition: '{jr:inArray(needle: rule.uid, haystack: listingRulesIds)}', then: 'checked')}
+                                                        />
+                                                        <label class="form-check-label" for="rule-{rule.uid}">
+                                                            {rule.name}
+                                                        </label>
+                                                    </div>
+                                                </f:if>
+                                            </f:for>
+                                        </div>
+                                    </div>
+                                    <div class="edit-other-rental-rules" id="carRentalRules">
+                                        <label class="label" for="generalRules">{jsp:translate(key: 'generalRules')}</label>
+                                        <div id="generalRules" class="d-block mt-0">
+                                            <f:for each="{rentalRules}" as="rule">
+                                                <f:if condition="{rule.uid} == 1 || {rule.uid} == 2">
+                                                    <f:else>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input form-feature" type="checkbox"
+                                                                   value="{rule.uid}"
+                                                                   name="rentalConditions[]"
+                                                                   id="rule-{rule.uid}"
+                                                                   {f:if(condition: '{jr:inArray(needle: rule.uid, haystack: listingRulesIds)}', then: 'checked')}
+                                                            />
+                                                            <label class="form-check-label" for="rule-{rule.uid}">
+                                                                {rule.name}
+                                                            </label>
+                                                        </div>
+                                                    </f:else>
+                                                </f:if>
+                                            </f:for>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="label" for="additionalRules">
+                                        {jsp:translate(key: 'additionalRules')}
+                                    </label>
+                                    <textarea rows="10" class="form-control rich-text form-field" name="additionalRentalRules"
+                                              id="additionalRules"><f:format.raw>{listing.additionalRentalRules}</f:format.raw></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <f:render partial="Dashboard/ListingEditActionButtons"
+                                  arguments="{revertId: 'rulesRevert', applyId: 'rulesApply'}" />
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab pane for editing images -->
+            <f:render partial="Dashboard/EditImagesTab" arguments="{_all}" />
+        </div>
+
+        <div id="overlay">
+            <div class="cv-spinner">
+                <span class="spinner"></span>
+            </div>
+        </div>
+        <div class="hiddenFields d-none">
+            <input type="hidden" id="listingId" value="{listing.uid}" />
+            <input type="hidden" id="listingUpdateUrl"
+                   value="{f:uri.action(action: 'ajaxUpdateListing', controller: 'Dashboard', pageType: 6000)}" />
+            <span id="dataUpdatedText">{jsp:translate(key: 'dataUpdatedSuccessfully')}</span>
+        </div>
+
+        <f:asset.script identifier="googleMaps"
+                        defer="true"
+                        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCsks3t3z5zq58GurGy1e90AtkxbAKktsA&libraries=places&callback=mapsPlaceAutocomplete&v=3" />
+        <f:asset.script identifier="ckeditor" src="https://cdn.ckeditor.com/4.20.0/basic/ckeditor.js" />
+        <f:asset.script identifier="listVehicleFormHandler"
+                        src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/Listing/listVehicleFormHandler.min.js" />
+        <f:asset.script identifier="imageUploaderJs" src="EXT:jaapp_rentals/Resources/Public/ImageUploader/dist/image-uploader.min.js" />
+        <f:asset.script identifier="jqueryUiTouchPunch" src="EXT:jaapp_rentals/Resources/Public/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js" />
+        <f:asset.script identifier="jqueryUi" src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js" />
+        <f:asset.script identifier="imageUploadProcessing"
+                        src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Listing/imageUploadProcessing.js" />
+        <f:asset.script identifier="listingEditHandler"
+                        src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/Dashboard/listingEditHandler.min.js" />
+    </f:section>
+</html>

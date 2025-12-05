@@ -1,0 +1,99 @@
+<div class="form-page">
+    <p class="mb-4">
+        <f:format.raw>
+            {jsp:translate(key: 'asterixFieldsRequiredNote')}
+        </f:format.raw>
+    </p>
+
+    <div class="instant-book">
+        <div>
+            <label for="instantBookOptions">{jsp:translate(key: 'instantBook')}</label>
+            <ul class="form-text-box" id="form-text-box2">
+                <li class="form-text">
+                    <f:format.raw>
+                        {jsp:translate(key: 'instantBookExplanation')}
+                    </f:format.raw>
+                </li>
+            </ul>
+        </div>
+        <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'instant-booking\')}'}">
+            <f:render partial="Field/Field" arguments="{element: element, doNotShowLabel: 1}" contentAs="elementContent">
+                <div class="instant-book-check" id="instantBookOptions">
+                    <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                        <div class="form-check">
+                            <f:form.radio
+                                property="{element.identifier}"
+                                id="{element.uniqueIdentifier}-{idIterator.index}"
+                                class="{element.properties.elementClassAttribute} form-check-input"
+                                value="{value}"
+                                errorClass="{element.properties.elementErrorClassAttribute}"
+                                additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                            />
+                            <label class="form-check-label" for="{element.uniqueIdentifier}-{idIterator.index}">
+                                {formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}
+                            </label>
+                        </div>
+                    </f:for>
+                </div>
+            </f:render>
+        </f:alias>
+    </div>
+
+    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'car-features\')}'}">
+        <div class="car-features-container mb-3">
+            <div>
+                <label for="carFeaturesList">{jsp:translate(key: 'vehicleFeatures')}&#42;</label>
+                <div class="form-text">{jsp:translate(key: 'selectVehicleFeatures')}</div>
+                <ul class="form-text-box">
+                    <li class="form-text">
+                        <f:format.raw>
+                            {jsp:translate(key: 'driverIncludedNote')}
+                        </f:format.raw>
+                    </li>
+                </ul>
+            </div>
+            <div class="add-features input-group">
+                <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                    <ul class="inputs-list mb-2" id="carFeaturesList">
+                        <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                            <li class="form-check">
+                                <f:form.checkbox
+                                    property="{element.identifier}"
+                                    multiple="1"
+                                    id="{element.uniqueIdentifier}-{idIterator.index}"
+                                    class="form-check-input"
+                                    value="{value}"
+                                    errorClass="{element.properties.elementErrorClassAttribute}"
+                                    additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                                />
+                                <label class="form-check-label" for="{element.uniqueIdentifier}-{idIterator.index}">
+                                    {formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}
+                                </label>
+                            </li>
+                        </f:for>
+                    </ul>
+                </f:render>
+            </div>
+        </div>
+    </f:alias>
+
+    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'car-description\')}'}">
+        <div class="additional-description-text">
+            <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'vehicleDescription')}</label>
+            <div class="form-text">
+                {jsp:translate(key: 'vehicleDescriptionText')}
+            </div>
+            <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                <f:form.textarea
+                    property="{element.identifier}"
+                    id="{element.uniqueIdentifier}"
+                    class="{element.properties.elementClassAttribute} form-control rich-text"
+                    rows="{element.properties.rows}"
+                    cols="{element.properties.cols}"
+                    errorClass="{element.properties.elementErrorClassAttribute}"
+                    additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                />
+            </f:render>
+        </div>
+    </f:alias>
+</div>

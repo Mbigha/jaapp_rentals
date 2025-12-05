@@ -1,0 +1,108 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<div class="modal" id="bokingConfirmationModal">
+    <div
+        class="modal-dialog modal-fullscreen-sm-down"
+        id="modal-dialog-book"
+    >
+        <div class="modal-content" id="modal-content-book">
+            <div class="modal-header border" id="modal-header-book">
+                <div class="confirm-booking-header">
+                    <span class="confirm-booking-heading">{jsp:translate(key: 'confirmBooking')}</span>
+                    <!--this cancels the booking process, closes the model and takes the user back to the single-listings page-->
+                    <button class="cancel-btn" data-bs-dismiss="modal">
+                        {jsp:translate(key: 'cancel')}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body mt-0" id="modal-body-book">
+                <div class="confirm-booking-top">
+                    <f:image image="{listing.pictures.0}" class="vehicle-img-confirm border" />
+                    <h3 class="vehicle-title">{listing.make} {listing.model} {listing.year}</h3>
+                </div>
+                <div class="confirm-booking-middle">
+                    <h4 style="margin-bottom: 8px">{jsp:translate(key: 'bookingDetails')}</h4>
+                    <div class="pick-return-details">
+                        <div class="pickup-detials">
+                            <div id="pickup-date">
+                                <span style="margin-right: 8px">{jsp:translate(key: 'pickup')}:</span>
+                                <div>
+                                    <span class="pickup-date-text">
+                                        {jr:listing.modifyDateString(date: pickupDropoffDatesAndTime.pickupDate)}
+                                    </span>
+                                </div>
+                                <span style="margin-right: 8px">,</span>
+                                <span style="margin-right: 3px">{jsp:translate(key: 'at')}</span>
+                                <div>
+                                    <span class="pickup-time-text">{pickupDropoffDatesAndTime.pickupTime}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropoff-detials">
+                            <div id="dropoff-date">
+                                <span style="margin-right: 8px">{jsp:translate(key: 'return')}:</span>
+                                <div>
+                                    <span class="dropoff-date-text">
+                                        {jr:listing.modifyDateString(date: pickupDropoffDatesAndTime.dropoffDate)}
+                                    </span>
+                                </div>
+                                <span style="margin-right: 8px">,</span>
+                                <span style="margin-right: 3px">{jsp:translate(key: 'at')}</span>
+                                <div>
+                                    <span class="dropoff-time-text">
+                                        {pickupDropoffDatesAndTime.dropoffTime}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cost-details">
+                        <h4 style="margin-bottom: 8px">{jsp:translate(key: 'costSummary')}</h4>
+                        <div class="trip-length">
+                            <span>{jsp:translate(key: 'duration')}:</span>
+                            <span class="days-count trip-days-count">{numberOfDays}</span>
+                            <span class="dayString">
+                                <f:render partial="CarListing/SingularPlural"
+                                          arguments="{items: numberOfDays, key: 'day'}" />
+                            </span>
+                        </div>
+                        <div class="total-cost">
+                            <span>{jsp:translate(key: 'totalAmount')}:</span>
+                            <span class="currency">FCFA</span>
+                            <span class="booking-total amountFormat trip-amount">{totalAmount}</span>
+                        </div>
+                    </div>
+                    <div class="primary-location-modal">
+                        <h3>{jsp:translate(key: 'pickupAndReturnLocation')}</h3>
+                        <div class="primary-location-text">
+                            <img
+                                class="map-location-dot"
+                                src="{settings.iconsDirectory}/map-location-dot.svg"
+                                alt="icon"
+                            />
+                            <div class="listing-location">
+                                <h4>
+                                    {jsp:translate(key: 'around')} {v:format.replace(substring: ', Cameroon', content: listing.address, replacement: '')}.
+                                </h4>
+                                <span>
+                                    {jsp:translate(key: 'receiveExactLocationAfterBooking')}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirm-booking-bottom"></div>
+            </div>
+            <div class="modal-footer" id="modal-footer-book">
+                <div
+                    class="comfirm-bookng primary-btn confirmBookingBtn"
+                    data-bs-target="#bookingSuccessfulModal"
+                    data-bs-toggle="modal">
+                    <span>{jsp:translate(key: 'book')}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

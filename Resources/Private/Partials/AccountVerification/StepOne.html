@@ -1,0 +1,64 @@
+
+<div class="tab tab-0">
+    <div class="id-check-guidelines">
+        <h3>{jsp:translate(key: 'addProfilePhoto')}</h3>
+        <ul class="guidelines-text">
+            <li>
+                <img src="{settings.iconsDirectory}/important-12-filled.svg" alt="" />
+                {jsp:translate(key: 'clearlyShowFace')}
+            </li>
+            <li>
+                <img src="{settings.iconsDirectory}/save-filled.svg" />
+                {jsp:translate(key: 'saveProgressNotice')}
+            </li>
+            <li>
+                <img src="{settings.iconsDirectory}/picture-filled.svg" />
+                {jsp:translate(key: 'onlyPngOrJpeg')}
+            </li>
+        </ul>
+    </div>
+
+    <div class="imgUp">
+        <input type="hidden" id="profilePicPlaceholder"
+               value="{f:uri.image(src: settings.userProfilePicPlaceholder)}" />
+        <input id="existingProfilePhoto" type="hidden" value="{profilePhotoUrl}" />
+    </div>
+    <div class="profile-upload-container d-flex flex-column align-items-center imgUp">
+        <div class="upload-profile-photo image-preview">
+            <label for="profile-upload"
+                   class="upload-photo-text fw-normal w-100 h-100 cursor-pointer">
+                <img class="add-photo-icon" src="{settings.iconsDirectory}/camera-plus.svg" />
+                <div>
+                    <span class="click-lg">
+                        {jsp:translate(key: 'tapOrClickToUploadPhoto')}
+                    </span>
+                </div>
+            </label>
+        </div>
+        <span class="text-danger imageSelectError d-none">
+            {jsp:translate(key: 'selectedFileMustBeAnImage')}
+        </span>
+        <label class="fw-normal re-upload-link link-hover mt-2 change-photo d-none cursor-pointer"
+               for="profile-upload">
+            <a class="d-inline">{jsp:translate(key: 'changePhoto')}</a>
+        </label>
+        <input type="file"
+               id="profile-upload"
+               name="profilePhoto"
+               value="upload Photo"
+               style="width: 0px; height: 0px; overflow: hidden;"
+               class="uploadFile img border-0 p-0" />
+    </div>
+
+    <span id="tab-0-success-message" class="text-success text-center tab-success-message" style="display: none;">
+
+    </span>
+    <div class="d-none">
+        <span id="dataSavedSuccessfullyText">{jsp:translate(key: 'dataSavedSuccessfully')}</span>
+        <span id="savingText">{jsp:translate(key: 'saving')} ...</span>
+    </div>
+    <div id="tab-0-save" class="secondary-btn save-btn cursor-pointer c-btn">
+        <img src="{settings.iconsDirectory}/save-filled.svg" />
+        {jsp:translate(key: 'saveProgress')}
+    </div>
+</div>

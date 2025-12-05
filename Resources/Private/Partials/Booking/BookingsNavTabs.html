@@ -1,0 +1,33 @@
+
+<ul class="nav nav-tabs" id="bookingsTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active"
+           id="pendingBookings"
+           data-toggle="tab"
+           href="#pending" role="tab"
+           aria-controls="pending"
+           aria-selected="true">
+            Pending
+            <f:if condition="{newPendingCount} > 0">
+                <span class="badge badge-info pendingBookings__badge">
+                    {newPendingCount}
+                </span>
+            </f:if>
+        </a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link"
+           id="acceptedBooking"
+           data-toggle="tab"
+           href="#accepted" role="tab"
+           aria-controls="accepted"
+           aria-selected="false">
+            Accepted
+            <f:if condition="{newAcceptedCount} > 0">
+                <span class="badge badge-info acceptedBooking__badge">
+                    {newAcceptedCount}
+                </span>
+            </f:if>
+        </a>
+    </li>
+</ul>

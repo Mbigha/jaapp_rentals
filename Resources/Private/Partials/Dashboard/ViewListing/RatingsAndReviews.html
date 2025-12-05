@@ -1,0 +1,61 @@
+
+<div class="listing-details-container tab-pane" id="viewRatingReviews">
+    <div class="review-main-container">
+        <f:render partial="Dashboard/ListingEditHeader" arguments="{listing: listing, showButton: 'false'}" />
+        <div class="single-bottom ratings-reviews">
+            <f:if condition="{totalReviews}">
+                <f:then>
+                    <div class="reviews-top mt-0">
+                        <div>
+                            {listing.numberOfTrips}
+                            <f:render partial="CarListing/SingularPlural"
+                                      arguments="{items: listing.numberOfTrips, key: 'rental'}" />
+                        </div>
+                        <span class="single-separator">-</span>
+                        <div class="ratings">
+                            <img
+                                class="star"
+                                src="{settings.iconsDirectory}/star.svg"
+                                alt="ratings icon"
+                            />
+                            <span class="listing-rating-text">{averageRating}</span>
+                        </div>
+                        <div class="listing-review-count">
+                            <span>
+                                (<span>{totalReviews}</span>
+                                    <span>
+                                        <f:render partial="CarListing/SingularPlural"
+                                                  arguments="{items: totalReviews, key: 'rating'}" />
+                                    </span>
+                                )
+                            </span>
+                        </div>
+                    </div>
+                    <div class="review-main">
+                        <f:for each="{reviews}" as="review">
+                            <f:render partial="Review/SingleReview" arguments="{review: review}" />
+                        </f:for>
+                        <div class="all-reviews-btn load-more text-start" style="display: none;">
+                            <a class="all-reviews-link pe-auto"></a>
+                            <span>{jsp:translate(key: 'viewMore')}</span>
+                        </div>
+                    </div>
+
+                    <div class="hiddenFields">
+                        <input type="hidden" id="listingId" value="{listing.uid}" />
+                        <input type="hidden" id="row" value="0" />
+                        <input type="hidden" id="total" value="{totalReviews}" />
+                        <input type="hidden" id="itemsPerPage" value="{itemsPerPage}" />
+                        <input type="hidden" id="loadMoreListingReviewsUrl"
+                               value="{f:uri.action(action: 'loadMoreListingReviews', controller: 'Review', pluginName: 'Rentals', pageType: 5050, pageUid: '{settings.listingDetailPageId}')}" />
+                    </div>
+                </f:then>
+                <f:else>
+                    <div class="reviews-top mt-0">
+                        {jsp:translate(key: 'noReviews')}
+                    </div>
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+</div>

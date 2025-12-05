@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_review.xlf" date="2022-09-17T13:45:14Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="rating.description" resname="rating.description">
+				<source>rating</source>
+			</trans-unit>
+			<trans-unit id="content.description" resname="content.description">
+				<source>content</source>
+			</trans-unit>
+			<trans-unit id="show_review.description" resname="show_review.description">
+				<source>showReview</source>
+			</trans-unit>
+			<trans-unit id="date_submitted.description" resname="date_submitted.description">
+				<source>dateSubmitted</source>
+			</trans-unit>
+			<trans-unit id="review_window_close_timestamp.description" resname="review_window_close_timestamp.description">
+				<source>reviewWindowCloseTimestamp</source>
+			</trans-unit>
+			<trans-unit id="reviewer.description" resname="reviewer.description">
+				<source>reviewer</source>
+			</trans-unit>
+			<trans-unit id="guest.description" resname="guest.description">
+				<source>guest</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -1,0 +1,67 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+<f:layout name="Default" />
+
+<f:section name="content">
+    <div class="row">
+        <div class="col-md-7">
+            <f:for each="{conversations}" as="conversation">
+                <f:variable name="showUrl" value="{f:uri.action(action: 'show', pluginName: 'Conversations', pageUid: '{settings.conversationDetailPageId}', arguments: '{conversation: conversation}')}#lastMessageId{conversation.lastMessage.uid}" />
+                <f:variable name="unread" value="{jr:conversation.unread(message: conversation.lastMessage)}" />
+                <div class="conversation border p-2 {f:if(condition: unread, then: 'unread')}">
+                    <div class="row">
+                        <div class="col-2">
+                            <a href="{showUrl}">
+                                <f:if condition="{jr:conversation.loggedInUserIsGuest(conversation: conversation)}">
+                                    <f:then>
+                                        <f:image class="img-fluid image rounded-circle" image="{jr:getFirstItem(items: conversation.listing.pictures)}" />
+                                    </f:then>
+                                    <f:else>
+                                        <f:if condition="{conversation.guest.image}">
+                                            <f:then>
+                                                <f:image class="img-fluid image rounded-circle" image="{conversation.guest.image.0}" />
+                                            </f:then>
+                                            <f:else>
+                                                <f:render partial="UserProfilePhotoPlaceholder" />
+                                            </f:else>
+                                        </f:if>
+                                    </f:else>
+                                </f:if>
+                            </a>
+                        </div>
+                        <div class="col-10">
+                            <a href="{showUrl}" class="d-block">
+                                <p class="font-weight-bold">
+                                    <f:if condition="{unread}">
+                                        <span class="badge badge-primary">New</span>
+                                    </f:if>
+                                    <f:if condition="{jr:conversation.loggedInUserIsGuest(conversation: conversation)}">
+                                        <f:then>{conversation.host.firstName} {conversation.host.lastName}</f:then>
+                                        <f:else>{conversation.guest.firstName} {conversation.guest.lastName}</f:else>
+                                    </f:if>
+                                </p>
+                                <p>
+                                    <f:if condition="{jr:conversation.loggedInUserIsAuthorOfMessage(message: conversation.lastMessage)}">
+                                        <i class="fa fa-reply" aria-hidden="true"></i>
+                                    </f:if>
+                                    <span class="font-weight-bold">
+                                        {jr:listingFullName(listing: conversation.listing)}
+                                    </span>
+                                </p>
+                                <p>
+                                    <f:if condition="{jr:conversation.loggedInUserIsAuthorOfMessage(message: conversation.lastMessage)}">
+                                        <span>Me:</span>
+                                    </f:if>
+                                    <span>{jr:createExcerpt(text: conversation.lastMessage.content)}</span>
+                                </p>
+                            </a>
+                            <div class="d-flex justify-content-between mt-3">
+                                <i class="fa fa-trash invisible" aria-hidden="true"></i>
+                                <span class="small">{jr:conversation.formatTimestamp(timestamp: conversation.lastMessage.createdTimestamp, format: 'timeOrDate')}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </f:for>
+        </div>
+    </div>
+</f:section>

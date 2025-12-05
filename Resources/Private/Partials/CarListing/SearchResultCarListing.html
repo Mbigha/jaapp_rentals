@@ -1,0 +1,42 @@
+<div class="results-card">
+    <f:link.action action="show" target="_blank" pluginName="Rentals" controller="CarListing"
+                   pageUid="{settings.listingDetailPageId}"
+                   arguments="{carListing: listing}" />
+    <div class="results-vehicle-img">
+        <f:image image="{jr:getFirstItem(items: listing.pictures)}" />
+    </div>
+    <div class="card-body">
+        <div class="card-top">
+            <span class="card-heading">{listing.make} {listing.model} {listing.year}</span>
+            <f:if condition="{listing.ratingValue}">
+                <div class="listing-rating">
+                    <img
+                        class="star"
+                        src="{settings.iconsDirectory}/star.svg"
+                        alt="ratings icon"
+                    />
+                    <span class="small">{listing.ratingValue}</span>
+                </div>
+            </f:if>
+        </div>
+        <div class="card-bottom">
+            <div class="listing-details">
+                <div class="transmission">
+                    <span>{listing.transmission}</span>
+                </div>
+                <div class="listing-location">
+                    <span>{jr:fetchLocationNameFullAdressName(address: listing.address)}</span>
+                </div>
+            </div>
+            <div class="price">
+								<span class="currency-symbol">FCFA
+									<span>
+                                        {listing.pricePerDay -> f:format.number(decimals: '0')}
+                                    </span>
+									<br />
+									<span>{f:translate(id: 'perDay')}</span>
+								</span>
+            </div>
+        </div>
+    </div>
+</div>

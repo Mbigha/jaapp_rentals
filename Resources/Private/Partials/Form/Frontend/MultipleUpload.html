@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="imageUploader" href="EXT:jaapp_rentals/Resources/Public/ImageUploader/dist/image-uploader.min.css" />
+<f:asset.css identifier="googleIconMaterialFamily" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+
+<formvh:renderRenderable renderable="{element}">
+    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+        <div id="carPictures" style="cursor: pointer"></div>
+        <span class="primary-btn mt-2 -pointer d-inline-block shadow-none"
+              onclick="$('#carPictures .image-uploader').click()">
+            {jsp:translate(key: 'addPictures')}
+        </span>
+        <span class="uploadRequired d-none d-block error">
+            {f:translate(key: 'validator.notempty.empty', extensionName: 'JaappRentals')}
+        </span>
+    </f:render>
+</formvh:renderRenderable>
+
+<f:asset.script identifier="imageUploaderJs" src="EXT:jaapp_rentals/Resources/Public/ImageUploader/dist/image-uploader.min.js" />
+<f:asset.script identifier="jqueryUiTouchPunch" src="EXT:jaapp_rentals/Resources/Public/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js" />
+<f:asset.script identifier="imageUploadProcessing" src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Listing/imageUploadProcessing.js" />
+</html>

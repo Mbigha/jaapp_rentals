@@ -1,0 +1,12 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          formElementsDefinition:
+            SingleSelectWithVehicleMark:
+              __inheritances:
+                10: 'TYPO3.CMS.Form.prototypes.standard.formElementsDefinition.SingleSelect'
+              implementationClassName: 'Jaapp\JaappRentals\Domain\Model\FormElements\VehicleMarkOptions'
+              renderingOptions:
+                templateName: 'SingleSelect'

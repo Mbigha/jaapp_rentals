@@ -1,0 +1,12 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          formElementsDefinition:
+            MultipleUpload:
+              __inheritances:
+                10: 'TYPO3.CMS.Form.prototypes.standard.formElementsDefinition.ImageUpload'
+              implementationClassName: 'Jaapp\JaappRentals\Domain\Model\FormElements\MultipleUpload'
+              renderingOptions:
+                templateName: 'MultipleUpload'

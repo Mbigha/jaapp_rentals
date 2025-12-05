@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_vehiclemark.xlf" date="2022-10-21T23:22:40Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="name.description" resname="name.description">
+				<source>name</source>
+			</trans-unit>
+			<trans-unit id="models.description" resname="models.description">
+				<source>models</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

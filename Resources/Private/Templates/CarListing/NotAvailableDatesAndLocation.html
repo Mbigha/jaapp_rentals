@@ -1,0 +1,163 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <f:render partial="Dashboard/ContentHeader" arguments="{localisationId: 'carListing.editListing'}" />
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3">
+                        <f:render partial="Dashboard/FormNavigation" arguments="{_all}" />
+                    </div>
+                    <!-- /.col (LEFT) -->
+                    <div class="col-md-8">
+                        <f:form action="update" controller="CarListing"
+                                objectName="carListing"
+                                object="{carListing}"
+                                pluginName="Listings"
+                                method="post">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>
+                                            {f:translate(id: 'carListing.notAvailableDays')}
+                                        </label>
+                                        <f:form.textfield class="form-control" name="notAvailableDays"
+                                                          additionalAttributes="{autocomplete: 'off'}"
+                                                          id="notAvailableDays" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>
+                                            {f:translate(id: 'carListing.savedNotAvailableDays')}
+                                        </label>
+                                        <div>
+                                            <ul>
+                                                <f:for each="{formatedNotAvailableDates}" as="date">
+                                                    <li>{date}</li>
+                                                </f:for>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <f:comment>
+                                <div id="pickupDropoffLocations">
+                                    <div>
+                                        <h3>{f:translate(id: 'carListing.pickupAndDropoffLocations')}</h3>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card">
+                                                <div class="card-body p-0">
+                                                    <table class="table">
+                                                        <thead>
+                                                        <tr>
+                                                            <th>{f:translate(id: 'dashboardForm.location')}</th>
+                                                            <th>{f:translate(id: 'carListing.deliveryAndRecieveAtLocationPrice')}</th>
+                                                            <th style="width: 40px"></th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        <tr>
+                                                            <td>{carListing.address}</td>
+                                                            <td>
+                                                                <div class="input-group">
+                                                                    <f:form.textfield class="form-control"
+                                                                                      value="0"
+                                                                                      disabled="1" />
+                                                                    <div class="input-group-append">
+                                                                        <span class="input-group-text">FCFA</span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <f:for each="{carListing.additionalPickupDropoffLocations}" as="location" iteration="iterator">
+                                                            <tr>
+                                                                <td>
+                                                                    <input class="form-control location"
+                                                                           value="{location.address}"
+                                                                           required="required"
+                                                                           name="locationAndPrice[{iterator.index}][location]" />
+                                                                </td>
+                                                                <td>
+                                                                    <div class="input-group">
+                                                                        <input class="form-control number-separator"
+                                                                               value="{location.price}"
+                                                                               required="required"
+                                                                               name="locationAndPrice[{iterator.index}][price]" />
+                                                                        <div class="input-group-append">
+                                                                            <span class="input-group-text">FCFA</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <input type="hidden"
+                                                                           value="{location.uid}"
+                                                                           name="locationAndPrice[{iterator.index}][id]" />
+                                                                </td>
+                                                                <td>
+                                                                    <a class="btn btn-danger locationDelete"
+                                                                       data-uri="{f:uri.action(action: 'delete', controller: 'PickupDropOffLocation', pluginName: 'Listings', pageType:'6000', arguments:'{pickupDropOffLocation: location}', noCacheHash: 'true')}"
+                                                                       data-uid="{}">
+                                                                        {f:translate(id: 'delete')}
+                                                                    </a>
+                                                                </td>
+                                                            </tr>
+                                                        </f:for>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <di>
+                                    <a href="javascript:;" class="btn btn-primary" id="add-new-location">
+                                        {f:translate(id: 'dashboardForm.addNewPickupAndDropOffLocation')}
+                                    </a>
+                                </di>
+                            </f:comment>
+
+                            <div class="row">
+                                <f:form.hidden name="controllerAction" value="notAvailableDatesAndLocation" />
+                                <f:form.hidden id="notAvailableDatesString" value="{notAvailableDates}" />
+                                <f:form.hidden id="locationLabel"
+                                               value="{f:translate(id: 'carListing.pickupDropoffLocation')}" />
+                                <f:form.hidden id="deliveryAndRecieveAtLocationPriceLabel"
+                                               value="{f:translate(id: 'carListing.deliveryAndRecieveAtLocationPrice')}" />
+                                <f:form.hidden id="removeLabel"
+                                               value="{f:translate(id: 'remove')}" />
+                                <input type="hidden" id="deleteConfirmationMessage"
+                                       value="{f:translate(id: 'dashboardFormNav.locationDeletConfirmationMessage')}">
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <f:link.action class="btn btn-default" action="list">
+                                        {f:translate(id: 'dashboardForm.backToList')}
+                                    </f:link.action>
+                                    <f:form.submit class="btn btn-primary ml-3" value="{f:translate(key: 'dashboardForm.save')}" />
+                                    <f:link.action class="btn btn-primary ml-3"
+                                                   arguments="{carListing: carListing, templateName: 'ViewNotAvailableDatesAndLocation'}"
+                                                   action="viewVehicleListingData">
+                                        {f:translate(id: 'view')} {f:translate(id: 'dashboardFormNav.notAvailableDatesAndLocation')}
+                                    </f:link.action>
+                                </div>
+                            </div>
+                        </f:form>
+                    </div>
+                    <!-- /.col (RIGHT) -->
+                    <div class="col-md-1"></div>
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

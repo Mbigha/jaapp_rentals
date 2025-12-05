@@ -1,0 +1,47 @@
+
+<div class="tab-pane edit-listing-details-container" id="editListingImages" data-name="images">
+    <f:render partial="Dashboard/ListingEditHeader" arguments="{listing: listing, showButton: 'true'}" />
+    <div class="add-vehicle-images-container mt-0">
+        <div class="add-vehicle-images">
+            <form id="carPicturesUpload" enctype="multipart/form-data">
+                <label class="label">{jsp:translate(key: 'pictureOfVehicles')}</label>
+                <ul class="form-text-box edit-picture-tips" id="form-text-box">
+                    <span class="material-symbols-sharp"> tips_and_updates </span>
+                    <li class="form-text">
+                        <f:format.raw>{jsp:translate(key: 'maximumOfTenPictures')}</f:format.raw>
+                    </li>
+                    <li class="form-text">
+                        {jsp:translate(key: 'picturesShowingInteriorAndExterior')}
+                    </li>
+                    <li class="form-text">
+                        {jsp:translate(key: 'firstPictureIsMain')}
+                    </li>
+                    <li class="form-text">
+                        {jsp:translate(key: 'clickingCloseButton')}
+                    </li>
+                    <li class="form-text">
+                    <span class="add-image-mobile">
+                        {jsp:translate(key: 'addImageByTappingPlusIcon')}
+                    </span>
+                        <span class="drag-and-drop">
+                        {jsp:translate(key: 'clickingPlusIconOrDragAndDrop')}
+                    </span>
+                    </li>
+                </ul>
+                <div style="position: relative;">
+                    <div id="carPictures" style="cursor: pointer"></div>
+                    <div class="primary-btn add-new-image-btn" onclick="$('#carPictures .image-uploader').click()">
+                        <a href="#" class="view-listing">
+                        </a>
+                        <span class="material-symbols-sharp">add</span>
+                    </div>
+                </div>
+
+                <input type="hidden" class="form-field" name="preloadedPictures" id="preloadedPictures" value="{preloadedPictures}" />
+                <input type="hidden" class="form-field" name="newlyUploadedPictures" id="newlyUploadedPictures" />
+            </form>
+        </div>
+    </div>
+    <f:render partial="Dashboard/ListingEditActionButtons"
+              arguments="{revertId: 'imagesRevert', applyId: 'imagesApply'}" />
+</div>

@@ -1,0 +1,248 @@
+<f:asset.css identifier="select2Css" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+
+<div class="form-page">
+    <p class="mb-4">
+        <f:format.raw>
+            {jsp:translate(key: 'asterixFieldsRequiredNote')}
+        </f:format.raw>
+    </p>
+
+    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'car-location\')}'}">
+        <div class="input-container">
+            <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'vehicleLocation')}&#42;</label>
+            <div class="listing-location">
+                <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                    <f:form.textfield
+                        property="{element.identifier}"
+                        id="{element.uniqueIdentifier}"
+                        class="{element.properties.elementClassAttribute} form-control vehicle-location"
+                        errorClass="{element.properties.elementErrorClassAttribute}"
+                        placeholder="{jsp:translate(key: 'enterTheLocation')}"
+                        additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                    />
+                </f:render>
+                <div class="error d-none" id="wrongLocationSelectedText">
+                    {jsp:translate(key: 'wrongLocationSelected')}
+                </div>
+                <ul class="form-text-box">
+                    <li class="form-text">
+                        {jsp:translate(key: 'locationClientWillPickupVehicle')}
+                    </li>
+                    <li class="form-text">
+                        {jsp:translate(key: 'pleaseUseLocationFormat')}
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+        <f:asset.script identifier="googleMaps"
+                        defer="true"
+                        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCsks3t3z5zq58GurGy1e90AtkxbAKktsA&libraries=places&callback=mapsPlaceAutocomplete&v=3" />
+    </f:alias>
+
+    <div class="d-none hiddenFieldsRelatedToLocation">
+        <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'latitude\')}'}">
+            <f:render partial="{element.templateName}" arguments="{element: element}" />
+        </f:alias>
+
+        <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'longitude\')}'}">
+            <f:form.hidden
+                property="{element.identifier}"
+                id="{element.uniqueIdentifier}"
+                class="{element.properties.elementClassAttribute} longitude"
+                additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+            />
+        </f:alias>
+
+        <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'location-name\')}'}">
+            <f:render partial="{element.templateName}" arguments="{element: element}" />
+        </f:alias>
+    </div>
+
+    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'price-per-day\')}'}">
+        <div class="input-container">
+            <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'pricePerDay')} (CFA)&#42;</label>
+            <div class="listing-price">
+                <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                    <f:form.textfield
+                        property="{element.identifier}"
+                        id="{element.uniqueIdentifier}"
+                        class="{element.properties.elementClassAttribute} form-control"
+                        errorClass="{element.properties.elementErrorClassAttribute}"
+                        placeholder="{jsp:translate(key: 'enterPricePerDay')}"
+                        additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                    />
+                </f:render>
+                <ul class="form-text-box">
+                    <li class="form-text">
+                        {jsp:translate(key: 'howMuchToRentYourVehiclePerDay')}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </f:alias>
+
+    <div class="vehicle-details">
+        <div class="vh-stacks">
+            <div class="input-container">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'vehicle-year\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'yearOfVehicle')}&#42;</label>
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.select
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            options="{formvh:translateElementProperty(element: element, property: 'options')}"
+                            class="{element.properties.elementClassAttribute} form-select vehicle-year yearList"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            prependOptionLabel="{jsp:translate(key: 'select')}"
+                            prependOptionValue="{formvh:translateElementProperty(element: element, property: 'prependOptionValue')}"
+                        />
+                    </f:render>
+                </f:alias>
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'preset-vehicle-year\')}'}">
+                    <f:form.hidden
+                        property="{element.identifier}"
+                        id="vehicle-year-hidden"
+                    />
+                </f:alias>
+            </div>
+            <div class="vehicle-Brand">
+                <!-- displays a list of all available vehicle brands the user can select from. brands will be listed in alphabetic order -->
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'vehicle-mark\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'makeOfVehicle')}&#42;</label>
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.select
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            class="{element.properties.elementClassAttribute} form-select vehicle-make select2-field"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            prependOptionLabel="{jsp:translate(key: 'select')}"
+                            prependOptionValue="{formvh:translateElementProperty(element: element, property: 'prependOptionValue')}"
+                        />
+                    </f:render>
+                </f:alias>
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'preset-vehicle-make\')}'}">
+                    <f:form.hidden
+                        property="{element.identifier}"
+                        id="vehicle-mark-hidden"
+                    />
+                </f:alias>
+            </div>
+            <div class="vehicle-Model">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'vehicle-model\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'modelOfVehicle')}&#42;</label>
+                    <!-- displays a list of all available vehicle models the user can select from based on the brand they selected. Models will be listed/sorted in alphabetic order -->
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.select
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            class="{element.properties.elementClassAttribute} form-select vehicle-model select2-field"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            prependOptionLabel="{jsp:translate(key: 'select')}"
+                            prependOptionValue="{formvh:translateElementProperty(element: element, property: 'prependOptionValue')}"
+                        />
+                    </f:render>
+                </f:alias>
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'preset-vehicle-model\')}'}">
+                    <f:form.hidden
+                        property="{element.identifier}"
+                        id="vehicle-model-hidden"
+                    />
+                </f:alias>
+            </div>
+        </div>
+        <div class="vh-stacks">
+            <div class="vehicle-fuel-type">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'fuel-type\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'fuelType')}&#42;</label>
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.select
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            options="{formvh:translateElementProperty(element: element, property: 'options')}"
+                            class="{element.properties.elementClassAttribute} form-select reset-height"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                            prependOptionLabel="{jsp:translate(key: 'select')}"
+                            prependOptionValue="{formvh:translateElementProperty(element: element, property: 'prependOptionValue')}"
+                        />
+                    </f:render>
+                </f:alias>
+            </div>
+            <div class="vehicle-transmission">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'transmission\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'transmissionType')}&#42;</label>
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.select
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            options="{formvh:translateElementProperty(element: element, property: 'options')}"
+                            class="{element.properties.elementClassAttribute} form-select reset-height"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                            prependOptionLabel="{jsp:translate(key: 'select')}"
+                            prependOptionValue="{formvh:translateElementProperty(element: element, property: 'prependOptionValue')}"
+                        />
+                    </f:render>
+                </f:alias>
+            </div>
+            <div class="vehicle-colour">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'color\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'vehicleColor')}&#42;</label>
+                    <f:render partial="{element.templateName}" arguments="{element: element}" />
+                </f:alias>
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'preset-vehicle-color\')}'}">
+                    <f:form.hidden
+                        property="{element.identifier}"
+                        id="vehicle-color-hidden"
+                    />
+                </f:alias>
+            </div>
+        </div>
+        <div class="vh-stacks">
+            <div class="vehicle-type">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'vehicle-type\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'typeOfVehicle')}&#42;</label>
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.select
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            options="{formvh:translateElementProperty(element: element, property: 'options')}"
+                            class="{element.properties.elementClassAttribute} form-select reset-height"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                            prependOptionLabel="{jsp:translate(key: 'select')}"
+                            prependOptionValue="{formvh:translateElementProperty(element: element, property: 'prependOptionValue')}"
+                        />
+                    </f:render>
+                </f:alias>
+            </div>
+            <div class="input-container">
+                <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'number-of-seats\')}'}">
+                    <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'numberOfSeats')}&#42;</label>
+                    <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                        <f:form.textfield
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            type="number"
+                            placeholder="{jsp:translate(key: 'enterNumberOfSeats')}"
+                            class="{element.properties.elementClassAttribute} form-control"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                        />
+                    </f:render>
+                </f:alias>
+                <ul class="form-text-box">
+                    <li class="form-text">
+                        {jsp:translate(key: 'howManySeatsText')}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<f:asset.script identifier="select2Js" src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" />
+<f:asset.script identifier="selectFieldHandler"
+                src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Listing/_selectFieldsHandler.js" />
+

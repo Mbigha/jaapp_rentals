@@ -1,0 +1,71 @@
+
+<f:if condition="{f:count(subject: '{pastBookings}')} > 0">
+    <div class="booking-history recent-bookings" id="recentBookings">
+        <div class="booking-heading">
+            <span class="material-symbols-sharp"> history </span>
+            <div class="fw-semibold fs-5">{jsp:translate(key: 'recentBookings')}</div>
+        </div>
+        <table class="recent-bookings__table">
+            <thead>
+            <tr>
+                <th>{jsp:translate(key: 'listing')}</th>
+                <th>{jsp:translate(key: 'tracker')}</th>
+                <th>{jsp:translate(key: 'status')}</th>
+                <th class="check-details">{jsp:translate(key: 'more')}...</th>
+            </tr>
+            </thead>
+            <tbody>
+                <f:for each="{pastBookings}" as="booking">
+                    <tr class="recent-booking">
+                        <td>{jr:listingFullName(listing: booking.listing)}</td>
+                        <td>
+                            <f:switch expression="{jr:booking.getTrackerStatus(booking: booking)}">
+                                <f:case value="upcoming">{jsp:translate(key: 'upcoming')}</f:case>
+                                <f:case value="inProgress">{jsp:translate(key: 'inProgress')}</f:case>
+                                <f:case value="ended">{jsp:translate(key: 'ended')}</f:case>
+                            </f:switch>
+                        </td>
+                        <td class="status">{booking.status}</td>
+                        <td>
+                            <a data-id="{booking.uid}" class="text-capitalize action" role='button'
+                               data-vehicle="{jr:listingFullName(listing: booking.listing)}"
+                               data-pickup-date="{jr:listing.modifyDateString(date: booking.startDate)}"
+                               data-pickup-time="{booking.startTime}"
+                               data-return-date="{jr:listing.modifyDateString(date: booking.endDate)}"
+                               data-return-time="{booking.endTime}"
+                               data-location="{booking.location}"
+                               data-duration="{booking.duration}"
+                               data-amount="{booking.totalAmount}"
+                               data-host="{booking.owner.verifiedFirstName} {booking.owner.verifiedLastName}"
+                               data-guest="{booking.guest.verifiedFirstName} {booking.guest.verifiedLastName}"
+                               data-bs-target="#bookingDetailModal"
+                               data-bs-toggle="modal">
+                                {jsp:translate(key: 'view')}
+                                <span class="day-text d-none">
+                                    <f:render partial="CarListing/SingularPlural"
+                                          arguments="{items: '{booking.duration}', key: 'day'}" />
+                                </span>
+                            </a>
+                            <f:if condition="{booking.status} == 'accepted' && {jr:booking.getTrackerStatus(booking: booking)} == 'upcoming'">
+                                | <a data-id="{booking.uid}"
+                                   data-hours-to-pickup="{jr:booking.getNumberOfHoursToPickup(booking: booking)}"
+                                   class="text-capitalize action cancel" role='button'>
+                                    {jsp:translate(key: 'cancel')}
+                                </a>
+                            </f:if>
+                            <f:if condition="{jr:booking.readyForReview(booking: booking)}">
+                                | <a data-id="{booking.uid}"
+                                     data-subject=""
+                                     data-target="#reviewModal"
+                                     data-toggle="modal"
+                                     class="text-capitalize action review" role='button'>
+                                        {jsp:translate(key: 'review')}
+                                </a>
+                            </f:if>
+                        </td>
+                    </tr>
+                </f:for>
+            </tbody>
+        </table>
+    </div>
+</f:if>

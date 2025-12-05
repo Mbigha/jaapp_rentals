@@ -1,0 +1,89 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <f:render partial="Dashboard/ContentHeader" arguments="{localisationId: 'carListing.editListing'}" />
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3">
+                        <f:render partial="Dashboard/FormNavigation" arguments="{_all}" />
+                    </div>
+                    <!-- /.col (LEFT) -->
+                    <div class="col-md-8">
+                        <f:form action="update" controller="CarListing"
+                                objectName="carListing"
+                                object="{carListing}"
+                                pluginName="Listings"
+                                method="post">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>
+                                            {f:translate(id: 'carListing.features')}
+                                        </label>
+                                        <f:for each="{features}" as="feature">
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <f:form.checkbox property="features"
+                                                                     class="form-check-input"
+                                                                     multiple="true"
+                                                                     value="{feature.uid}" />
+                                                    {feature.name}
+                                                </label>
+                                            </div>
+                                        </f:for>
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.features'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label for="listCarForm-7-car-description">
+                                            {f:translate(id: 'carListing.description')}
+                                        </label>
+                                        <f:form.textarea class="form-control"
+                                                       property="carDescription"
+                                                       rows="10"
+                                                       cols="20"
+                                                       id="listCarForm-7-car-description" />
+                                        <f:render partial="Dashboard/ValidationErrors" arguments="{property: 'carListing.carDescription'}" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4"></div>
+                            </div>
+                            <div class="row">
+                                <f:form.hidden name="controllerAction" value="featuresAndDescription" />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <f:link.action class="btn btn-default" action="list">
+                                        {f:translate(id: 'dashboardForm.backToList')}
+                                    </f:link.action>
+                                    <f:form.submit class="btn btn-primary ml-3" value="{f:translate(key: 'dashboardForm.save')}" />
+                                    <f:link.action class="btn btn-primary ml-3"
+                                                   arguments="{carListing: carListing, templateName: 'ViewFeaturesAndDescription'}"
+                                                   action="viewVehicleListingData">
+                                        {f:translate(id: 'view')} {f:translate(id: 'dashboardFormNav.descriptionAndFeatures')}
+                                    </f:link.action>
+                                </div>
+                            </div>
+                        </f:form>
+                    </div>
+                    <!-- /.col (RIGHT) -->
+                    <div class="col-md-1"></div>
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

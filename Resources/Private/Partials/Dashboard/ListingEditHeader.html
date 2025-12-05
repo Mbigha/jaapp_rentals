@@ -1,0 +1,22 @@
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<div class="vehicle-info-main-top">
+    <h2 class="vehicle-title">
+        {listing.make} {listing.model}
+        <span>(<span class="vehicle-year">{listing.year}</span>)</span>
+    </h2>
+
+    <f:if condition="{showButton}">
+        <div class="top-quickActions">
+            <div class="primary-btn">
+                <f:link.action action="listingDetail" pageUid="{settings.dashboardViewListingsPage}"
+                               class="edit-listing-details"
+                               controller="Dashboard" arguments="{listing: listing}" />
+                <span>
+                <span class="material-symbols-sharp"> visibility </span>
+                <span class="mobile-hidden">{jsp:translate(key: 'viewListingInfo')}</span>
+            </span>
+            </div>
+        </div>
+    </f:if>
+</div>

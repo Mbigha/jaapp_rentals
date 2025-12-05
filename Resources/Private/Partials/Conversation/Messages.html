@@ -1,0 +1,55 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<div class="d-block" id="messages">
+    <f:variable name="todayString" value="{jsp:translate(key: 'today')}" />
+    <f:if condition="{groupedMessages}">
+        <f:for each="{groupedMessages}" as="messageGroup" key="key">
+            <div id="section{key}" class="border-top messageGroup my-4
+        {f:if(condition: '{messageGroup.date} == {todayString}', then: 'today')}">
+                <p class="text-center messageGroupDate">
+                                <span class="messageSectionDate d-inline-block py-1 px-2 mb-2 small border rounded-pill" style="background: white;">
+                                    {messageGroup.date}
+                                </span>
+                </p>
+
+                <div class="groupMessages d-flex flex-column">
+                    <f:for each="{messageGroup.messages}" as="message">
+                        <f:if condition="{jr:conversation.loggedInUserIsAuthorOfMessage(message: message)}">
+                            <f:then>
+                                <div class="from-host message" id="lastMessageId{message.uid}">
+                                    {message.content -> f:format.html()}
+                                    <span class="text-end text-dark small time d-block">
+                                    {jr:conversation.formatTimestamp(timestamp: message.createdTimestamp, format: 'H:s')}
+                                </span>
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <div class="from-guest message" id="lastMessageId{message.uid}">
+                                    {message.content -> f:format.html()}
+                                    <span class="text-end text-dark small time d-block">
+                                    {jr:conversation.formatTimestamp(timestamp: message.createdTimestamp, format: 'H:s')}
+                                </span>
+                                </div>
+                            </f:else>
+                        </f:if>
+                    </f:for>
+                </div>
+            </div>
+        </f:for>
+    </f:if>
+    <!--                    <p class="from-guest margin-b_none"-->
+    <!--                    >It was loud. We just laid there and said &ldquo;is this an-->
+    <!--                        earthquake? I think this is an earthquake.&rdquo;</p-->
+    <!--                    >-->
+    <!--                    <p class="from-guest"-->
+    <!--                    >Like is this an earthquake just go back to sleep</p-->
+    <!--                    >-->
+    <!--                    <p class="from-guest margin-b_one"-->
+    <!--                    >It&rsquo;s more like &ldquo;this is an earthquake. Check the-->
+    <!--                        Internet. Yup. Earthquake. This is the size. This is the-->
+    <!--                        epicenter. Check social media. Make sure the East Coast knows-->
+    <!--                        I&rsquo;m alive. Okay, try and go back to sleep.&rdquo;</p-->
+    <!--                    >-->
+    <!--                    <p class="from-host">Glad you&rsquo;re safe</p>-->
+</div>

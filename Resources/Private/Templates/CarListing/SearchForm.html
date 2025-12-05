@@ -1,0 +1,132 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:asset.css identifier="jqueryUiCss"
+                 href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/themes/base/jquery-ui.min.css" />
+    <f:asset.css identifier="timepickerCss"
+                 href="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.css" />
+
+    <f:variable name="iconsDirectory">{settings.iconsDirectory}</f:variable>
+
+    <div class="col-10 col-md-11 col-xl-12 mx-auto">
+        <div id="carSearchForm" class="section-scrollto-fix"></div>
+        <f:form action="searchResults" pluginName="Rentals" class="listingSearchForm search-form" name="demand"
+                object="{demand}" pageUid="{settings.searchResultsPageId}">
+            <div class="row">
+                <div class="col-12 col-xl-5 form-group">
+                    <label for="car-location">{f:translate(key: 'listingSearchForm.location')}</label>
+                    <div class="search-form__input-group">
+                        <span class="search-form__icon material-symbols-sharp"> location_on </span>
+                        <f:form.textfield class="form-control ed-se-input reset-height location search-form__input"
+                                          property="location"
+                                          required="required"
+                                          additionalAttributes="{autocomplete: 'off'}"
+                                          id="car-location"
+                                          placeholder="{jsp:translate(key: 'pickupAndReturnLocation')}" />
+                        <div class="locationSuggestions d-none">
+                            <ul>
+                                <li class="currentLocation locationSuggestions__suggestion"
+                                    data-value="{f:translate(id: 'listingSearchForm.yourCurrentLocation')}">
+                                    {f:translate(id: 'listingSearchForm.yourCurrentLocation')}
+                                </li>
+                            </ul>
+                            <ul class="locationSuggestions__googleMapsSuggestions"></ul>
+                            <ul class="locationSuggestions__nonGoogleMapsSuggestions"></ul>
+                        </div>
+                        <f:if condition="{jr:getSessionData(sessionKey: 'locationEmpty')}">
+                            <span class="error">
+                                {f:translate(id: "validator.notempty.empty")}
+                            </span>
+                        </f:if>
+                        <input type="hidden" id="currentLocationSelected" value="0" />
+                    </div>
+                </div>
+                <div class="row col-12 col-xl-6">
+                    <div class="col-12 col-md-6 form-group pe-0">
+                        <label>{f:translate(key: 'pickupDateAndTime')}</label>
+                        <div class="d-flex">
+                            <div class="col-7">
+                                <div class="search-form__input-group">
+                                    <span class="search-form__icon material-symbols-sharp"> date_range </span>
+                                    <f:form.textfield class="datepickerToday search-form--br-0 not-rounded-end pickupDate form-control reset-height search-form__input"
+                                                      property="pickupDate" />
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="search-form__input-group">
+                                    <span class="search-form__icon material-symbols-sharp"> schedule </span>
+                                    <f:form.textfield class="timepicker pick-up-time form-control ed-se-input reset-height search-form__input not-rounded-start"
+                                                      additionalAttributes="{readonly: 'readonly'}"
+                                                      id="pickupTime"
+                                                      property="pickupTime" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 form-group pe-0">
+                        <label>{f:translate(key: 'returnDateAndTime')}</label>
+                        <div class="d-flex">
+                            <div class="col-7">
+                                <div class="search-form__input-group">
+                                    <span class="search-form__icon material-symbols-sharp"> date_range </span>
+                                    <f:form.textfield property="returnDate" class="form-control search-form__input ed-se-input datepickerTomorrow reset-height dropoffDate returnDate searchFormField"
+                                                      additionalAttributes="{autocomplete: 'off', readonly: 'readonly'}"
+                                                      id="dropOffDate"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-5">
+                                <div class="search-form__input-group">
+                                    <span class="search-form__icon material-symbols-sharp"> schedule </span>
+                                    <f:form.textfield id="dropoffTime"
+                                                      class="searchFormField search-form__input timepicker dropoff-time form-control ed-se-input reset-height not-rounded-start"
+                                                      additionalAttributes="{readonly: 'readonly'}"
+                                                      property="dropoffTime" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-xl-1 form-group">
+                    <label class="invisible">label</label>
+                    <button class="search-form__btn w-100 d-xl-none" type="submit">{jsp:translate(key: 'search')}</button>
+                    <button class="search-form__btn w-100 d-none d-xl-inline-block" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div>
+                <f:form.hidden id="selectedLongitude" property="longitude" class="longitude" />
+                <f:form.hidden id="selectedLatitude" property="latitude" />
+            </div>
+        </f:form>
+        <div>
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <input type="hidden" id="locationAccessDeniedError"
+           value="{f:translate(key: 'locationAccessDeniedError') -> f:format.raw()}">
+    <input type="hidden" id="errorModalHeader" value="{f:translate(key: 'error')}">
+    <span class="warning location-error d-none">
+        <f:translate id="locationError" />
+    </span>
+
+    <f:asset.script identifier="googleMaps"
+                    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCsks3t3z5zq58GurGy1e90AtkxbAKktsA&libraries=places" />
+    <f:asset.script identifier="bootbox"
+                    src="https://cdnjs.cloudflare.com/ajax/libs/bootbox.js/5.5.2/bootbox.min.js" />
+    <f:asset.script identifier="timepicker"
+                    src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js" />
+    <f:asset.script identifier="select2Js" src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" />
+    <f:asset.script identifier="locationAutosuggestionProcessor"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/CarSearch/mapsLocationProcessing.min.js" />
+    <f:asset.script identifier="carSearchHandler"
+                    type="module"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/CarSearch/carSearchHandler.min.js" />
+</f:section>
+</html>

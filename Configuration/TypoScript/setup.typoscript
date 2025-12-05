@@ -1,0 +1,207 @@
+
+plugin.tx_jaapprentals {
+    view {
+        templateRootPaths.0 = EXT:jaapp_rentals/Resources/Private/Templates/
+        templateRootPaths.1 = {$plugin.tx_jaapprentals_rentals.view.templateRootPath}
+        partialRootPaths.0 = EXT:jaapp_rentals/Resources/Private/Partials/
+        partialRootPaths.1 = {$plugin.tx_jaapprentals_rentals.view.partialRootPath}
+        layoutRootPaths.0 = EXT:jaapp_rentals/Resources/Private/Layouts/
+        layoutRootPaths.1 = {$plugin.tx_jaapprentals_rentals.view.layoutRootPath}
+    }
+    persistence {
+        storagePid = {$plugin.tx_jaapprentals.persistence.storagePid}
+        #recursive = 1
+    }
+    features {
+        #skipDefaultArguments = 1
+        # if set to 1, the enable fields are ignored in BE context
+        ignoreAllEnableFieldsInBe = 0
+        # Should be on by default, but can be disabled if all action in the plugin are uncached
+        requireCHashArgumentForActionArguments = 0
+    }
+    mvc {
+        #callDefaultActionIfActionCantBeResolved = 1
+    }
+}
+
+plugin.tx_jaapprentals_vehiclemakemodels {
+    view {
+        templateRootPaths.0 = EXT:jaapp_rentals/Resources/Private/Templates/
+        templateRootPaths.1 = {$plugin.tx_jaapprentals_vehiclemakemodels.view.templateRootPath}
+        partialRootPaths.0 = EXT:jaapp_rentals/Resources/Private/Partials/
+        partialRootPaths.1 = {$plugin.tx_jaapprentals_vehiclemakemodels.view.partialRootPath}
+        layoutRootPaths.0 = EXT:jaapp_rentals/Resources/Private/Layouts/
+        layoutRootPaths.1 = {$plugin.tx_jaapprentals_vehiclemakemodels.view.layoutRootPath}
+    }
+    persistence {
+        storagePid = {$plugin.tx_jaapprentals.persistence.storagePid}
+        #recursive = 1
+    }
+    features {
+        #skipDefaultArguments = 1
+        # if set to 1, the enable fields are ignored in BE context
+        ignoreAllEnableFieldsInBe = 0
+        # Should be on by default, but can be disabled if all action in the plugin are uncached
+        requireCHashArgumentForActionArguments = 1
+    }
+    mvc {
+        #callDefaultActionIfActionCantBeResolved = 1
+    }
+}
+tt_content.list.20.jaapprentals_rentals = USER_INT
+tt_content.list.20.jaapprentals_vehiclemakemodels = USER_INT
+tt_content.list.20.jaapprentals_listings = USER_INT
+tt_content.list.20.jaapprentals_searchlistings = USER_INT
+tt_content.list.20.jaapprentals_bookings = USER_INT
+tt_content.list.20.jaapprentals_conversations = USER_INT
+tt_content.list.20.jaapprentals_adminverifyaccount = USER_INT
+
+
+## EXTENSION BUILDER DEFAULTS END TOKEN - Everything BEFORE this line is overwritten with the defaults of the extension builder
+## Ajax Page base configuration
+ajaxPageBaseConfig = PAGE
+ajaxPageBaseConfig {
+  config {
+    disableAllHeaderCode = 1
+    additionalHeaders = Content-type:application/html
+    xhtml_cleaning = 0
+    debug = 0
+    no_cache = 1
+    admPanel = 0
+  }
+}
+
+## PAGE Object to get Vehicle models for a Vehicle Mark
+ajaxMarkModels < ajaxPageBaseConfig
+ajaxMarkModels {
+  typeNum = 5000
+  10 =< tt_content.list.20.jaapprentals_vehiclemakemodels
+}
+
+ajaxListingSearch < ajaxPageBaseConfig
+ajaxListingSearch {
+  typeNum = 5050
+  10 =< tt_content.list.20.jaapprentals_rentals
+}
+
+ajaxCreateFacebookUser < ajaxPageBaseConfig
+ajaxCreateFacebookUser {
+  typeNum = 5060
+  10 =< tt_content.list.20.sfregister_create
+}
+
+bookingsAjaxRequestPage < ajaxPageBaseConfig
+bookingsAjaxRequestPage {
+  typeNum = 5070
+  10 =< tt_content.list.20.jaapprentals_bookings
+}
+
+conversationsAjaxRequestPage < ajaxPageBaseConfig
+conversationsAjaxRequestPage {
+  typeNum = 5080
+  10 =< tt_content.list.20.jaapprentals_conversations
+}
+
+dashboardAjaxRequestPage < ajaxPageBaseConfig
+dashboardAjaxRequestPage {
+  typeNum = 6000
+  10 =< tt_content.list.20.jaapprentals_dashboard
+}
+
+plugin.tx_jaapprentals {
+  persistence {
+    storagePid = {$plugin.tx_jaapprentals.persistence.storagePid}
+    recursive = 1
+  }
+  settings {
+    dashboardViewListingsPage = {$plugin.tx_jaapprentals.settings.dashboardViewListingsPage}
+    bookingConfirmationPage = {$plugin.tx_jaapprentals.settings.bookingConfirmationPage}
+    mainDataStoragePid = {$plugin.tx_jaapprentals.settings.mainDataStoragePid}
+    bookingsPageId = {$plugin.tx_jaapprentals.settings.bookingsPageId}
+    messagesPageId = {$plugin.tx_jaapprentals.settings.messagesPageId}
+    conversationDetailPageId = {$plugin.tx_jaapprentals.settings.conversationDetailPageId}
+    listingDetailPageId = {$plugin.tx_jaapprentals.settings.listingDetailPageId}
+    searchResultsPageId = {$plugin.tx_jaapprentals.settings.searchResultsPageId}
+    listCarPageId = {$plugin.tx_jaapprentals.settings.listCarPageId}
+    userProfilePageId = {$plugin.tx_jaapprentals.settings.userProfilePageId}
+    socialLoginStoragePage = {$plugin.tx_jaapprentals.settings.socialLoginStoragePage}
+    userProfilePicPlaceholder = EXT:jaapp_site_package/Resources/Public/Images/avatar-profile.svg
+    accountVerifierPhoneNumbers = {$plugin.tx_jaapprentals.settings.accountVerifierPhoneNumbers}
+    listingsPerPageDesktop = {$plugin.tx_jaapprentals.settings.listingsPerPageDesktop}
+    listingsPerPageMobile = {$plugin.tx_jaapprentals.settings.listingsPerPageMobile}
+    dashboardHomePage = {$plugin.tx_jaapprentals.settings.dashboardHomePage}
+    dashboardViewListingsPage = {$plugin.tx_jaapprentals.settings.dashboardViewListingsPage}
+    dashboardListingEditPage = {$plugin.tx_jaapprentals.settings.dashboardListingEditPage}
+    dashboardBookingsPageId = {$plugin.tx_jaapprentals.settings.dashboardBookingsPageId}
+
+    verifyAccountGuidelinesId = {$plugin.tx_jaapprentals.settings.verifyAccountGuidelinesId}
+    listCarFormPageSlug = {$plugin.tx_jaapprentals.settings.listCarFormPageSlug}
+    carDetailPageSlug = {$plugin.tx_jaapprentals.settings.carDetailPageSlug}
+    confirmBookingPageSlug = {$plugin.tx_jaapprentals.settings.confirmBookingPageSlug}
+    verifyAccountPageSlug = {$plugin.tx_jaapprentals.settings.verifyAccountPageSlug}
+    adminUserAccountsVerificationPage = {$plugin.tx_jaapprentals.settings.adminUserAccountsVerificationPage}
+
+    ## Shortlink Names
+    accountVerificationPageShortlinkName = {$plugin.tx_jaapprentals.settings.accountVerificationPageShortlinkName}
+    accountVerificationPageShortlinkNameProd = {$plugin.tx_jaapprentals.settings.accountVerificationPageShortlinkNameProd}
+    adminUserVerifyPageShortlinkName = {$plugin.tx_jaapprentals.settings.adminUserVerifyPageShortlinkName}
+    adminUserVerifyPageShortlinkNameLive = {$plugin.tx_jaapprentals.settings.adminUserVerifyPageShortlinkNameLive}
+    homeLive = {$plugin.tx_jaapprentals.settings.homeLive}
+
+    hostUsergroupId = 3
+    iconsDirectory = typo3conf/ext/jaapp_rentals/Resources/Public/Icons/Web
+    mapsApiKey = AIzaSyCsks3t3z5zq58GurGy1e90AtkxbAKktsA
+    companyName = {$page.settings.companyName}
+    fuelTypes = {$plugin.tx_jaapprentals.settings.fuelTypes}
+    abbreviatedLogo = {$plugin.tx_jaapprentals.settings.abbreviatedLogo}
+  }
+}
+
+plugin.tx_jaapprentals_vehiclemakemodels {
+  persistence.storagePid = {$plugin.tx_jaapprentals_vehiclemakemodels.persistence.storagePid}
+}
+
+baseUrl = TEXT
+baseUrl.data = site:base
+
+plugin.tx_sfregister {
+  view.partialRootPaths.3 = EXT:jaapp_site_package/Resources/Private/Templates/felogin/Partials/
+
+  settings {
+    loginPageId = {$plugin.tx_jaapprentals.settings.loginPageId}
+    registerPageId = {$plugin.tx_jaapprentals.settings.registerPageId}
+    socialLoginStoragePage = {$plugin.tx_jaapprentals.settings.socialLoginStoragePage}
+    baseUrl = TEXT
+    baseUrl.data = site:base
+    googleClientId = {$plugin.tx_jaapprentals.settings.googleClientId}
+    googleClientSecret = {$plugin.tx_jaapprentals.settings.googleClientSecret}
+    facebookAppId = {$plugin.tx_jaapprentals.settings.facebookAppId}
+    facebookClientSecret = {$plugin.tx_jaapprentals.settings.facebookClientSecret}
+    accountVerifyPage = {$plugin.tx_jaapprentals.settings.accountVerifyPage}
+    verifiedAccessProtectedPages = {$plugin.tx_jaapprentals.settings.verifiedAccessProtectedPages}
+  }
+}
+
+plugin.tx_felogin {
+  settings {
+    loginPageId = {$plugin.tx_jaapprentals.settings.loginPageId}
+    accountVerifyPage = {$plugin.tx_jaapprentals.settings.accountVerifyPage}
+    verifiedAccessProtectedPages = {$plugin.tx_jaapprentals.settings.verifiedAccessProtectedPages}
+  }
+}
+
+config.pageTitleProviders {
+  listingDetail {
+    provider = Jaapp\JaappRentals\PageTitleProvider\ListingDetailViewProvider
+    before = record
+  }
+}
+
+## Make plugins non-cachable
+tt_content.felogin_login.20 = USER_INT
+tt_content.list.20.sfregister_create = USER_INT
+tt_content.list.20.jaapprentals_rentals = USER_INT
+tt_content.list.20.jaapprentals_adminverifyaccount = USER_INT
+tt_content.list.20.jaapprentals_bookings = USER_INT
+tt_content.list.20.jaapprentals_dashboard = USER_INT
+

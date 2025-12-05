@@ -1,0 +1,12 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          formElementsDefinition:
+            SingleSelectWithVehicleColors:
+              __inheritances:
+                10: 'TYPO3.CMS.Form.prototypes.standard.formElementsDefinition.SingleSelect'
+              implementationClassName: 'Jaapp\JaappRentals\Domain\Model\FormElements\VehicleColorsOptions'
+              renderingOptions:
+                templateName: 'VehicleColors'

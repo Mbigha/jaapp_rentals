@@ -1,0 +1,23 @@
+{
+    "name": "jaapp/jaapp-rentals",
+    "type": "typo3-cms-extension",
+    "description": "",
+    "authors": [],
+    "require": {
+        "typo3/cms-core": "^10.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Jaapp\\JaappRentals\\": "Classes"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Jaapp\\JaappRentals\\Tests\\": "Tests"
+        }
+    },
+    "replace": {
+        "jaapp/jaapp-rentals": "self.version",
+        "typo3-ter/jaapp-rentals": "self.version"
+    }
+}

@@ -1,0 +1,1 @@
+export default function(e="",n=5e3){let t=document.querySelector(".main-alert");t.classList.contains("d-none")||t.classList.add("d-none"),t.querySelector("#alertContent").innerHTML=e,t.classList.remove("d-none"),setTimeout(function(){t.classList.add("d-none")},n)}

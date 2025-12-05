@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+<f:layout name="NoContainerDivLayout" />
+
+<f:section name="content">
+    <f:for each="{listings}" as="listing">
+        <!-- Single Popular Car Start -->
+        <f:render partial="CarListing/SearchResultCarListing" arguments="{_all}" />
+        <!-- Single Popular Car End -->
+    </f:for>
+</f:section>

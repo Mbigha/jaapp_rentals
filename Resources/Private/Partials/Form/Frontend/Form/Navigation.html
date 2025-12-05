@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<nav class="form-navigation my-3">
+    <div class="" role="toolbar">
+        <div class="btn-group d-flex justify-content-between {f:if(condition: '{form.currentPage.identifier} == page-1', then: 'w-100 page-1-next')}" role="group">
+            <f:if condition="{form.previousPage}">
+                <span class="btn-group previous me-auto">
+                    <f:form.hidden property="__currentPage" value="{form.previousPage.index}" />
+                    <f:form.button type="button" onclick="document.forms['{form.formDefinition.identifier}'].submit();"
+                                   class="secondary-btn w-100" formnovalidate="formnovalidate">
+                        {jsp:translate(key: 'back')}
+                    </f:form.button>
+                </span>
+            </f:if>
+            <f:if condition="{form.nextPage}">
+                <f:then>
+                    <f:if condition="{form.currentPage.identifier} == 'page-1'">
+                        <f:then>
+                            <f:form.button property="__currentPage" value="{form.nextPage.index}" class="primary-btn w-100">
+                                {jsp:translate(key: 'next')}
+                            </f:form.button>
+                        </f:then>
+                        <f:else>
+                            <span class="btn-group next">
+                                <f:form.button property="__currentPage" value="{form.nextPage.index}" class="primary-btn w-100">
+                                    {jsp:translate(key: 'next')}
+                                </f:form.button>
+                            </span>
+                        </f:else>
+                    </f:if>
+
+                </f:then>
+                <f:else>
+                    <span class="btn-group next submit">
+                        <f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="primary-btn w-100">
+                            {jsp:translate(key: 'publish')}
+                        </f:form.button>
+                    </span>
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+</nav>
+</html>

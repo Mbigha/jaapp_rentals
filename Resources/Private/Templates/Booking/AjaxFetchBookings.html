@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+
+<f:if condition="{requestType} == 'pending'">
+    <f:then>
+        <f:if condition="{userStatus} == 'owner'">
+            <f:then>
+                <f:render partial="Booking/PendingBookingsWhenOwner" arguments="{bookings: bookings}" />
+            </f:then>
+            <f:else>
+                <f:render partial="Booking/PendingBookingsWhenGuest" arguments="{bookings: bookings}" />
+            </f:else>
+        </f:if>
+    </f:then>
+    <f:else>
+        <f:for each="{bookings}" as="booking">
+            <div class="booking d-flex my-3">
+                <div class="flex-grow-1">
+                    {booking.listing.make} {booking.listing.model} {booking.listing.year}
+                </div>
+                <div>
+                    <button class="btn btn-danger">Cancel</button>
+                </div>
+            </div>
+        </f:for>
+    </f:else>
+</f:if>

@@ -1,0 +1,271 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+    <f:layout name="Default" />
+
+    <f:section name="content">
+        <f:asset.css identifier="dashboardListingDetail"
+                     href="EXT:jaapp_site_package/Resources/Public/Css/pages/Dashboard/listing-detail-final.css" />
+
+        <div class="tab-content">
+            <div class="listing-details-container tab-pane active" id="viewVehicleDetails">
+                <div class="vehicle-info-main-top">
+                    <h2 class="vehicle-title">
+                        {listing.make} {listing.model}
+                        <span>(<span class="vehicle-year">{listing.year}</span>)</span>
+                    </h2>
+                    <div class="top-quickActions">
+                        <div class="primary-btn">
+                            <f:link.action action="listingEdit" pageUid="{settings.dashboardListingEditPage}"
+                                           class="edit-listing-details"
+                                           controller="Dashboard" arguments="{listing: listing}" />
+                            <span>
+                            <span class="material-icons-sharp"> edit </span>
+                            <span class="mobile-hidden">{jsp:translate(key: 'editListing')}</span>
+                        </span>
+                        </div>
+                        <button class="danger-btn" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                        <span>
+                            <span class="material-icons-sharp"> delete </span>
+                            <span class="mobile-hidden">{jsp:translate(key: 'deleteListing')}</span>
+                        </span>
+                        </button>
+                    </div>
+                </div>
+                <div class="vehicle-info-main">
+                    <div class="makers-info-container">
+                        <form class="makers-info">
+                            <div class="form-group">
+                                <label for="vehicleYear">{jsp:translate(key: 'year')}</label>
+                                <input type="number" class="form-control"
+                                       placeholder="{listing.year}"
+                                       id="vehicleYear" readonly/>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleMake">{jsp:translate(key: 'make')}</label>
+                                <input type="text" class="form-control" id="vehicleMake" placeholder="{listing.make}" readonly />
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleModel">{jsp:translate(key: 'model')}</label>
+                                <input type="text" class="form-control" id="vehicleModel" placeholder="{listing.model}" readonly />
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleType">{jsp:translate(key: 'typeOfVehicle')}</label>
+                                <input type="text" class="form-control" id="vehicleType" placeholder="{listing.type.name}" readonly />
+                            </div>
+                        </form>
+                    </div>
+                    <div class="p-0">
+                        <ul class="listing-info">
+                            <h3>{jsp:translate(key: 'locationOfTheVehicle')}</h3>
+                            <li class="vehicle-location">
+                                <div class="vehicle-item">
+                                    <span class="material-icons-sharp">pin_drop</span>
+                                    <div> {listing.address} </div>
+                                </div>
+                            </li>
+                            <h3>{jsp:translate(key: 'pricePerDay')}</h3>
+                            <li class="rental-price">
+                                <div class="vehicle-item">
+                                    <span class="material-icons-sharp">sell</span>
+                                    <div>
+                                        {listing.pricePerDay -> f:format.number(decimals: '0')}
+                                        <span class="currency"> CFA</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <h3>{jsp:translate(key: 'fuelType')}</h3>
+                            <li class="fuel-type">
+                                <div class="vehicle-item">
+                                    <span class="material-icons-sharp">power_input</span>
+                                    <div> {listing.fuelType} </div>
+                                </div>
+                            </li>
+                            <h3>{jsp:translate(key: 'transmissionType')}</h3>
+                            <li class="vehicle-transmission">
+                                <div class="vehicle-item">
+                                    <span class="material-icons-sharp">settings_applications</span>
+                                    <div>{listing.transmission}</div>
+                                </div>
+                            </li>
+                            <h3>{jsp:translate(key: 'vehicleColor')}</h3>
+                            <li class="vehicle-color">
+                                <div class="vehicle-item">
+                                    <!-- the icon takes the color of the vehicle - see css-sheet -->
+                                    <span class="material-icons-sharp">palette</span>
+                                    <div>{listing.color.name}</div>
+                                </div>
+                            </li>
+                            <!-- for the listing status, please pay attention to the different states (available (meaning the vehicle is available for rent at the moment. unavailable menaing the vehicle is current on rent and not active means the vehicle is not available doe different reasons. )) -->
+                            <h3>{jsp:translate(key: 'status')}</h3>
+                            <li class="listing-status">
+                                <f:if condition="{listing.status} == 1">
+                                    <f:then>
+                                        <div class="status-available vehicle-item">
+                                            <span class="material-icons-sharp">event_available</span>
+                                            <div> {jsp:translate(key: 'available')} </div>
+                                        </div>
+                                    </f:then>
+                                    <f:else>
+                                        <div class="status-not-available vehicle-item d-flex">
+                                            <span class="material-icons-sharp">event_busy</span>
+                                            <div>{jsp:translate(key: 'notAvailable')}</div>
+                                        </div>
+                                    </f:else>
+                                </f:if>
+                                <!--                            <div class="status-inactive">-->
+                                <!--                                <span class="material-icons-sharp">gpp_bad</span>-->
+                                <!--                                <div> Deactivated </div>-->
+                                <!--                            </div>-->
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="vehicle-description mt-0">
+                        <!-- the check icons are just placeholders for the real icons. The real cions will be those used for the car details page -->
+                        <h2>{jsp:translate(key: 'vehicleFeatures')}</h2>
+                        <ul class="features">
+                            <f:for each="{listing.features}" as="feature">
+                                <li>
+                                    <span class="material-icons-sharp">check</span>
+                                    <span>{feature.name}</span>
+                                </li>
+                            </f:for>
+                        </ul>
+                        <f:if condition="{listing.carDescription}">
+                            <div class="description-text">
+                                <h2>{jsp:translate(key: 'vehicleDescription')}</h2>
+                                <div>
+                                    <f:format.html>{listing.carDescription}</f:format.html>
+                                </div>
+                            </div>
+                        </f:if>
+                    </div>
+                    <div class="view-rules">
+                        <form >
+                            <div class="view-instant-book py-0 mb-2">
+                                <div>
+                                    <label>{jsp:translate(key: 'instantBook')}</label>
+                                </div>
+                                <div class="view-instant-book-check" id="EditBookOptions">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="instantBook" id="instantBookNo" checked disabled />
+                                        <label class="form-check-label" for="instantBookNo">
+                                            <f:if condition="{listing.instantBooking}">
+                                                <f:then>
+                                                    {jsp:translate(key: 'yes')}
+                                                </f:then>
+                                                <f:else>
+                                                    {jsp:translate(key: 'no')}
+                                                </f:else>
+                                            </f:if>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="edit-rental-rules input-group">
+                            <div class="edit-rules-container p-0" id="editRentalRules">
+                                <div class="view-age-requirement-list p-0" id="editRentalConditions">
+                                    <label for="ageRequirements">{jsp:translate(key: 'ageRequirements')}</label>
+                                    <div id="ageRequirements">
+                                        <f:for each="{listing.rentalConditions}" as="condition">
+                                            <f:if condition="{condition.uid} == 1 || {condition.uid} == 2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked disabled/>
+                                                    <label class="form-check-label" for="flexCheckDefault">
+                                                        {condition.name}
+                                                    </label>
+                                                </div>
+                                            </f:if>
+                                        </f:for>
+                                    </div>
+                                </div>
+                                <div class="view-other-rental-rules mt-2" id="carRentalRules">
+                                    <h3>{jsp:translate(key: 'generalRules')}</h3>
+                                    <div id="generalRules">
+                                        <f:for each="{listing.rentalConditions}" as="condition">
+                                            <f:if condition="{condition.uid} == 1 || {condition.uid} == 2">
+                                                <f:else>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked disabled />
+                                                        <label class="form-check-label" for="flexCheckChecked">
+                                                            {condition.name}
+                                                        </label>
+                                                    </div>
+                                                </f:else>
+                                            </f:if>
+                                        </f:for>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <f:if condition="{listing.additionalRules}">
+                            <div class="rules-text mt-4">
+                                <h3>{jsp:translate(key: 'additionalRules')}</h3>
+                                <f:format.html>{listing.additionalRules}</f:format.html>
+                            </div>
+                        </f:if>
+                    </div>
+                    <div class="view-main-picture">
+                        <div class="add-vehicle-images-container m-0">
+                            <div class="add-vehicle-images">
+                                <h2>{jsp:translate(key: 'pictureOfVehicles')}</h2>
+                                <div class="edit-vehicle-images mt-4 mb-0" id="editVehicleImages">
+                                    <div>
+                                        <img src="{f:uri.image(image: listing.pictures.0)}" class="main-image"
+                                             id="mainImage"/>
+                                        <label for="mainImage">{jsp:translate(key: 'mainPicture')}</label>
+                                    </div>
+                                    <f:for each="{listing.pictures}" as="picture" iteration="iterator">
+                                        <f:if condition="{iterator.isFirst}">
+                                            <f:else>
+                                                <img src="{f:uri.image(image: picture)}"/>
+                                            </f:else>
+                                        </f:if>
+                                    </f:for>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- tab pane for Rating and reviews -->
+            <f:render partial="Dashboard/ViewListing/RatingsAndReviews" arguments="{_all}" />
+        </div>
+
+
+        <!-- Delete listing confirmation modal -->
+        <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header" id="confirmDeleteModalHeader">
+                        <h2 class="modal-title" id="confirmDeleteModalTitle">{jsp:translate(key: 'areYouSure')}!!</h2>
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="confirmDeleteModalBody">
+                        <f:format.raw>
+                            {jsp:translate(key: 'deleteListingConfirmation')}
+                        </f:format.raw>
+                    </div>
+                    <div class="modal-footer" id="confirmDeleteModalFooter">
+                        <button type="button" class="secondary-btn" data-bs-dismiss="modal">{jsp:translate(key: 'cancel')}</button>
+                        <a href="{f:uri.action(action: 'deleteOrDeactivate', arguments: '{listing: listing}', additionalParams: {type: 'delete'})}"
+                           class="danger-btn">{jsp:translate(key: 'confirmDelete')}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deactivate listing confirmation modal -->
+        <f:render partial="Dashboard/DeactivateConfirmModal" arguments="{_all}" />
+
+        <f:asset.script identifier="listingReviewsLoadMore"
+                        src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/Review/listingReviewsLoadMore.min.js" />
+    </f:section>
+</html>

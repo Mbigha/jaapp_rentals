@@ -1,0 +1,109 @@
+<div class="form-page">
+    <p class="mb-4">
+        <f:format.raw>
+            {jsp:translate(key: 'asterixFieldsRequiredNote')}
+        </f:format.raw>
+    </p>
+
+    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'rental-conditions\')}'}">
+        <div class="add-rental-rules input-group">
+            <label>{jsp:translate(key: 'rentalRules')}&#42;</label>
+            <div class="form-text">
+                {jsp:translate(key: 'rentalRulesNote')}
+            </div>
+            <div class="car-rules-container mt-2 ms-2 align-items-start" id="carRentalRules">
+                <f:render partial="Field/Field" arguments="{element: element}" contentAs="elementContent">
+                    <div class="required-rules">
+                        <div class="age-requirement-list" id="carRentalRules">
+                            <label for="ageRequirements">{jsp:translate(key: 'ageRequirements')}</label>
+                            <div id="ageRequirements">
+                                <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                                    <f:if condition="{value} == 1 || {value} == 2">
+                                        <div class="form-check">
+                                            <f:form.checkbox
+                                                property="{element.identifier}"
+                                                multiple="1"
+                                                id="{element.uniqueIdentifier}-{idIterator.index}"
+                                                class="form-check-input"
+                                                value="{value}"
+                                                errorClass="{element.properties.elementErrorClassAttribute}"
+                                                additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                                            />
+                                            <label class="form-check-label" for="{element.uniqueIdentifier}-{idIterator.index}">
+                                                {formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}
+                                            </label>
+                                        </div>
+                                    </f:if>
+                                </f:for>
+                            </div>
+                        </div>
+                        <div class="other-rental-rules" id="carRentalRules">
+                            <label for="generalRules">{jsp:translate(key: 'generalRules')}</label>
+                            <div id="generalRules">
+                                <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
+                                    <f:if condition="{value} == 1 || {value} == 2">
+                                        <f:else>
+                                            <div class="form-check">
+                                                <f:form.checkbox
+                                                    property="{element.identifier}"
+                                                    multiple="1"
+                                                    id="{element.uniqueIdentifier}-{idIterator.index}"
+                                                    class="form-check-input"
+                                                    value="{value}"
+                                                    errorClass="{element.properties.elementErrorClassAttribute}"
+                                                    additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                                                />
+                                                <label class="form-check-label" for="{element.uniqueIdentifier}-{idIterator.index}">
+                                                    {formvh:translateElementProperty(element: element, property: '{0: \'options\', 1: value}')}
+                                                </label>
+                                            </div>
+                                        </f:else>
+                                    </f:if>
+                                </f:for>
+                            </div>
+                        </div>
+                    </div>
+                </f:render>
+
+                <div class="additional-rules">
+                    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'additional-rental-rules\')}'}">
+                        <label for="{element.uniqueIdentifier}">{jsp:translate(key: 'additionalRules')}</label>
+                        <div class="form-text mb-1">
+                            {jsp:translate(key: 'otherRulesDescriptionText')}
+                        </div>
+                        <f:form.textarea
+                            property="{element.identifier}"
+                            id="{element.uniqueIdentifier}"
+                            class="{element.properties.elementClassAttribute} form-control rich-text"
+                            rows="{element.properties.rows}"
+                            cols="{element.properties.cols}"
+                            errorClass="{element.properties.elementErrorClassAttribute}"
+                            additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                        />
+                    </f:alias>
+                </div>
+            </div>
+        </div>
+    </f:alias>
+
+    <f:alias map="{element: '{jr:getFormElement(elements: elements, identifier: \'vehicle-pictures\')}'}">
+        <div class="add-vehicle-images mb-5">
+            <label>{jsp:translate(key: 'pictureOfVehicles')}</label>
+            <ul class="form-text-box mb-2">
+                <li class="form-text">
+                    <f:format.raw>
+                        {jsp:translate(key: 'maximumOfTenPictures')}
+                    </f:format.raw>
+                </li>
+                <li class="form-text">
+                    {jsp:translate(key: 'picturesShowingInteriorAndExterior')}
+                </li>
+                <li class="form-text">
+                    {jsp:translate(key: 'firstPictureIsMain')}
+                </li>
+            </ul>
+            <f:render partial="{element.templateName}" arguments="{element: element}" />
+            <input id="newlyUploadedPictures" type="hidden" name="tx_form_formframework[listCarForm-7][pictures-sort-data]">
+        </div>
+    </f:alias>
+</div>

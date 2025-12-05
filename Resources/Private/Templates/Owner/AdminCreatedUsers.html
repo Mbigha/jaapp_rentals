@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <div class="pt-4">
+        <div class="mb-3 col-md-6">
+            <f:flashMessages as="flashMessages">
+                <f:for each="{flashMessages}" as="flashMessage">
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Success!</strong> {flashMessage.message}.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </f:for>
+            </f:flashMessages>
+        </div>
+        <h2>Admin created users</h2>
+        <p class="mt-2">
+            <a class="btn btn-primary"
+               href="{f:uri.action(action: 'adminCreateNew')}">
+                Create New User
+            </a>
+        </p>
+        <div class="row mb-2 mt-3">
+            <f:if condition="{f:count(subject: users)} > 0">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th scope="col">Full Name</th>
+                        <th scope="col">Mobile Number (without country code)</th>
+                        <th scope="col">Password</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <f:for each="{users}" as="user">
+                        <tr>
+                            <td>{user.verifiedFirstName} {user.verifiedLastName}</td>
+                            <td>{user.phonenumberWithoutCountryCode}</td>
+                            <td>{user.unencryptedPassword}</td>
+                        </tr>
+                    </f:for>
+                    </tbody>
+                </table>
+            </f:if>
+        </div>
+    </div>
+</f:section>

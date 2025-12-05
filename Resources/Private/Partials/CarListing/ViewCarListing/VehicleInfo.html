@@ -1,0 +1,78 @@
+<div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>
+                    {f:translate(id: 'carListing.location')}
+                </label>
+                <p>{carListing.address}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>
+                    {f:translate(id: 'carListing.pricePerDay')}
+                </label>
+                <p>{carListing.pricePerDay} FCFA</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label>{f:translate(id: 'carListing.year')}</label>
+                <p>{carListing.year}</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label>{f:translate(id: 'carListing.make')}</label>
+                <p>{carListing.make}</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label>{f:translate(id: 'carListing.model')}</label>
+                <p>{carListing.model}</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>{f:translate(id: 'carListing.fuelType')}</label>
+                <p>{carListing.fuelType}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>{f:translate(id: 'carListing.transmission')}</label>
+                <p>{carListing.transmission}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Availability</label>
+                <p>
+                    <f:if condition="{carListing.availability} == 1">
+                        <f:then>Available</f:then>
+                        <f:else>Not Available</f:else>
+                    </f:if>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <f:link.action class="btn btn-default" action="list">
+                {f:translate(id: 'dashboardForm.backToList')}
+            </f:link.action>
+            <f:link.action class="btn btn-primary ml-3"
+                           action="vehicleInfo"
+                           arguments="{carListing: carListing}"
+                           controller="CarListing">
+                {f:translate(id: 'edit')} {f:translate(id: 'dashboardFormNav.vehicleInfo')}
+            </f:link.action>
+        </div>
+    </div>
+</div>

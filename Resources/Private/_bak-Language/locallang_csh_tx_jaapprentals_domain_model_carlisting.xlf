@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_carlisting.xlf" date="2022-09-17T13:45:14Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="model.description" resname="model.description">
+				<source>model</source>
+			</trans-unit>
+			<trans-unit id="year.description" resname="year.description">
+				<source>year</source>
+			</trans-unit>
+			<trans-unit id="make.description" resname="make.description">
+				<source>make</source>
+			</trans-unit>
+			<trans-unit id="transmission.description" resname="transmission.description">
+				<source>transmission</source>
+			</trans-unit>
+			<trans-unit id="price_per_day.description" resname="price_per_day.description">
+				<source>pricePerDay</source>
+			</trans-unit>
+			<trans-unit id="fuel_type.description" resname="fuel_type.description">
+				<source>fuelType</source>
+			</trans-unit>
+			<trans-unit id="status.description" resname="status.description">
+				<source>status</source>
+			</trans-unit>
+			<trans-unit id="rating_value.description" resname="rating_value.description">
+				<source>ratingValue</source>
+			</trans-unit>
+			<trans-unit id="address.description" resname="address.description">
+				<source>address</source>
+			</trans-unit>
+			<trans-unit id="lattitude.description" resname="lattitude.description">
+				<source>lattitude</source>
+			</trans-unit>
+			<trans-unit id="longitude.description" resname="longitude.description">
+				<source>longitude</source>
+			</trans-unit>
+			<trans-unit id="number_of_trips.description" resname="number_of_trips.description">
+				<source>numberOfTrips</source>
+			</trans-unit>
+			<trans-unit id="car_description.description" resname="car_description.description">
+				<source>carDescription</source>
+			</trans-unit>
+			<trans-unit id="guest_location_delivery.description" resname="guest_location_delivery.description">
+				<source>guestLocationDelivery</source>
+			</trans-unit>
+			<trans-unit id="pictures.description" resname="pictures.description">
+				<source>pictures</source>
+			</trans-unit>
+			<trans-unit id="instant_book_car_location.description" resname="instant_book_car_location.description">
+				<source>instantBookCarLocation</source>
+			</trans-unit>
+			<trans-unit id="instant_book_other_location.description" resname="instant_book_other_location.description">
+				<source>instantBookOtherLocation</source>
+			</trans-unit>
+			<trans-unit id="instant_book_guest_location.description" resname="instant_book_guest_location.description">
+				<source>instantBookGuestLocation</source>
+			</trans-unit>
+			<trans-unit id="distance_from_choosen_location.description" resname="distance_from_choosen_location.description">
+				<source>distanceFromChoosenLocation</source>
+			</trans-unit>
+			<trans-unit id="availability.description" resname="availability.description">
+				<source>availability</source>
+			</trans-unit>
+			<trans-unit id="features.description" resname="features.description">
+				<source>features</source>
+			</trans-unit>
+			<trans-unit id="category.description" resname="category.description">
+				<source>category</source>
+			</trans-unit>
+			<trans-unit id="additional_pickup_dropoff_locations.description" resname="additional_pickup_dropoff_locations.description">
+				<source>additionalPickupDropoffLocations</source>
+			</trans-unit>
+			<trans-unit id="not_available_dates.description" resname="not_available_dates.description">
+				<source>notAvailableDates</source>
+			</trans-unit>
+			<trans-unit id="color.description" resname="color.description">
+				<source>color</source>
+			</trans-unit>
+			<trans-unit id="type.description" resname="type.description">
+				<source>type</source>
+			</trans-unit>
+			<trans-unit id="reviews.description" resname="reviews.description">
+				<source>reviews</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

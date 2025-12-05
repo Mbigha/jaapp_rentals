@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+
+<f:if condition="{listings->f:count()} > 0">
+    <f:then>
+        <f:for each="{listings}" as="listing">
+            <f:render partial="CarListing/SearchResultCarListing" arguments="{_all}" />
+        </f:for>
+        <div id="resultsButtonText" class="d-none">{f:translate(key: 'viewResults', arguments: {0: count})}</div>
+    </f:then>
+    <f:else>
+        <f:render partial="CarListing/NoResults" />
+        <div id="resultsButtonText" class="d-none">{f:translate(key: 'noResult')}</div>
+    </f:else>
+</f:if>
+
+<div class="col-lg-12">
+    <h3 id="loading" class="text-center d-none">{f:translate(key: 'loading')} .....</h3>
+</div>
+<div id="map"></div>
+
+<div>
+    <input type="hidden" id="totalCount" value="{count}" />
+    <input type="hidden" id="offset" value="0" />
+    <input type="hidden" id="itemsPerPage" value="{itemsPerPage}" />
+</div>
+</html>

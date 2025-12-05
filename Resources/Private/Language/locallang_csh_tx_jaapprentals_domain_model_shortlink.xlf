@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_shortlink.xlf" date="2022-10-21T23:22:40Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="shorlink_id.description" resname="shorlink_id.description">
+				<source>shorlinkId</source>
+			</trans-unit>
+			<trans-unit id="full_link.description" resname="full_link.description">
+				<source>fullLink</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

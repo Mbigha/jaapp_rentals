@@ -1,0 +1,85 @@
+
+<div class="tab tab-2">
+    <div class="id-check-guidelines">
+        <h3>{jsp:translate(key: 'reviewData')}</h3>
+        <ul class="guidelines-text style-images">
+            <li>
+                <img src="{settings.iconsDirectory}/review-response.svg" />
+                {jsp:translate(key: 'reviewDataProvided')}
+            </li>
+            <li>
+                <img src="{settings.iconsDirectory}/submit-document.svg" />
+                <div>
+                    <span>
+                        {jsp:translate(key: 'ifEverythingInOrder')}
+                    </span>
+                    <span>
+                        {jsp:translate(key: 'byClickingSubmit')}
+                    </span>
+                </div>
+            </li>
+            <li>
+                <img src="{settings.iconsDirectory}/baseline-domain-verification.svg" />
+                {jsp:translate(key: 'afterVerificationIsComplete')}
+            </li>
+        </ul>
+    </div>
+    <div class="review-details">
+        <div class="" id="reviewDetails">
+            <div>
+                <h4>{jsp:translate(key: 'profilePicture')}</h4>
+                <div class="review-profile-pic">
+                    <div alt="review profile picture" class="review-profile-image image-bg-adjust"></div>
+                    <div class="secondary-btn edit-btn edit-profile-photo-btn cursor-pointer">
+                        <img src="{settings.iconsDirectory}/note-edit-line.svg" />
+                    </div>
+                </div>
+            </div>
+            <div class="review-personal-details">
+                <h4> {jsp:translate(key: 'personalInformation')}</h4>
+                <div>
+                    {jsp:translate(key: 'firstName')}:
+                    <span class="review-first-name fw-500"></span>
+                </div>
+                <div>
+                    {jsp:translate(key: 'lastName')}:
+                    <span class="review-last-name fw-500"></span>
+                </div>
+                <div>
+                    {jsp:translate(key: 'dateOfBirth')}:
+                    <span class="review-birthday fw-500"></span>
+                </div>
+                <div>
+                    {jsp:translate(key: 'identificationDocument')}:
+                    <span class="review-id-document fw-500"></span>
+                </div>
+                <!-- This label reflects the document the user provided. Meaning if the the -->
+                <div id="nic-data" style="display: none;">
+                    <div class="id-doc-nationalID">
+                        <span class="id-doc-label"> {jsp:translate(key: 'idCardNumber')}: </span>
+                        <span class="review-doc-number review-nic-number fw-500"></span>
+                    </div>
+
+                    <div class="review-id-photo">
+                        <div class="id-doc-image-container review-nic-front review-image-preview"></div>
+                        <div class="id-doc-image-container review-nic-back review-image-preview"></div>
+                    </div>
+                </div>
+
+                <div id="pass-data" style="display: none;">
+                    <div class="id-doc-passport">
+                        <span class="passport-doc-label"> Passport number: </span>
+                        <span class="review-doc-number review-pass-number fw-500"></span>
+                    </div>
+                    <div class="passport-image-container">
+                        <div class="id-doc-image-container review-pass review-image-preview"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="secondary-btn save-btn cursor-pointer edit-personal-details-btn">
+                <img src="{settings.iconsDirectory}/note-edit-line.svg" />
+                {jsp:translate(key: 'edit')}
+            </div>
+        </div>
+    </div>
+</div>

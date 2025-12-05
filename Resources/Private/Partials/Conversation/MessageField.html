@@ -1,0 +1,13 @@
+
+<div class="row">
+    <div class="col-9">
+        <textarea placeholder="Enter your message ..." class="form-control" rows="1" id="message"></textarea>
+        <p class="messageError text-danger small" style="display: none;">Please enter a message</p>
+        <i id="typingStatus-conv-{conversation.uid}-user-{toUser.uid}"></i>
+    </div>
+    <div class="col-3">
+        <button type="submit" id="sendMessage" class="btn btn-primary text-right py-2 px-3">
+            <i class="fa fa-paper-plane" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>

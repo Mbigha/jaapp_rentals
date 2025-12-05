@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang.xlf" date="2022-09-17T13:45:14Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting" resname="tx_jaapprentals_domain_model_carlisting">
+				<source>Car Listing</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.model" resname="tx_jaapprentals_domain_model_carlisting.model">
+				<source>Model</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.year" resname="tx_jaapprentals_domain_model_carlisting.year">
+				<source>Year</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.make" resname="tx_jaapprentals_domain_model_carlisting.make">
+				<source>Make</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.transmission" resname="tx_jaapprentals_domain_model_carlisting.transmission">
+				<source>Transmission</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.price_per_day" resname="tx_jaapprentals_domain_model_carlisting.price_per_day">
+				<source>Price Per Day</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.fuel_type" resname="tx_jaapprentals_domain_model_carlisting.fuel_type">
+				<source>Fuel Type</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.status" resname="tx_jaapprentals_domain_model_carlisting.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.rating_value" resname="tx_jaapprentals_domain_model_carlisting.rating_value">
+				<source>Rating Value</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.address" resname="tx_jaapprentals_domain_model_carlisting.address">
+				<source>Address</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.lattitude" resname="tx_jaapprentals_domain_model_carlisting.lattitude">
+				<source>Lattitude</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.longitude" resname="tx_jaapprentals_domain_model_carlisting.longitude">
+				<source>Longitude</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.number_of_trips" resname="tx_jaapprentals_domain_model_carlisting.number_of_trips">
+				<source>Number Of Trips</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.car_description" resname="tx_jaapprentals_domain_model_carlisting.car_description">
+				<source>Car Description</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.guest_location_delivery" resname="tx_jaapprentals_domain_model_carlisting.guest_location_delivery">
+				<source>Guest Location Delivery</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.pictures" resname="tx_jaapprentals_domain_model_carlisting.pictures">
+				<source>Pictures</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.instant_book_car_location" resname="tx_jaapprentals_domain_model_carlisting.instant_book_car_location">
+				<source>Instant Book Car Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.instant_book_other_location" resname="tx_jaapprentals_domain_model_carlisting.instant_book_other_location">
+				<source>Instant Book Other Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.instant_book_guest_location" resname="tx_jaapprentals_domain_model_carlisting.instant_book_guest_location">
+				<source>Instant Book Guest Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.distance_from_choosen_location" resname="tx_jaapprentals_domain_model_carlisting.distance_from_choosen_location">
+				<source>Distance From Choosen Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.availability" resname="tx_jaapprentals_domain_model_carlisting.availability">
+				<source>Availability</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.features" resname="tx_jaapprentals_domain_model_carlisting.features">
+				<source>Features</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.category" resname="tx_jaapprentals_domain_model_carlisting.category">
+				<source>Category</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.additional_pickup_dropoff_locations" resname="tx_jaapprentals_domain_model_carlisting.additional_pickup_dropoff_locations">
+				<source>Additional Pickup Dropoff Locations</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.not_available_dates" resname="tx_jaapprentals_domain_model_carlisting.not_available_dates">
+				<source>Not Available Dates</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.color" resname="tx_jaapprentals_domain_model_carlisting.color">
+				<source>Color</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.type" resname="tx_jaapprentals_domain_model_carlisting.type">
+				<source>Type</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_carlisting.reviews" resname="tx_jaapprentals_domain_model_carlisting.reviews">
+				<source>Reviews</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner" resname="tx_jaapprentals_domain_model_owner">
+				<source>Owner</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.bookings_last_read" resname="tx_jaapprentals_domain_model_owner.bookings_last_read">
+				<source>Bookings Last Read</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.nic_front_page" resname="tx_jaapprentals_domain_model_owner.nic_front_page">
+				<source>Nic Front Page</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.nic_back_page" resname="tx_jaapprentals_domain_model_owner.nic_back_page">
+				<source>Nic Back Page</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.passport_page" resname="tx_jaapprentals_domain_model_owner.passport_page">
+				<source>Passport Page</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.id_document" resname="tx_jaapprentals_domain_model_owner.id_document">
+				<source>Id Document</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.nic_number" resname="tx_jaapprentals_domain_model_owner.nic_number">
+				<source>Nic Number</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.passport_number" resname="tx_jaapprentals_domain_model_owner.passport_number">
+				<source>Passport Number</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.date_of_birth" resname="tx_jaapprentals_domain_model_owner.date_of_birth">
+				<source>Date Of Birth</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.verified_first_name" resname="tx_jaapprentals_domain_model_owner.verified_first_name">
+				<source>Verified First Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.verified_last_name" resname="tx_jaapprentals_domain_model_owner.verified_last_name">
+				<source>Verified Last Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.account_verification_status" resname="tx_jaapprentals_domain_model_owner.account_verification_status">
+				<source>Account Verification Status</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.redirect_url_after_verify" resname="tx_jaapprentals_domain_model_owner.redirect_url_after_verify">
+				<source>Redirect Url After Verify</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_owner.car_listings" resname="tx_jaapprentals_domain_model_owner.car_listings">
+				<source>Car Listings</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_feature" resname="tx_jaapprentals_domain_model_feature">
+				<source>Feature</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_feature.name" resname="tx_jaapprentals_domain_model_feature.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_category" resname="tx_jaapprentals_domain_model_category">
+				<source>Category</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_category.name" resname="tx_jaapprentals_domain_model_category.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_category.picture" resname="tx_jaapprentals_domain_model_category.picture">
+				<source>Picture</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_pickupdropofflocation" resname="tx_jaapprentals_domain_model_pickupdropofflocation">
+				<source>Pickup Drop Off Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_pickupdropofflocation.address" resname="tx_jaapprentals_domain_model_pickupdropofflocation.address">
+				<source>Address</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_pickupdropofflocation.price" resname="tx_jaapprentals_domain_model_pickupdropofflocation.price">
+				<source>Price</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_notavailabledate" resname="tx_jaapprentals_domain_model_notavailabledate">
+				<source>Not Available Date</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_notavailabledate.date" resname="tx_jaapprentals_domain_model_notavailabledate.date">
+				<source>Date</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclemark" resname="tx_jaapprentals_domain_model_vehiclemark">
+				<source>Vehicle Mark</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclemark.name" resname="tx_jaapprentals_domain_model_vehiclemark.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclemark.models" resname="tx_jaapprentals_domain_model_vehiclemark.models">
+				<source>Models</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclemodel" resname="tx_jaapprentals_domain_model_vehiclemodel">
+				<source>Vehicle Model</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclemodel.name" resname="tx_jaapprentals_domain_model_vehiclemodel.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand" resname="tx_jaapprentals_domain_model_listingdemand">
+				<source>Listing Demand</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.location" resname="tx_jaapprentals_domain_model_listingdemand.location">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.pickup_date" resname="tx_jaapprentals_domain_model_listingdemand.pickup_date">
+				<source>Pickup Date</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.return_date" resname="tx_jaapprentals_domain_model_listingdemand.return_date">
+				<source>Return Date</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.longitude" resname="tx_jaapprentals_domain_model_listingdemand.longitude">
+				<source>Longitude</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.latitude" resname="tx_jaapprentals_domain_model_listingdemand.latitude">
+				<source>Latitude</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.make" resname="tx_jaapprentals_domain_model_listingdemand.make">
+				<source>Make</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.transmission" resname="tx_jaapprentals_domain_model_listingdemand.transmission">
+				<source>Transmission</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.year" resname="tx_jaapprentals_domain_model_listingdemand.year">
+				<source>Year</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.fuel_type" resname="tx_jaapprentals_domain_model_listingdemand.fuel_type">
+				<source>Fuel Type</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.color" resname="tx_jaapprentals_domain_model_listingdemand.color">
+				<source>Color</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.vehicle_type" resname="tx_jaapprentals_domain_model_listingdemand.vehicle_type">
+				<source>Vehicle Type</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.pickup_time" resname="tx_jaapprentals_domain_model_listingdemand.pickup_time">
+				<source>Pickup Time</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.dropoff_time" resname="tx_jaapprentals_domain_model_listingdemand.dropoff_time">
+				<source>Dropoff Time</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclecolor" resname="tx_jaapprentals_domain_model_vehiclecolor">
+				<source>Vehicle Color</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclecolor.name" resname="tx_jaapprentals_domain_model_vehiclecolor.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehiclecolor.code" resname="tx_jaapprentals_domain_model_vehiclecolor.code">
+				<source>Code</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehicletype" resname="tx_jaapprentals_domain_model_vehicletype">
+				<source>Vehicle Type</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_vehicletype.name" resname="tx_jaapprentals_domain_model_vehicletype.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking" resname="tx_jaapprentals_domain_model_booking">
+				<source>Booking</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.status" resname="tx_jaapprentals_domain_model_booking.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.start_date" resname="tx_jaapprentals_domain_model_booking.start_date">
+				<source>Start Date</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.start_time" resname="tx_jaapprentals_domain_model_booking.start_time">
+				<source>Start Time</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.end_time" resname="tx_jaapprentals_domain_model_booking.end_time">
+				<source>End Time</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.end_date" resname="tx_jaapprentals_domain_model_booking.end_date">
+				<source>End Date</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.location" resname="tx_jaapprentals_domain_model_booking.location">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.timestamp_booking_accepted" resname="tx_jaapprentals_domain_model_booking.timestamp_booking_accepted">
+				<source>Timestamp Booking Accepted</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.end_timestamp" resname="tx_jaapprentals_domain_model_booking.end_timestamp">
+				<source>End Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.start_timestamp" resname="tx_jaapprentals_domain_model_booking.start_timestamp">
+				<source>Start Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.review_open" resname="tx_jaapprentals_domain_model_booking.review_open">
+				<source>Review Open</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.review_ready_for_posting" resname="tx_jaapprentals_domain_model_booking.review_ready_for_posting">
+				<source>Review Ready For Posting</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.guest_has_written_review" resname="tx_jaapprentals_domain_model_booking.guest_has_written_review">
+				<source>Guest Has Written Review</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.owner_has_written_review" resname="tx_jaapprentals_domain_model_booking.owner_has_written_review">
+				<source>Owner Has Written Review</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.review_window_close_timestamp" resname="tx_jaapprentals_domain_model_booking.review_window_close_timestamp">
+				<source>Review Window Close Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.after_two_days_review_reminder_sent" resname="tx_jaapprentals_domain_model_booking.after_two_days_review_reminder_sent">
+				<source>After Two Days Review Reminder Sent</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.reconfirmation_status" resname="tx_jaapprentals_domain_model_booking.reconfirmation_status">
+				<source>Reconfirmation Status</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.reconfirmation_status_set_timestamp" resname="tx_jaapprentals_domain_model_booking.reconfirmation_status_set_timestamp">
+				<source>Reconfirmation Status Set Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.guest" resname="tx_jaapprentals_domain_model_booking.guest">
+				<source>Guest</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.owner" resname="tx_jaapprentals_domain_model_booking.owner">
+				<source>Owner</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.listing" resname="tx_jaapprentals_domain_model_booking.listing">
+				<source>Listing</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.reviews" resname="tx_jaapprentals_domain_model_booking.reviews">
+				<source>Reviews</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.shortlink" resname="tx_jaapprentals_domain_model_booking.shortlink">
+				<source>Shortlink</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.conversation" resname="tx_jaapprentals_domain_model_booking.conversation">
+				<source>Conversation</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review" resname="tx_jaapprentals_domain_model_review">
+				<source>Review</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.rating" resname="tx_jaapprentals_domain_model_review.rating">
+				<source>Rating</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.content" resname="tx_jaapprentals_domain_model_review.content">
+				<source>Content</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.show_review" resname="tx_jaapprentals_domain_model_review.show_review">
+				<source>Show Review</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.date_submitted" resname="tx_jaapprentals_domain_model_review.date_submitted">
+				<source>Date Submitted</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.review_window_close_timestamp" resname="tx_jaapprentals_domain_model_review.review_window_close_timestamp">
+				<source>Review Window Close Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.reviewer" resname="tx_jaapprentals_domain_model_review.reviewer">
+				<source>Reviewer</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.guest" resname="tx_jaapprentals_domain_model_review.guest">
+				<source>Guest</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_shortlink" resname="tx_jaapprentals_domain_model_shortlink">
+				<source>Short Link</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_shortlink.shorlink_id" resname="tx_jaapprentals_domain_model_shortlink.shorlink_id">
+				<source>Shorlink Id</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_shortlink.full_link" resname="tx_jaapprentals_domain_model_shortlink.full_link">
+				<source>Full Link</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation" resname="tx_jaapprentals_domain_model_conversation">
+				<source>Conversation</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.host_is_typing" resname="tx_jaapprentals_domain_model_conversation.host_is_typing">
+				<source>Host Is Typing</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.guest_is_typing" resname="tx_jaapprentals_domain_model_conversation.guest_is_typing">
+				<source>Guest Is Typing</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.listing" resname="tx_jaapprentals_domain_model_conversation.listing">
+				<source>Listing</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.host" resname="tx_jaapprentals_domain_model_conversation.host">
+				<source>Host</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.guest" resname="tx_jaapprentals_domain_model_conversation.guest">
+				<source>Guest</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.messages" resname="tx_jaapprentals_domain_model_conversation.messages">
+				<source>Messages</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_conversation.last_message" resname="tx_jaapprentals_domain_model_conversation.last_message">
+				<source>Last Message</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_message" resname="tx_jaapprentals_domain_model_message">
+				<source>Message</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_message.content" resname="tx_jaapprentals_domain_model_message.content">
+				<source>Content</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_message.created_timestamp" resname="tx_jaapprentals_domain_model_message.created_timestamp">
+				<source>Created Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_message.unread" resname="tx_jaapprentals_domain_model_message.unread">
+				<source>Unread</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_message.author" resname="tx_jaapprentals_domain_model_message.author">
+				<source>Author</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_message.reciever" resname="tx_jaapprentals_domain_model_message.reciever">
+				<source>Reciever</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -1,0 +1,79 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Jaapp\JaappRentals\:
+    resource: '../Classes/*'
+
+  Jaapp\JaappRentals\Command\DeletePastConfirmedBookingsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:deletepastconfirmedbookings'
+        description: 'Command which automatically deletes past confirmed bookings'
+
+  Jaapp\JaappRentals\Command\MakeListingAvailableForPastAcceptedBookingsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:makelistingsavailableforpastacceptedbookings'
+        description: 'Command which makes listing available again for booking after their end dat/time has passed'
+
+  Jaapp\JaappRentals\Command\DeletePendingBookingsWithStartDatePassedCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:deletependingbookingswithstartdatepassed'
+        description: 'Command which deletes bookings pending bookings whose start date has passed'
+
+  Jaapp\JaappRentals\Command\OpenBookingsForReviewingCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:openbookingsforreviewing'
+        description: 'Command which opens ended confirmed bookings for reviewing'
+
+  Jaapp\JaappRentals\Command\ShowReviewsWithReviewWindowPassedCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:showreviewwithreviewwindowpassed'
+        description: 'Command which shows reviews which are still not displayed/shown and the review window has closed'
+
+  Jaapp\JaappRentals\Command\SendRemindersToReviewBookingCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:sendreminderstoreviewbooking'
+        description: 'Command which sends reminders to review bookings 2 days after the booking has ended'
+
+  Jaapp\JaappRentals\Command\DeleteShortlinksForBookingsWithCloseReviewWindowCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:delete_shortlinks_for_bookings_with_close_review_window'
+        description: 'Command which deletes shortlinks for bookings whose review window has closed'
+
+  Jaapp\JaappRentals\Command\SetBookingsForReconfirmationCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:setBookingForReconfirmation'
+        description: 'Command which marks bookings that must be reconfirmed'
+
+  Jaapp\JaappRentals\Command\CancelUnreconfirmedBookingsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:cancelUnreconfirmedBookings'
+        description: 'Command which cancels all bookings which were to be reconfirmed, but were not reconfirmed'
+
+  Jaapp\JaappRentals\Command\DeleteVerifiedUsersShortlinksCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:deleteVerifiedUsersShortlinks'
+        description: 'Command which deletes the shortlinks created for verified users'
+
+  Jaapp\JaappRentals\Command\UpdateUserNumberOfRentalsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:usersNumberOfRentalsUpdate'
+        description: 'Command which updates the number of rentals for users'
+  Jaapp\JaappRentals\Command\UpdateListingNumberOfRentalsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'jaapprentals:listingsNumberOfRentalsUpdate'
+        description: 'Command which updates the number of rentals for listings'

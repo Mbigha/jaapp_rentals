@@ -1,0 +1,73 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:asset.css identifier="imageUploader" href="EXT:jaapp_site_package/Resources/Public/ImageUploader/dist/image-uploader.min.css" />
+    <f:asset.css identifier="googleIconMaterialFamily" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <f:asset.script identifier="imageUploaderJs" src="EXT:jaapp_site_package/Resources/Public/ImageUploader/dist/image-uploader.min.js" />
+    <f:asset.script identifier="jqueryUiTouchPunch" src="EXT:jaapp_site_package/Resources/Public/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js" />
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <f:render partial="Dashboard/ContentHeader" arguments="{localisationId: 'carListing.editListing'}" />
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3">
+                        <f:render partial="Dashboard/FormNavigation" arguments="{_all}" />
+                    </div>
+                    <!-- /.col (LEFT) -->
+                    <div class="col-md-8">
+                        <f:form action="update" controller="CarListing"
+                                objectName="carListing"
+                                object="{carListing}"
+                                pluginName="Listings"
+                                enctype="multipart/form-data"
+                                method="post">
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label>
+                                            {f:translate(id: 'carListing.pictures')}
+                                        </label>
+                                        <div>
+                                            <div id="carPictures" style="cursor: pointer"></div>
+                                            <button class="button btn btn-info mt-2 -pointer" onclick="$('#carPictures .image-uploader').click()">
+                                                <f:translate key="listCarForm.addPictures" extensionName="JaappRentals" />
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2"></div>
+                            </div>
+                            <div class="row">
+                                <f:form.hidden name="controllerAction" value="pictures" />
+                                <f:form.hidden name="preloadedPictures" id="preloadedPictures" value="{preloadedPictures}" />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <f:link.action class="btn btn-default" action="list">
+                                        {f:translate(id: 'dashboardForm.backToList')}
+                                    </f:link.action>
+                                    <f:form.submit class="btn btn-primary ml-3" value="{f:translate(key: 'dashboardForm.save')}" />
+                                    <f:link.action class="btn btn-primary ml-3"
+                                                   arguments="{carListing: carListing, templateName: 'ViewPictures'}"
+                                                   action="viewVehicleListingData">
+                                        {f:translate(id: 'view')} {f:translate(id: 'dashboardFormNav.vehiclePictures')}
+                                    </f:link.action>
+                                </div>
+                            </div>
+                        </f:form>
+                    </div>
+                    <!-- /.col (RIGHT) -->
+                    <div class="col-md-1"></div>
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

@@ -1,0 +1,23 @@
+
+<div class="modal fade" id="confirmDeactivateModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header" id="confirmDeleteModalHeader">
+                <h2 class="modal-title" id="confirmDeleteModalTitle">{jsp:translate(key: 'areYouSure')}!!</h2>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="confirmDeleteModalBody">
+                <f:format.raw>
+                    {jsp:translate(key: 'deactivateListingConfirmation')}
+                </f:format.raw>
+            </div>
+            <div class="modal-footer" id="confirmDeleteModalFooter">
+                <button type="button" class="secondary-btn" data-bs-dismiss="modal">{jsp:translate(key: 'cancel')}</button>
+                <a href="{f:uri.action(action: 'deleteOrDeactivate', arguments: '{listing: listing}', additionalParams: {type: 'deactivate'})}"
+                   class="danger-btn">{jsp:translate(key: 'confirm')}</a>
+            </div>
+        </div>
+    </div>
+</div>

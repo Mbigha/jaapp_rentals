@@ -1,0 +1,72 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:asset.script identifier="sendMessage"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Conversation/sendMessage.js" />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="bookingDetailHeader">
+                <f:variable name="toUser" value="{jr:conversation.getToUser(conversation: booking.conversation)}" />
+                <f:variable name="conversation" value="{booking.conversation}" />
+
+                <div class="row">
+                    <div class="col-2">
+                        <f:image class="img-fluid image rounded-circle" image="{jr:getFirstItem(items: booking.listing.pictures)}" />
+                    </div>
+                    <div class="col-7">
+                        <p class="font-weight-bold">{jr:listingFullName(listing: booking.listing)}</p>
+                        <p>
+                            <b>{f:if(condition: '{jr:userLoggedInAndisOwnerOfListing(listing: booking.listing)}', then: 'Guest', else: 'Host')}</b>:
+                            {toUser.firstName} {toUser.lastName}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="bookingDetails mt-3">
+                <ul class="nav nav-tabs">
+                    <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#detail">Details</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link bookingMessagesTab" data-toggle="tab" href="#bookingMessages">Messages</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div id="detail" class="tab-pane fade show active">
+                        <h3>Detail</h3>
+                    </div>
+                    <div id="bookingMessages" class="tab-pane fade">
+                        <div id="messages" class="mb-3 p-2 bookingMessages">
+                            <f:if condition="{messages}">
+                                <f:then>
+                                    <f:render partial="Conversation/Messages" arguments="{groupedMessages: messages}" />
+                                </f:then>
+                                <f:else>
+                                    <p><i>Start a conversation with {toUser.firstName}</i></p>
+                                </f:else>
+                            </f:if>
+                        </div>
+                        <div>
+                            <f:render partial="Conversation/MessageField" arguments="{conversation: booking.conversation, toUser: toUser}" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6"></div>
+    </div>
+
+    <div id="hiddenFields" class="d-none">
+        <input
+            type="hidden"
+            id="createMessageUrl"
+            value="{f:uri.action(action: 'createMessage', controller: 'Conversation', pluginName: 'Conversations', pageType: 5080, pageUid: '{settings.messagesPageId}')}">
+
+        <input id="conversationId" type="hidden" value="{conversation.uid}" />
+        <input id="toUserId" type="hidden" value="{toUser.uid}" />
+    </div>
+</f:section>

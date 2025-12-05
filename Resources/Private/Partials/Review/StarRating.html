@@ -1,0 +1,13 @@
+<f:if condition="{reviewRating}">
+    <f:for each="{0:1, 1:2, 2:3, 3:4, 4:5}" as="ratingValue">
+        <f:if condition="{reviewRating} >= {ratingValue}">
+            <f:then>
+                <i class="starRating fa text-warning fa-star"></i>
+            </f:then>
+            <f:else>
+                <i class="starRating fa fa-star-o"></i>
+            </f:else>
+        </f:if>
+    </f:for>
+</f:if>
+

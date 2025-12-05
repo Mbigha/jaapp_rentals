@@ -1,0 +1,131 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:asset.script identifier="reviewHandler"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Review/reviewFormHandler.js" />
+    <f:asset.script identifier="bookingsForReviewLoadMoreHandler"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Review/bookingsForReviewLoadMore.js" />
+    <f:asset.script identifier="handleReviewLinksForSingleBookings"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Review/singleBookingReviewLinkHandler.js" />
+
+    <div class="row">
+        <div class="col-4"><h2>Bookings</h2></div>
+        <div class="col-8">
+            <f:render partial="Review/AlertMessages" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <f:render partial="Booking/SideNav"/>
+        </div>
+        <div class="col-md-8">
+            <div class="bookings">
+                    <f:for each="{bookings}" as="booking">
+                        <div class="booking d-flex my-3 border p-3">
+                            <div class="flex-grow-1">
+                                {booking.listing.make} {booking.listing.model} {booking.listing.year}
+                            </div>
+                            <div>
+                                <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: booking.listing)}">
+                                    <f:then>
+                                        <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingOwner'">
+                                            <f:render partial="Booking/OwnerReviewButton" arguments="{booking: booking, bookingStatus: 'waitingOwner'}" />
+                                        </f:if>
+                                        <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingGuest'">
+                                            <span class="badge badge-secondary">
+                                                Waiting for guest's review
+                                            </span>
+                                        </f:if>
+                                        <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'notReviewed'">
+                                            <f:render partial="Booking/OwnerReviewButton" arguments="{booking: booking}" />
+                                        </f:if>
+                                        <span class="ajaxReviewStatusBadge badge badge-secondary"></span>
+                                    </f:then>
+                                    <f:else>
+                                        <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingOwner'">
+                                            <span class="badge badge-secondary">
+                                                Waiting for owner's review
+                                            </span>
+                                        </f:if>
+                                        <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingGuest'">
+                                            <f:render partial="Booking/GuestReviewButton" arguments="{booking: booking, bookingStatus: 'waitingGuest'}" />
+                                        </f:if>
+                                        <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'notReviewed'">
+                                            <f:render partial="Booking/GuestReviewButton" arguments="{booking: booking}" />
+                                        </f:if>
+                                        <span class="ajaxReviewStatusBadge badge badge-secondary"></span>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                        </div>
+                    </f:for>
+                    <div>
+                        <button class="btn btn-secondary load-more" style="display: none;">See More</button>
+                    </div>
+                    <div class="hiddenFields">
+                        <span id="waitingOwner" class="invisible">Waiting for host's review</span>
+                        <span id="waitingGuest" class="invisible">Waiting for guest's review</span>
+                        <span id="reviewVisible" class="invisible">Review now visible</span>
+                        <input type="hidden" id="createReviewUrl"
+                            value="{f:uri.action(action: 'createReview', controller: 'Review', pluginName: 'Bookings', pageType: 5070, pageUid: '{settings.bookingsPageId}')}" />
+                        <input type="hidden" id="row" value="0" />
+                        <input type="hidden" id="total" value="{totalCount}" />
+                        <input type="hidden" id="itemsPerPage" value="{itemsPerPage}" />
+                        <input type="hidden" id="checkIfReviewWindowOpenForABooking"
+                            value="{f:uri.action(action: 'reviewWindowIsOpen', controller: 'Booking', pluginName: 'Bookings', pageType: 5070, pageUid: '{settings.bookingsPageId}')}" />
+                        <input type="hidden" id="loadMoreBookingsForReviewUrl"
+                            value="{f:uri.action(action: 'loadMoreBookingsForReview', controller: 'Booking', pluginName: 'Bookings', pageType: 5070, pageUid: '{settings.bookingsPageId}')}" />
+                    </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewModal" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Write a review about renting</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+                                    <label>Rating: (Click a <i class="fa fa-star-o"></i> to choose a rating)</label>
+                                    <div class="reviewStarRating">
+                                        <i class="starRating fa fa-star-o fa-2x" id="starRating1" data-rating="1"></i>
+                                        <i class="starRating fa fa-star-o fa-2x" id="starRating2" data-rating="2"></i>
+                                        <i class="starRating fa fa-star-o fa-2x" id="starRating3" data-rating="3"></i>
+                                        <i class="starRating fa fa-star-o fa-2x" id="starRating4" data-rating="4"></i>
+                                        <i class="starRating fa fa-star-o fa-2x" id="starRating5" data-rating="5"></i>
+                                    </div>
+                                    <span style="display: none;" class="text-danger star-error ratingFormError">
+                                        Please choose a star rating
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="reviewContent" class="col-form-label">Review:</label>
+                                    <textarea class="form-control" rows="3" name="content" placeholder="Write your review here..." id="reviewContent" required></textarea>
+                                    <span style="display: none;" class="text-danger content-error ratingFormError">Please enter a review</span>
+                                </div>
+                                <div class="hiddenFields">
+                                    <input type="hidden" id="bookingId" name="booking" />
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary submitReview">Submit review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>

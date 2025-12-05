@@ -1,0 +1,239 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+
+<div class="modal" id="filterModal">
+    <div class="modal-dialog" id="modal-dialog-filter">
+        <div class="modal-content" id="modal-content-filter">
+            <div class="modal-header" id="modal-header-filter">
+                <div class="filter-form-top">
+                    <span>{f:translate(key: 'filters')}</span>
+                    <div>
+                        <button class="reset-filters resetSearchResultsFilterForm">
+                            {f:translate(key: 'filterModal.resetFilters')}
+                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body" id="modal-body-filter">
+                <form class="filter-form" id="filterForm">
+                    <fieldset class="filter-form-field">
+                        <!--
+                        sorting through the filter form -this determines the flow of the results eg: price increasing (from low to high) or price decreasing (from high-low) results could also be sorted using ratings (showing top rated listings at the top)
+                        Distance away sorts by the distance of the host location from the user's search location. This means the listings closest to the users location will be at the top and the farthest will be at the bottom of the results.)
+                        -->
+                        <div class="filter-container">
+                            <label for="sortBy">{f:translate(key: 'sortby')}</label>
+                            <select
+                                class="form-select form-control filterField"
+                                aria-label="Default select example"
+                                id="sortBy"
+                                name="sortBy"
+                            >
+                                <option value="">{f:translate(key: 'relevance')}</option>
+                                <option value="priceLowToHigh">{f:translate(key: 'priceLowToHigh')} </option>
+                                <option value="priceHighToLow">{f:translate(key: 'priceHighToLow')} </option>
+                                <option value="rating">{f:translate(key: 'rating')} </option>
+                                <option value="distanceAway">{f:translate(key: 'distanceAway')}</option>
+                            </select>
+                        </div>
+                        <!-- filter by price -->
+                        <div class="filter-container">
+                            <label for="priceRange" class="form-label">
+                                {f:translate(key: 'pricePerDay')}
+                            </label>
+                            <!-- the amount in the price-range-amt span will change as user interacts with the price range/changes the prices range-->
+                            <div class="form-text">
+                                <span id="lessThanText" class="d-none">{f:translate(key: 'lessThan')}</span>
+                                <span id="moreThanText" class="d-none">{f:translate(key: 'moreThan')}</span>
+                                <span id="allPricesText" class="d-none">{f:translate(key: 'allPrices')}</span>
+                                <span id="comparisonText" class="d-none">Less than</span>
+                                <span class="currency d-none">FCFA</span>
+                                <!-- 10,000 is the minimum in FCFA and the max should be set to 200,000 however the amount element should show All prices as shown in the second span below-->
+                                <span class="price-range-amt">{f:translate(key: 'allPrices')}</span>
+                            </div>
+                            <input type="range" class="form-range border-0 filterField" min="20000" max="200000"
+                                   id="priceRange" name="priceRange" step="10000" value="" />
+                            <input type="hidden" id="priceRangeChanged"
+                                   name="priceRangeChanged" value="0">
+                        </div>
+                        <!-- filter by transmission -->
+                        <div class="filter-container">
+                            <label for="transmissionFilter">{f:translate(key: 'transmission')}</label>
+                            <select
+                                class="form-select form-control filterField"
+                                aria-label="Default select example"
+                                id="transmissionFilter" name="transmission">
+                                <option value="">{f:translate(key: 'all')}</option>
+                                <option value="Manual">{f:translate(key: 'manual')}</option>
+                                <option value="Automatic">{f:translate(key: 'automatic')}</option>
+                            </select>
+                        </div>
+                        <!-- filter by fuel type-->
+                        <div class="filter-container">
+                            <label for="sortByFuel">{f:translate(key: 'carListing.fuelType')}</label>
+                            <select
+                                class="form-select form-control filterField"
+                                aria-label="Default select example"
+                                id="sortByFuel" name="fuelType">
+                                <option value="">{f:translate(key: 'all')}</option>
+                                <option value="Gas"> {f:translate(key: 'gas')} </option>
+                                <option value="Petrol"> {f:translate(key: 'petrol')} </option>
+                                <option value="Hybrid"> {f:translate(key: 'hybrid')} </option>
+                            </select>
+                        </div>
+                        <!--shows all listings that do not require a host confirmation-->
+                        <div class="filter-container switch-filter">
+                            <label class="form-check-label" for="intantBookSwitch">
+                                {f:translate(key: 'instantBooking')}
+                            </label>
+                            <div class="form-check form-switch">
+                                <input
+                                    class="form-check-input filterField"
+                                    type="checkbox"
+                                    role="switch"
+                                    aria-checked="false"
+                                    name="instantBooking"
+                                    id="intantBookSwitch"
+                                />
+                            </div>
+                        </div>
+                        <!--filter by vehicle type-->
+                        <div class="filter-container filter-list">
+                            <label class="collapsed fw-semibold" style="color: rgba(54, 57, 73, 0.8);"
+                                   data-bs-toggle="collapse"
+                                   data-bs-target="#vehicleType"
+                                   aria-controls="vehicleType">
+                                {f:translate(key: 'typeOfVehicle')}
+                                <span class="material-symbols-sharp"> expand_more </span>
+                            </label>
+                            <ul class="vehicle-filter-list collapse" id="vehicleType">
+                                <f:for each="{vehicleTypes}" as="type">
+                                    <li class="vehicle-filter-item" data-checkbox-id="vehicle-type-{type.uid}">
+                                        <f:image image="{type.icon}" class="veh-icon" />
+                                        <span class="vehicle-type-title"> {type.name} </span>
+                                    </li>
+                                </f:for>
+                                <li class="vehicle-filter-item invisible"></li>
+                            </ul>
+
+                            <div class="d-none">
+                                <f:for each="{vehicleTypes}" as="item">
+                                    <input type="checkbox" class="filterField" name="vehicleTypes[]"
+                                           id="vehicle-type-{item.uid}" value="{item.uid}" />
+                                </f:for>
+                            </div>
+                        </div>
+                        <!--filter by features -->
+                        <div class="filter-container">
+                            <label
+                                class="collapsed fw-semibold" style="color: rgba(54, 57, 73, 0.8);"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#vehicleFeatures"
+                                aria-controls="vehicleFeatures"
+                            >
+                                {f:translate(key: 'carListing.features')}
+                                <span class="material-symbols-sharp"> expand_more </span>
+                            </label>
+                            <ul class="vehicle-filter-list collapse" id="vehicleFeatures">
+                                <f:for each="{features}" as="item">
+                                    <li class="vehicle-filter-item" data-checkbox-id="feature-{item.uid}">
+                                        <f:image image="{item.icon}" class="veh-icon" />
+                                        <span class="vehicle-type-title"> {item.name} </span>
+                                    </li>
+                                </f:for>
+                                <li class="vehicle-filter-item invisible"></li>
+                            </ul>
+
+                            <div class="d-none">
+                                <f:for each="{features}" as="item">
+                                    <input type="checkbox" class="filterField" name="features[]"
+                                           id="feature-{item.uid}" value="{item.uid}" />
+                                </f:for>
+                            </div>
+                        </div>
+                        <!--filter by year-->
+                        <div class="filter-container">
+                            <label for="sortByYear">{f:translate(key: 'carListing.year')}</label>
+                            <select
+                                class="form-select form-control yearList filterField select2-field"
+                                aria-label="Default select example"
+                                id="sortByYear" name="year">
+                                <option value="">{f:translate(key: 'all')}</option>
+                            </select>
+                        </div>
+                        <!--filter by make-->
+                        <div class="filter-container">
+                            <label for="sortByMake">{f:translate(key: 'vehicleMakes')}</label>
+                            <select
+                                class="form-select form-control filterField vehiclesMake select2-field"
+                                id="sortByMake" name="make">
+                                <option value="">{f:translate(key: 'all')}</option>
+                            </select>
+                            <span class="d-none" id="allText">{f:translate(key: 'all')}</span>
+                        </div>
+                        <!--filter by model-->
+                        <div class="filter-container">
+                            <label for="sortByModel" class="mb-0">{jsp:translate(key: 'vehicleModels')}</label>
+                            <div class="form-text mt-0 mb-1">
+                                {jsp:translate(key: 'youMustSelectVehicleMake')}
+                            </div>
+                            <select
+                                class="form-select form-control filterField vehicleModels"
+                                id="sortByModel" name="model">
+                                <option value="">{f:translate(key: 'all')}</option>
+                            </select>
+                        </div>
+                        <!--filter by colour-->
+                        <div class="filter-container">
+                            <label for="sortByColor">{f:translate(key: 'carListing.color')}</label>
+                            <select
+                                class="form-select form-control filterField colorField"
+                                id="sortByColor" name="color">
+                                <option value="">{f:translate(key: 'all')}</option>
+                                <f:for each="{colors}" as="color">
+                                    <option value="{color.uid}">{color.name}|{color.code}</option>
+                                </f:for>
+                            </select>
+                        </div>
+                        <!--filter by number of seats-->
+                        <div class="filter-container" id="num-of-seats">
+                            <label>{f:translate(key: 'numberOfSeats')}</label>
+                            <select
+                                class="form-select form-control filterField"
+                                aria-label="Default select example"
+                                id="sortBySeats" name="numberOfSeats">
+                                <option value="">{f:translate(key: 'all')}</option>
+                                <option value="2"> 2 </option>
+                                <option value="3"> 3 </option>
+                                <option value="4"> 4 </option>
+                                <option value="5"> 5 </option>
+                                <option value="6"> 6 </option>
+                                <option value="7"> 7 </option>
+                                <option value="8"> 8 </option>
+                                <option value="9"> 9 </option>
+                                <option value="10"> 10 </option>
+                                <option value="11"> >11 </option>
+                            </select>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+            <div class="modal-footer" id="modal-footer-filter">
+                <div class="view-filter-results primary-btn"
+                    data-bs-dismiss="modal">
+                    <f:if condition="{count} > 0">
+                        <f:then>
+                            <span class="results-counter">
+                                {f:translate(key: 'viewResults', arguments: {0: count})}
+                            </span>
+                        </f:then>
+                        <f:else>
+                            <span class="d-none" id="noResultsText">{f:translate(key: 'noResult')}</span>
+                            <span class="results-counter">{f:translate(key: 'noResults')}</span>
+                        </f:else>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

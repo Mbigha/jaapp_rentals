@@ -1,0 +1,52 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<div class="modal" id="bookingSuccessfulModal">
+    <div
+        class="modal-dialog modal-fullscreen-sm-down" id="modal-dialog-book">
+        <div class="modal-content" id="modal-content-sccessfull">
+            <div class="modal-header" id="modal-header-successfull"> </div>
+            <div class="modal-body" id="modal-body-succesfull">
+                <div class="status-content px-2 w-100">
+                    <div class="loader-animation-succesfull flex-row">
+                        <div class="circle-loader align-items-center">
+                            <div class="checkmark draw"></div>
+                            <i class="fas fa-times d-none failed-icon"></i>
+                        </div>
+                    </div>
+                    <!-- toggle class to show the either instant -->
+                    <div class="instant-booking-message process-status">
+                        <h2 class="process-status-message">{jsp:translate(key: 'processing')} ...</h2>
+                        <div>
+                            <div class="result-message">
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        id="closeConfirmation"
+                        type="button"
+                        class="btn btn-success d-none"
+                        data-bs-dismiss="modal"
+                        style="margin-top: 25px">
+                        {jsp:translate(key: 'back')}
+                    </button>
+                </div>
+
+                <div class="d-none">
+                    <span id="bookingSuccessfulText">{jsp:translate(key: 'bookingSuccessful')}</span>
+                </div>
+            </div>
+            <div class="modal-footer d-none" id="modal-footer-succesfull">
+                <div class="redirect-link secondary-btn">
+                    <a href="/"></a>
+                    <span>{jsp:translate(key: 'goToHome')}</span>
+                </div>
+                <div class="redirect-link primary-btn">
+                    <f:link.page pageUid="{settings.dashboardBookingsPageId}"></f:link.page>
+                    <span>{jsp:translate(key: 'seeBookings')}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

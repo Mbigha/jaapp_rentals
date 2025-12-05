@@ -1,0 +1,54 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+    <f:layout name="Default" />
+
+    <f:section name="content">
+        <f:asset.css identifier="bookingsList"
+                     href="EXT:jaapp_site_package/Resources/Public/Css/pages/Dashboard/Bookings/bookings-main-final.css" />
+
+        <f:render partial="Dashboard/Booking/PendingBookings" arguments="{_all}" />
+        <!------------ END OF Active bookings for all bookings -------------->
+
+        <f:render partial="Dashboard/Booking/PastBookings" arguments="{_all}" />
+
+        <f:render partial="Dashboard/Booking/BookingDetailModal" arguments="{_all}" />
+
+        <div class="hiddenFields d-none">
+            <span id="rejectModalText">{jsp:translate(key: 'rejectModalText')}</span>
+            <span id="bookingRejectedMessage">
+                <f:format.raw>{jsp:translate(key: 'bookingRejectedMessage')}</f:format.raw>
+            </span>
+            <span id="approveModalText">{jsp:translate(key: 'approveModalText')}</span>
+            <span id="bookingApprovedMessage">
+                <f:format.raw>{jsp:translate(key: 'bookingApprovedMessage')}</f:format.raw>
+            </span>
+            <span id="cancelModalText">{jsp:translate(key: 'cancelModalText')}</span>
+            <span id="bookingCanceledMessage">
+                <f:format.raw>{jsp:translate(key: 'bookingCanceledMessage')}</f:format.raw>
+            </span>
+            <span id="cancelConfirmedBookingNote">
+                <f:format.raw>{jsp:translate(key: 'cancelConfirmedBookingNote')}</f:format.raw>
+            </span>
+            <span id="confirmationText">{jsp:translate(key: 'confirmationText')}</span>
+            <span id="cancelText">{jsp:translate(key: 'cancel')}</span>
+            <span id="confirmText">{jsp:translate(key: 'confirm')}</span>
+            <span id="cancelledText">{jsp:translate(key: 'cancelled')}</span>
+            <input type="hidden"
+                   id="approveBookingUrl"
+                   value="{f:uri.action(action: 'acceptBooking', controller: 'Booking', pluginName: 'Bookings', pageType: 5070, pageUid: '{settings.bookingsPageId}')}" />
+            <input type="hidden"
+                   id="rejectBookingUrl"
+                   value="{f:uri.action(action: 'rejectBooking', controller: 'Booking', pluginName: 'Bookings', pageType: 5070, pageUid: '{settings.bookingsPageId}')}" />
+            <input type="hidden"
+                   id="cancelBookingUrl"
+                   value="{f:uri.action(action: 'cancelBooking', controller: 'Booking', pluginName: 'Bookings', pageType: 5070, pageUid: '{settings.bookingsPageId}')}" />
+        </div>
+
+        <f:asset.script identifier="bookingJs"
+                        type="module"
+                        src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/Booking/booking.min.js" />
+    </f:section>
+</html>

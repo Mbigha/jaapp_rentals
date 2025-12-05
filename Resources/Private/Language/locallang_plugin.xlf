@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_db" date="2022-03-08T21:46:27Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="tx_jaapp_rentals_rentals.name" resname="tx_jaapp_rentals_rentals.name">
+				<source>Rentals</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_rentals.description" resname="tx_jaapp_rentals_rentals.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_vehiclemakemodels.name" resname="tx_jaapp_rentals_vehiclemakemodels.name">
+				<source>Vehicle Make Models</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_vehiclemakemodels.description" resname="tx_jaapp_rentals_vehiclemakemodels.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_dashboard.name" resname="tx_jaapp_rentals_dashboard.name">
+				<source>Dashboard</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_dashboard.description" resname="tx_jaapp_rentals_dashboard.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_listings.name" resname="tx_jaapp_rentals_listings.name">
+				<source>Vehicle Listings</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_listings.description" resname="tx_jaapp_rentals_listings.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_searchlistings.name" resname="tx_jaapp_rentals_searchlistings.name">
+				<source>Vehicle Listings Search Form</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_searchlistings.description" resname="tx_jaapp_rentals_searchlistings.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_bookings.name" resname="tx_jaapp_rentals_bookings.name">
+				<source>Bookings</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_bookings.description" resname="tx_jaapp_rentals_bookings.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_conversations.name" resname="tx_jaapp_rentals_conversations.name">
+				<source>Conversations</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_conversations.description" resname="tx_jaapp_rentals_conversations.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_adminverifyaccount.name" resname="tx_jaapp_rentals_adminverifyaccount.name">
+				<source>Admin Verify Account</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapp_rentals_adminverifyaccount.description" resname="tx_jaapp_rentals_adminverifyaccount.description">
+				<source></source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.reconfirmation_status_timestamp" resname="tx_jaapprentals_domain_model_booking.reconfirmation_status_timestamp">
+				<source>Reconfirmation Status Timestamp</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.listing" resname="tx_jaapprentals_domain_model_review.listing">
+				<source>Listing</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_review.booking" resname="tx_jaapprentals_domain_model_review.booking">
+				<source>Booking</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.guest_written_review" resname="tx_jaapprentals_domain_model_booking.guest_written_review">
+				<source>Guest Written Review</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.owner_written_review" resname="tx_jaapprentals_domain_model_booking.owner_written_review">
+				<source>Owner Written Review</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.crdate" resname="tx_jaapprentals_domain_model_booking.crdate">
+				<source>Crdate</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_booking.dummy_field" resname="tx_jaapprentals_domain_model_booking.dummy_field">
+				<source>Dummy Field</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_listingdemand.features" resname="tx_jaapprentals_domain_model_listingdemand.features">
+				<source>Features</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_day" resname="tx_jaapprentals_domain_model_day">
+				<source>Day</source>
+			</trans-unit>
+			<trans-unit id="tx_jaapprentals_domain_model_day.date" resname="tx_jaapprentals_domain_model_day.date">
+				<source>Date</source>
+			</trans-unit>
+			<trans-unit id="rentals" resname="rentals">
+				<source>Rentals</source>
+			</trans-unit>
+			<trans-unit id="view_all" resname="view_all">
+				<source>View all</source>
+			</trans-unit>
+			<trans-unit id="dashboard" resname="dashboard">
+				<source>Dashboard</source>
+			</trans-unit>
+			<trans-unit id="vehicle_listings" resname="vehicle_listings">
+				<source>Vehicle Listings</source>
+			</trans-unit>
+			<trans-unit id="ratings" resname="ratings">
+				<source>Rating</source>
+			</trans-unit>
+			<trans-unit id="view" resname="view">
+				<source>View</source>
+			</trans-unit>
+			<trans-unit id="edit" resname="edit">
+				<source>Edit</source>
+			</trans-unit>
+			<trans-unit id="delete" resname="delete">
+				<source>Delete</source>
+			</trans-unit>
+			<trans-unit id="remove" resname="remove">
+				<source>Remove</source>
+			</trans-unit>
+			<trans-unit id="listCarForm.addPictures" resname="listCarForm.addPictures">
+				<source>Add Pictures</source>
+			</trans-unit>
+			<trans-unit id="carListing.editListing" resname="carListing.editListing">
+				<source>Edit Vehicle Listing</source>
+			</trans-unit>
+			<trans-unit id="carListing.viewListing" resname="carListing.viewListing">
+				<source>View Vehicle Listing</source>
+			</trans-unit>
+			<trans-unit id="carListing.location" resname="carListing.location">
+				<source>Location of vehicle</source>
+			</trans-unit>
+			<trans-unit id="carListing.pricePerDay" resname="carListing.pricePerDay">
+				<source>Price per day (in CFA)</source>
+			</trans-unit>
+			<trans-unit id="carListing.pricePerDayPlaceholder" resname="carListing.pricePerDayPlaceholder">
+				<source>Price per day to rent vehicle</source>
+			</trans-unit>
+			<trans-unit id="carListing.year" resname="carListing.year">
+				<source>Year</source>
+			</trans-unit>
+			<trans-unit id="carListing.make" resname="carListing.make">
+				<source>Make</source>
+			</trans-unit>
+			<trans-unit id="carListing.model" resname="carListing.model">
+				<source>Model</source>
+			</trans-unit>
+			<trans-unit id="carListing.fuelType" resname="carListing.fuelType">
+				<source>Fuel Type</source>
+			</trans-unit>
+			<trans-unit id="carListing.transmission" resname="carListing.transmission">
+				<source>Transmission</source>
+			</trans-unit>
+			<trans-unit id="carListing.color" resname="carListing.color">
+				<source>Color</source>
+			</trans-unit>
+			<trans-unit id="carListing.features" resname="carListing.features">
+				<source>Features</source>
+			</trans-unit>
+			<trans-unit id="carListing.description" resname="carListing.description">
+				<source>Description</source>
+			</trans-unit>
+			<trans-unit id="carListing.type" resname="carListing.type">
+				<source>Vehicle Type</source>
+			</trans-unit>
+			<trans-unit id="carListing.notAvailableDays" resname="carListing.notAvailableDays">
+				<source>Not available days: (Select/Deselect the days when the vehicle will not be available for rent)</source>
+			</trans-unit>
+			<trans-unit id="carListing.savedNotAvailableDays" resname="carListing.savedNotAvailableDays">
+				<source>Selected day(s) when this vehicle is not available for rent</source>
+			</trans-unit>
+			<trans-unit id="carListing.pickupAndDropoffLocations" resname="carListing.pickupAndDropoffLocations">
+				<source>Pickup &amp; Dropoff Locations </source>
+			</trans-unit>
+			<trans-unit id="carListing.pickupDropoffLocation" resname="carListing.pickupDropoffLocation">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="carListing.deliveryAndRecieveAtLocationPrice" resname="carListing.deliveryAndRecieveAtLocationPrice">
+				<source>Price for you to deliver and get back the vehicle at this location</source>
+			</trans-unit>
+			<trans-unit id="carListing.successfullyDeletedMessage" resname="carListing.successfullyDeletedMessage">
+				<source>Vehicle lisiting successfully deleted</source>
+			</trans-unit>
+			<trans-unit id="carListing.otherColor" resname="carListing.otherColor">
+				<source>Other Color</source>
+			</trans-unit>
+			<trans-unit id="carListing.enterColorName" resname="carListing.enterColorName">
+				<source>Enter color name</source>
+			</trans-unit>
+			<trans-unit id="dashboardForm.save" resname="dashboardForm.save">
+				<source>Save</source>
+			</trans-unit>
+			<trans-unit id="dashboardForm.location" resname="dashboardForm.location">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="dashboardForm.backToList" resname="dashboardForm.backToList">
+				<source>Back to List</source>
+			</trans-unit>
+			<trans-unit id="dashboardForm.addNewPickupAndDropOffLocation" resname="dashboardForm.addNewPickupAndDropOffLocation">
+				<source>Add new pickup &amp; droppoff location</source>
+			</trans-unit>
+			<trans-unit id="dashboardForm.pickupDropoffLocationLimitMessage" resname="dashboardForm.pickupDropoffLocationLimitMessage">
+				<source>You can have a maximum of 10 pickup/droppoff locations.</source>
+			</trans-unit>
+			<trans-unit id="dashboardFormNav.vehicleInfo" resname="dashboardFormNav.vehicleInfo">
+				<source>Vehicle Info</source>
+			</trans-unit>
+			<trans-unit id="dashboardFormNav.descriptionAndFeatures" resname="dashboardFormNav.descriptionAndFeatures">
+				<source>Features &amp; Description</source>
+			</trans-unit>
+			<trans-unit id="dashboardFormNav.vehiclePictures" resname="dashboardFormNav.vehiclePictures">
+				<source>Pictures</source>
+			</trans-unit>
+			<trans-unit id="dashboardFormNav.notAvailableDatesAndLocation" resname="dashboardFormNav.notAvailableDatesAndLocation">
+				<source>Not Available Dates</source>
+			</trans-unit>
+			<trans-unit id="dashboardFormNav.locationDeletConfirmationMessage" resname="dashboardFormNav.locationDeletConfirmationMessage">
+				<source>Do you really want to delete this location?</source>
+			</trans-unit>
+			<trans-unit id="lisitingDeleteConfirmation" resname="lisitingDeleteConfirmation">
+				<source>Do you really want to delete this listing?</source>
+			</trans-unit>
+			<trans-unit id="validator.notempty.empty" resname="validator.notempty.empty">
+				<source>Field is required.</source>
+			</trans-unit>
+			<trans-unit id="validator.number.notvalid" resname="validator.number.notvalid">
+				<source>The given value was not a valid number</source>
+			</trans-unit>
+			<trans-unit id="validator.stringlength.between" resname="validator.stringlength.between">
+				<source>The number must be at least %s characters.</source>
+			</trans-unit>
+			<trans-unit id="listingSearchForm.yourCurrentLocation" resname="listingSearchForm.yourCurrentLocation">
+				<source>Your current Location</source>
+			</trans-unit>
+			<trans-unit id="listingSearchForm.location" resname="listingSearchForm.location">
+				<source>Location</source>
+			</trans-unit>
+			<trans-unit id="listingSearchForm.pickupDate" resname="listingSearchForm.pickupDate">
+				<source>Pickup date &amp; time</source>
+			</trans-unit>
+			<trans-unit id="listingSearchForm.returnDate" resname="listingSearchForm.returnDate">
+				<source>Return date &amp; time</source>
+			</trans-unit>
+			<trans-unit id="searchResults.day" resname="searchResults.day">
+				<source>day</source>
+			</trans-unit>
+			<trans-unit id="searchResults.noresultsFound" resname="searchResults.noresultsFound">
+				<source>No vehicles found</source>
+			</trans-unit>
+			<trans-unit id="searchResults.changeSearchDataMessage" resname="searchResults.changeSearchDataMessage">
+				<source>Try changing your filters, changing your dates or changing your location</source>
+			</trans-unit>
+			<trans-unit id="filterModal.filterResults" resname="filterModal.filterResults">
+				<source>Filter Results</source>
+			</trans-unit>
+			<trans-unit id="filterModal.resetFilters" resname="filterModal.resetFilters">
+				<source>Reset Filters</source>
+			</trans-unit>
+			<trans-unit id="filterModal.viewResults" resname="filterModal.viewResults">
+				<source>View Results</source>
+			</trans-unit>
+			<trans-unit id="filterModal.close" resname="filterModal.close">
+				<source>Close</source>
+			</trans-unit>
+			<trans-unit id="filterModal.select" resname="filterModal.select">
+				<source>Select</source>
+			</trans-unit>
+			<trans-unit id="forgot_reset_message" resname="forgot_reset_message">
+				<source>Please enter your phone number. A code will be send to you via SMS to use to verify your account.</source>
+			</trans-unit>
+			<trans-unit id="forgot_reset_message_error" resname="forgot_reset_message_error">
+				<source>Phone number does not exist.</source>
+			</trans-unit>
+			<trans-unit id="verification_code_sent_message" resname="verification_code_sent_message">
+				<source>Your verification code is</source>
+			</trans-unit>
+			<trans-unit id="enter_verification_code" resname="enter_verification_code">
+				<source>Enter Verification Code</source>
+			</trans-unit>
+			<trans-unit id="enter_phone_number" resname="enter_phone_number">
+				<source>Enter phone number to verify</source>
+			</trans-unit>
+			<trans-unit id="add_phone_number" resname="add_phone_number">
+				<source>Add phone number and verify</source>
+			</trans-unit>
+			<trans-unit id="enter_verification_code_text" resname="enter_verification_code_text">
+				<source>Enter the code sent to you by SMS</source>
+			</trans-unit>
+			<trans-unit id="forgot_verify" resname="forgot_verify">
+				<source>Verify</source>
+			</trans-unit>
+			<trans-unit id="verification_code_error" resname="verification_code_error">
+				<source>Wrong verification code</source>
+			</trans-unit>
+			<trans-unit id="otpAlreadySent" resname="otpAlreadySent">
+				<source>Phone number already exists and verificiation code has already been sent to the phone number</source>
+			</trans-unit>
+			<trans-unit id="user_already_exists" resname="user_already_exists">
+				<source>User already exists. Login instead.</source>
+			</trans-unit>
+			<trans-unit id="phone_number_already_exists" resname="phone_number_already_exists">
+				<source>The phone number already exists. Use a different phone number</source>
+			</trans-unit>
+			<trans-unit id="wrong_phone_number" resname="wrong_phone_number">
+				<source>Wrong phone number</source>
+			</trans-unit>
+			<trans-unit id="empty_password_and_password_repeat" resname="empty_password_and_password_repeat">
+            	<source>New password and repeated password cannot be empty</source>
+            </trans-unit>
+		</body>
+	</file>
+</xliff>

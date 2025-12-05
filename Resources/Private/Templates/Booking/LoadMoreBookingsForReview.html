@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+<f:for each="{bookings}" as="booking">
+    <div class="booking d-flex my-3 border p-3">
+        <div class="flex-grow-1">
+            {booking.listing.make} {booking.listing.model} {booking.listing.year}
+        </div>
+        <div>
+            <f:if condition="{jr:userLoggedInAndisOwnerOfListing(listing: booking.listing)}">
+                <f:then>
+                    <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingOwner'">
+                        <f:render partial="Booking/OwnerReviewButton" arguments="{booking: booking}" />
+                    </f:if>
+                    <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingGuest'">
+                                    <span class="badge badge-secondary">
+                                        Waiting for guest's review
+                                    </span>
+                    </f:if>
+                    <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'notReviewed'">
+                        <f:render partial="Booking/OwnerReviewButton" arguments="{booking: booking}" />
+                    </f:if>
+                    <span class="badge badge-secondary"></span>
+                </f:then>
+                <f:else>
+                    <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingOwner'">
+                                    <span class="badge badge-secondary">
+                                        Waiting for owner's review
+                                    </span>
+                    </f:if>
+                    <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'waitingGuest'">
+                        <f:render partial="Booking/GuestReviewButton" arguments="{booking: booking}" />
+                    </f:if>
+                    <f:if condition="{jr:bookingReviewStatus(booking: booking)} == 'notReviewed'">
+                        <f:render partial="Booking/GuestReviewButton" arguments="{booking: booking}" />
+                    </f:if>
+                    <span class="badge badge-secondary"></span>
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+</f:for>
+</html>

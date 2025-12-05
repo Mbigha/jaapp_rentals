@@ -1,0 +1,12 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          formElementsDefinition:
+            MultiCheckboxWithVehicleFeatures:
+              __inheritances:
+                10: 'TYPO3.CMS.Form.prototypes.standard.formElementsDefinition.MultiCheckbox'
+              implementationClassName: 'Jaapp\JaappRentals\Domain\Model\FormElements\VehicleFeatures'
+              renderingOptions:
+                templateName: 'VehicleFeaturesMultiCheckbox'

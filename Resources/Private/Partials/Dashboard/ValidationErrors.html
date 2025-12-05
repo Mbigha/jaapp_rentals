@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:form.validationResults for="{property}">
+    <f:if condition="{validationResults.flattenedErrors}">
+        <div class="errors mt-1">
+            <f:for each="{validationResults.errors}" as="error">
+                <span>{error}</span>
+            </f:for>
+        </div>
+    </f:if>
+</f:form.validationResults>

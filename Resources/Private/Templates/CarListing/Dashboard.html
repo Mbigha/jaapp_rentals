@@ -1,0 +1,51 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1 class="m-0">{f:translate(id: 'dashboard')}</h1>
+                    </div><!-- /.col -->
+                    <div class="col-sm-6">
+                    </div><!-- /.col -->
+                </div><!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </div>
+        <!-- /.content-header -->
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <!-- Small boxes (Stat box) -->
+                <div class="row">
+                    <div class="col-lg-3 col-6">
+                        <!-- small box -->
+                        <div class="small-box bg-info">
+                            <f:link.page class="d-block p-3 pb-0" pageUid="{settings.dashboardViewListingsPage}">
+                                <div class="inner">
+                                    <h3>{vehicleListingCount}</h3>
+                                    <p>{f:translate(id: 'vehicle_listings')}</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="ion ion-android-car"></i>
+                                </div>
+                            </f:link.page>
+                            <f:link.page pageUid="22" class="small-box-footer">
+                                {f:translate(id: 'view_all')}
+                                <i class="fas fa-arrow-circle-right"></i>
+                            </f:link.page>
+                        </div>
+                    </div>
+                    <!-- ./col -->
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

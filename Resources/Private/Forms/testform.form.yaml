@@ -1,0 +1,49 @@
+
+renderingOptions:
+  submitButtonLabel: Submit
+type: Form
+identifier: testform
+label: 'Test form'
+prototypeName: standard
+finishers:
+  -
+    options:
+      pageUid: '19'
+      additionalParameters: ''
+    identifier: Redirect
+renderables:
+  -
+    renderingOptions:
+      previousButtonLabel: 'Previous step'
+      nextButtonLabel: 'Next step'
+    type: Page
+    identifier: page-1
+    label: Step
+    renderables:
+      -
+        defaultValue: ''
+        properties:
+          fluidAdditionalAttributes:
+            step: 1
+            required: required
+        type: Number
+        identifier: number-1
+        label: 'Price per day'
+        validators:
+          -
+            identifier: Number
+          -
+            identifier: NotEmpty
+      -
+        properties:
+          saveToFileMount: '1:/user_upload/'
+          allowedMimeTypes:
+            - image/jpeg
+          fluidAdditionalAttributes:
+            required: required
+        type: ImageUpload
+        identifier: imageupload-1
+        label: 'Image upload'
+        validators:
+          -
+            identifier: NotEmpty

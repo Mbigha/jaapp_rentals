@@ -1,0 +1,21 @@
+
+config.tx_extbase {
+  persistence {
+    classes {
+
+      TYPO3\CMS\Extbase\Domain\Model\FrontendUser {
+        subclasses {
+          Tx_JaappRentals_Owner = Jaapp\JaappRentals\Domain\Model\Owner
+          
+        }
+      }
+      Jaapp\JaappRentals\Domain\Model\Owner {
+        mapping {
+          tableName = fe_users
+          recordType = Tx_JaappRentals_Owner
+        }
+      }
+
+    }
+  }
+}

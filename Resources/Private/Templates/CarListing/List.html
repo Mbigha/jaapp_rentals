@@ -1,0 +1,121 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<f:layout name="Default" />
+
+<f:section name="content">
+    <f:flashMessages as="flashMessages">
+        <f:for each="{flashMessages}" as="message" iteration="iterator">
+            <f:if condition="{iterator.isFirst}">
+                <div class="alert alert-warning alert-dismissible fade show alertMessage ms-md-4" role="alert">
+                    {message.message -> f:format.raw()}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </f:if>
+        </f:for>
+    </f:flashMessages>
+
+    <div class="listing-card-container">
+        <div class="listings">
+            <f:for each="{listings}" as="listing" iteration="iterator">
+                <div class="listing-card">
+                    <div class="card-body">
+                        <img class="vehicle-img" src="{f:uri.image(image: listing.pictures.0)}"/>
+                        <div class="listing-stats">
+                            <div class="listing-rating d-flex">
+                                <f:if condition="{listing.ratingValue}">
+                                    <img class="star" src="{settings.iconsDirectory}/star.svg"/>
+                                    {jr:listing.numberFormat(number: '{listing.ratingValue}')}
+                                </f:if>
+                            </div>
+                            <div class="total-trips">
+                                <span class="trips">{listing.numberOfTrips}</span>
+                                <f:render partial="CarListing/SingularPlural"
+                                          arguments="{items: listing.numberOfTrips, key: 'rental'}" />
+                            </div>
+                            <div class="listing-status">
+                                <f:if condition="{listing.status} == 1">
+                                    <f:then>
+                                        {jsp:translate(key: 'active')}
+                                    </f:then>
+                                    <f:else>
+                                        {jsp:translate(key: 'notActive')}
+                                    </f:else>
+                                </f:if>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="listing-card-footer card-bottom">
+                        <span id="deactivateText" class="d-none">{jsp:translate(key: 'pause')}</span>
+                        <span id="activateText" class="d-none">{jsp:translate(key: 'unpause')}</span>
+
+                        <div class="listing-title w-50">{jr:listingFullName(listing: listing)}</div>
+                        <div class="listing-actions">
+                            <f:if condition="{listing.status} == 1">
+                                <f:then>
+                                    <div class="danger-btn unpause-btn" data-id="{listing.uid}" data-action="pause">
+                                        <a href="" class="listing-activation"></a>
+                                        <span class="material-symbols-sharp"> toggle_off </span>
+                                        <span class="expand-btn d-none d-sm-inline">{jsp:translate(key: 'pause')}</span>
+                                    </div>
+                                </f:then>
+                                <f:else>
+                                    <div class="secondary-btn unpause-btn" data-id="{listing.uid}" data-action="unpause">
+                                        <a href="" class="listing-activation"></a>
+                                        <span class="material-symbols-sharp"> toggle_on </span>
+                                        <span class="expand-btn d-none d-sm-inline">{jsp:translate(key: 'unpause')}</span>
+                                    </div>
+                                </f:else>
+                            </f:if>
+                            <div class="secondary-btn edit-listing-btn">
+                                <f:link.action action="listingEdit"
+                                               pageUid="{settings.dashboardListingEditPage}"
+                                               controller="Dashboard"
+                                               arguments="{listing: listing}" />
+                                <span class="material-symbols-sharp"> edit </span>
+                                <span class="expand-btn">{jsp:translate(key: 'edit')}</span>
+                            </div>
+                            <div class="primary-btn">
+                                <f:link.action class="view-listing" action="listingDetail"
+                                               pageUid="19"
+                                               controller="Dashboard"
+                                               arguments="{listing: listing}" />
+                                <span class="material-symbols-sharp"> visibility </span>
+                                <span class="expand-btn">{jsp:translate(key: 'view')}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </f:for>
+            <f:if condition="{f:count(subject: listings)} == 1">
+                <div class="listing-card"></div>
+                <div class="listing-card"></div>
+            </f:if>
+            <f:if condition="{f:count(subject: listings)} == 2">
+                <div class="listing-card"></div>
+            </f:if>
+        </div>
+        <div>
+            <f:comment>
+                <f:render partial="CarListing/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}" />
+            </f:comment>
+        </div>
+    </div>
+
+    <div class="hiddenFields d-none">
+        <span id="activeText">{jsp:translate(key: 'active')}</span>
+        <span id="notActiveText">{jsp:translate(key: 'notActive')}</span>
+        <span id="pauseText">{jsp:translate(key: 'pause')}</span>
+        <span id="unpauseText">{jsp:translate(key: 'unpause')}</span>
+        <span id="confirmationText">{jsp:translate(key: 'confirmationText')}</span>
+        <span id="cancelText">{jsp:translate(key: 'cancel')}</span>
+        <span id="confirmText">{jsp:translate(key: 'confirm')}</span>
+        <span id="pauseConfirmationText"><f:format.raw value="{jsp:translate(key: 'pauseConfirmationText')}" /></span>
+        <span id="unpauseConfirmationText"><f:format.raw value="{jsp:translate(key: 'unpauseConfirmationText')}" /></span>
+        <input type="hidden" id="updateListingStatusRequestUrl"
+               value="{f:uri.action(action: 'ajaxUpdateListingStatus', controller: 'Dashboard', pageType: 5050, pluginName: 'Rentals', pageUid: settings.searchResultsPageId)}" />
+    </div>
+</f:section>
+</html>

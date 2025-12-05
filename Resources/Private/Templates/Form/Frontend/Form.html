@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace jsp=Rentjaap\JaappSitePackage\ViewHelpers}
+
+<f:asset.css identifier="listingProcessCss"
+             href="EXT:jaapp_site_package/Resources/Public/Css/pages/VehicleListingProcess/vehicle-listing-process-final.css" />
+<formvh:renderRenderable renderable="{form}">
+    <f:if condition="{form.identifier} == 'listCarForm-7'">
+        <f:then>
+            <div class="car-listing-main">
+                <f:render section="form" arguments="{_all}" />
+            </div>
+        </f:then>
+        <f:else>
+            <f:render section="form" arguments="{_all}" />
+        </f:else>
+    </f:if>
+</formvh:renderRenderable>
+
+<f:if condition="{form.identifier} == 'listCarForm-7'">
+    <f:asset.script identifier="ckeditor" src="https://cdn.ckeditor.com/4.20.0/basic/ckeditor.js" />
+    <f:asset.script identifier="listVehicleFormHandler"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/Dist/Listing/listVehicleFormHandler.min.js" />
+</f:if>
+
+<f:section name="form">
+    <formvh:form
+        object="{form}"
+        action="{form.renderingOptions.controllerAction}"
+        method="{form.renderingOptions.httpMethod}"
+        id="{form.identifier}"
+        section="{form.identifier}"
+        enctype="{form.renderingOptions.httpEnctype}"
+        addQueryString="{form.renderingOptions.addQueryString}"
+        argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}"
+        additionalParams="{form.renderingOptions.additionalParams}"
+        additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}">
+        <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage, formIdentifier: form.identifier}" />
+        <div class="actions">
+            <f:render partial="Form/Navigation" arguments="{form: form}" />
+        </div>
+    </formvh:form>
+</f:section>
+</html>

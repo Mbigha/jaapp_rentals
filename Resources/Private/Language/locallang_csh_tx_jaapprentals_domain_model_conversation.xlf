@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_conversation.xlf" date="2022-10-21T23:22:40Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="host_is_typing.description" resname="host_is_typing.description">
+				<source>hostIsTyping</source>
+			</trans-unit>
+			<trans-unit id="guest_is_typing.description" resname="guest_is_typing.description">
+				<source>guestIsTyping</source>
+			</trans-unit>
+			<trans-unit id="listing.description" resname="listing.description">
+				<source>listing</source>
+			</trans-unit>
+			<trans-unit id="host.description" resname="host.description">
+				<source>host</source>
+			</trans-unit>
+			<trans-unit id="guest.description" resname="guest.description">
+				<source>guest</source>
+			</trans-unit>
+			<trans-unit id="messages.description" resname="messages.description">
+				<source>messages</source>
+			</trans-unit>
+			<trans-unit id="last_message.description" resname="last_message.description">
+				<source>lastMessage</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

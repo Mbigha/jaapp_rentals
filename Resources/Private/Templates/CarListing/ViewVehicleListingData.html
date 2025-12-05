@@ -1,0 +1,41 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+
+<f:section name="content">
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <f:render partial="Dashboard/ContentHeader" arguments="{localisationId: 'carListing.viewListing'}" />
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-3">
+                        <f:render partial="Dashboard/ViewListingFormNavigation.html" arguments="{_all}" />
+                    </div>
+                    <!-- /.col (LEFT) -->
+                    <div class="col-md-8">
+                        <f:if condition="{templateName} == 'ViewVehicleInfo'">
+                            <f:render partial="CarListing/ViewCarListing/VehicleInfo" arguments="{_all}" />
+                        </f:if>
+                        <f:if condition="{templateName} == 'ViewFeaturesAndDescription'">
+                            <f:render partial="CarListing/ViewCarListing/ViewFeaturesAndDescription" arguments="{_all}" />
+                        </f:if>
+                        <f:if condition="{templateName} == 'ViewPictures'">
+                            <f:render partial="CarListing/ViewCarListing/ViewPictures" arguments="{_all}" />
+                        </f:if>
+                        <f:if condition="{templateName} == 'ViewNotAvailableDatesAndLocation'">
+                            <f:render partial="CarListing/ViewCarListing/ViewNotAvailableDatesAndLocation" arguments="{_all}" />
+                        </f:if>
+                    </div>
+                    <!-- /.col (RIGHT) -->
+                    <div class="col-md-1"></div>
+                </div>
+                <!-- /.row -->
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+</f:section>
+</html>

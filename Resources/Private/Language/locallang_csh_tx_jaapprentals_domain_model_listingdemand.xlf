@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_tx_jaapprentals_domain_model_listingdemand.xlf" date="2022-10-21T23:22:40Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="location.description" resname="location.description">
+				<source>location</source>
+			</trans-unit>
+			<trans-unit id="pickup_date.description" resname="pickup_date.description">
+				<source>pickupDate</source>
+			</trans-unit>
+			<trans-unit id="return_date.description" resname="return_date.description">
+				<source>returnDate</source>
+			</trans-unit>
+			<trans-unit id="longitude.description" resname="longitude.description">
+				<source>longitude</source>
+			</trans-unit>
+			<trans-unit id="latitude.description" resname="latitude.description">
+				<source>latitude</source>
+			</trans-unit>
+			<trans-unit id="make.description" resname="make.description">
+				<source>make</source>
+			</trans-unit>
+			<trans-unit id="transmission.description" resname="transmission.description">
+				<source>transmission</source>
+			</trans-unit>
+			<trans-unit id="year.description" resname="year.description">
+				<source>year</source>
+			</trans-unit>
+			<trans-unit id="fuel_type.description" resname="fuel_type.description">
+				<source>fuelType</source>
+			</trans-unit>
+			<trans-unit id="color.description" resname="color.description">
+				<source>color</source>
+			</trans-unit>
+			<trans-unit id="vehicle_type.description" resname="vehicle_type.description">
+				<source>vehicleType</source>
+			</trans-unit>
+			<trans-unit id="pickup_time.description" resname="pickup_time.description">
+				<source>pickupTime</source>
+			</trans-unit>
+			<trans-unit id="dropoff_time.description" resname="dropoff_time.description">
+				<source>dropoffTime</source>
+			</trans-unit>
+			<trans-unit id="sort_by.description" resname="sort_by.description">
+				<source>sortBy</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

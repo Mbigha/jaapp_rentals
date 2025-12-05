@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="EXT:jaapp_rentals/Resources/Private/Language/locallang_csh_fe_users.xlf" date="2022-09-17T13:45:14Z" product-name="jaapp_rentals">
+		<header/>
+		<body>
+			<trans-unit id="bookings_last_read.description" resname="bookings_last_read.description">
+				<source>bookingsLastRead</source>
+			</trans-unit>
+			<trans-unit id="nic_front_page.description" resname="nic_front_page.description">
+				<source>nicFrontPage</source>
+			</trans-unit>
+			<trans-unit id="nic_back_page.description" resname="nic_back_page.description">
+				<source>nicBackPage</source>
+			</trans-unit>
+			<trans-unit id="passport_page.description" resname="passport_page.description">
+				<source>passportPage</source>
+			</trans-unit>
+			<trans-unit id="id_document.description" resname="id_document.description">
+				<source>idDocument</source>
+			</trans-unit>
+			<trans-unit id="nic_number.description" resname="nic_number.description">
+				<source>nicNumber</source>
+			</trans-unit>
+			<trans-unit id="passport_number.description" resname="passport_number.description">
+				<source>passportNumber</source>
+			</trans-unit>
+			<trans-unit id="date_of_birth.description" resname="date_of_birth.description">
+				<source>dateOfBirth</source>
+			</trans-unit>
+			<trans-unit id="verified_first_name.description" resname="verified_first_name.description">
+				<source>verifiedFirstName</source>
+			</trans-unit>
+			<trans-unit id="verified_last_name.description" resname="verified_last_name.description">
+				<source>verifiedLastName</source>
+			</trans-unit>
+			<trans-unit id="account_verification_status.description" resname="account_verification_status.description">
+				<source>accountVerificationStatus</source>
+			</trans-unit>
+			<trans-unit id="redirect_url_after_verify.description" resname="redirect_url_after_verify.description">
+				<source>redirectUrlAfterVerify</source>
+			</trans-unit>
+			<trans-unit id="car_listings.description" resname="car_listings.description">
+				<source>carListings</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

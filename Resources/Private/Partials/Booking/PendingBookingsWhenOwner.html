@@ -1,0 +1,12 @@
+
+<f:for each="{bookings}" as="booking">
+    <div class="booking d-flex my-3">
+        <div class="flex-grow-1">
+            {booking.listing.make} {booking.listing.model} {booking.listing.year}
+        </div>
+        <div>
+            <button class="btn btn-primary accept" data-id="{booking.uid}">Accept</button> |
+            <button class="btn btn-danger">Reject</button>
+        </div>
+    </div>
+</f:for>

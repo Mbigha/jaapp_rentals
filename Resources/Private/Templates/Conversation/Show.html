@@ -1,0 +1,108 @@
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+<f:layout name="Default" />
+
+<f:section name="content">
+
+    <f:asset.script identifier="sendMessage"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Conversation/sendMessage.js" />
+    <f:asset.script identifier="updateUserOnlineStatus"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Conversation/updateUserOnlineStatus.js" />
+    <f:asset.script identifier="updateAndGetUserTypingStatus"
+                    src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/Conversation/updateAndGetUserTypingStatus.js" />
+
+    <div class="row">
+        <div class="col-12 col-md-7">
+            <div class="conversationDetail">
+                <f:variable name="toUser" value="{jr:conversation.getToUser(conversation: conversation)}" />
+                <div class="conversationHeader mb-4 p-2 border bg-light" style="position: sticky; top: 5.75rem; z-index: 100;">
+                    <div class="row">
+                        <div class="col-2">
+                            <f:image class="img-fluid image rounded-circle" image="{jr:getFirstItem(items: conversation.listing.pictures)}" />
+                        </div>
+                        <div class="col-7">
+                            <p class="font-weight-bold">{jr:listingFullName(listing: conversation.listing)}</p>
+                        </div>
+                        <div class="col-2">
+                            <div class="wrap position-relative" >
+                                <f:if condition="{toUser.image -> f:count()} > 0">
+                                    <f:then>
+                                        <f:image class="img-fluid image rounded-circle" image="{jr:getFirstItem(items: toUser.image)}" />
+                                    </f:then>
+                                    <f:else>
+                                        <f:render partial="UserProfilePhotoPlaceholder" />
+                                    </f:else>
+                                </f:if>
+                                <span class="onlineStatus"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>Your chat with {toUser.firstName} {toUser.lastName}</div>
+                </div>
+
+                <!--Messages in the conversation-->
+                <div id="messages">
+                    <f:render partial="Conversation/Messages" arguments="{_all}" />
+                </div>
+
+                <!--Send message wrapper-->
+                <div class="sendMessageWrapper py-3">
+                    <div class="mb-3 d-flex justify-content-between">
+                        <div>
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                            <f:link.page class="btn btn-secondary ml-1" pageUid="{settings.messagesPageId}">Messages</f:link.page>
+                        </div>
+                        <div>
+                            <f:link.action
+                                action="show"
+                                controller="CarListing"
+                                pluginName="Rentals"
+                                pageUid="{settings.listingDetailPageId}"
+                                arguments="{carListing: conversation.listing}"
+                                class="btn btn-secondary">View Vehicle</f:link.action>
+                        </div>
+                    </div>
+                    <f:render partial="Conversation/MessageField" arguments="{conversation: conversation, toUser: toUser}" />
+                </div>
+
+                <div class="hiddenFields d-none">
+                    <input
+                        type="hidden"
+                        id="createMessageUrl"
+                        value="{f:uri.action(action: 'createMessage', controller: 'Conversation', pluginName: 'Conversations', pageType: 5080, pageUid: '{settings.messagesPageId}')}">
+                    <input
+                        type="hidden"
+                        id="updateUserTypingStatus"
+                        value="{f:uri.action(action: 'updateUserTypingStatus', controller: 'Conversation', pluginName: 'Conversations', pageType: 5080, pageUid: '{settings.messagesPageId}')}">
+                    <input
+                        type="hidden"
+                        id="updateUserOnlineStatus"
+                        value="{f:uri.action(action: 'updateUserOnlineStatus', controller: 'Conversation', pluginName: 'Conversations', pageType: 5080, pageUid: '{settings.messagesPageId}')}">
+                    <input
+                        type="hidden"
+                        id="fetchUserTypingStatus"
+                        value="{f:uri.action(action: 'getUserTypingStatus', controller: 'Conversation', pluginName: 'Conversations', pageType: 5080, pageUid: '{settings.messagesPageId}')}">
+
+                    <input id="conversationId" type="hidden" value="{conversation.uid}" />
+                    <input id="toUserId" type="hidden" value="{toUser.uid}" />
+                </div>
+
+                <div class="elementPlaceholders d-none">
+                    <span id="userIsTypingText">{toUser.firstName} is typing ...</span>
+                    <div id="todaySectionPlaceholder" class="my-5 border-top d-none">
+                        <p class="text-center">
+                            <span class="messageSectionDate d-inline-block p-2 mb-2 border rounded-pill">Today</span>
+                        </p>
+                        <div class="groupMessages">
+                            <div class="d-flex justify-content-end messageRow">
+                                <div class="myMessage message p-2 mb-2"
+                                     style="background: #d9edf7; color: #31708f; display: inline-block;">
+                                    <div class="content"></div>
+                                    <p class="text-right text-dark small time"></p>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>

@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+{namespace jr=Jaapp\JaappRentals\ViewHelpers}
+{namespace v=FluidTYPO3\Vhs\ViewHelpers}
+
+    <f:if condition="{type} == 'pending'">
+        <f:for each="{bookings}" as="booking">
+            <f:render partial="Booking/BookingRowWithAcceptAndRejectButtons" arguments="{_all}" />
+        </f:for>
+    </f:if>
+    <f:if condition="{type} == 'accepted'">
+        <f:for each="{bookings}" as="booking">
+            <f:render partial="Booking/BookingRowWithOnlyCancelButton" arguments="{booking: booking}" />
+        </f:for>
+    </f:if>
+</html>

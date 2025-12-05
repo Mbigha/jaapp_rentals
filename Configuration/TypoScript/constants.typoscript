@@ -1,0 +1,146 @@
+
+plugin.tx_jaapprentals_rentals {
+    view {
+        # cat=plugin.tx_jaapprentals_rentals/file; type=string; label=Path to template root (FE)
+        templateRootPath = EXT:jaapp_rentals/Resources/Private/Templates/
+        # cat=plugin.tx_jaapprentals_rentals/file; type=string; label=Path to template partials (FE)
+        partialRootPath = EXT:jaapp_rentals/Resources/Private/Partials/
+        # cat=plugin.tx_jaapprentals_rentals/file; type=string; label=Path to template layouts (FE)
+        layoutRootPath = EXT:jaapp_rentals/Resources/Private/Layouts/
+    }
+    persistence {
+        # cat=plugin.tx_jaapprentals_rentals//a; type=string; label=Default storage PID
+        storagePid =
+    }
+}
+
+plugin.tx_jaapprentals_vehiclemakemodels {
+    view {
+        # cat=plugin.tx_jaapprentals_vehiclemakemodels/file; type=string; label=Path to template root (FE)
+        templateRootPath = EXT:jaapp_rentals/Resources/Private/Templates/
+        # cat=plugin.tx_jaapprentals_vehiclemakemodels/file; type=string; label=Path to template partials (FE)
+        partialRootPath = EXT:jaapp_rentals/Resources/Private/Partials/
+        # cat=plugin.tx_jaapprentals_vehiclemakemodels/file; type=string; label=Path to template layouts (FE)
+        layoutRootPath = EXT:jaapp_rentals/Resources/Private/Layouts/
+    }
+    persistence {
+        # cat=plugin.tx_jaapprentals_vehiclemakemodels//a; type=string; label=Default storage PID
+        storagePid = 14
+    }
+}
+
+## EXTENSION BUILDER DEFAULTS END TOKEN - Everything BEFORE this line is overwritten with the defaults of the extension builder
+
+### Custom subcategories
+# customsubcategory=pageUids=Page Uids
+# customsubcategory=accountVerification=Account Verification
+# customsubcategory=shortlinks=Shortlink Names
+# customsubcategory=pagination=Pagination
+
+plugin.tx_jaapprentals {
+  view {
+    # cat=plugin.tx_jaapprentals/file; type=string; label=Path to template root (FE)
+    templateRootPath = EXT:jaapp_rentals/Resources/Private/Templates/
+    # cat=plugin.tx_jaapprentals/file; type=string; label=Path to template partials (FE)
+    partialRootPath = EXT:jaapp_rentals/Resources/Private/Partials/
+    # cat=plugin.tx_jaapprentals/file; type=string; label=Path to template layouts (FE)
+    layoutRootPath = EXT:jaapp_rentals/Resources/Private/Layouts/
+  }
+  persistence {
+    # cat=plugin.tx_jaapprentals//a; type=string; label=Default storage PID
+    storagePid = 14
+  }
+  settings {
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of dashboard View Listings page
+    dashboardViewListingsPage = 19
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of dashboard Home page
+    dashboardHomePage = 16
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of dashboard Listing Edit page
+    dashboardListingEditPage = 26
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of dashboard Bookings page
+    dashboardBookingsPageId = 24
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of Bookings Confirmation page
+    bookingConfirmationPage = 21
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of Messages page
+    messagesPageId = 30
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of the Main data storage page
+    mainDataStoragePid = 14
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of 'Bookings' main/parent page
+    bookingsPageId = 20
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of Car listing details page
+    listingDetailPageId = 12
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Page Uid of Conversation detail page
+    conversationDetailPageId = 31
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Social Login user storage page
+    socialLoginStoragePage = 14
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Login Page ID
+    loginPageId = 3
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Register Page ID
+    registerPageId = 5
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Listings Search results Page ID
+    searchResultsPageId = 7
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Become a host/ List your car Page ID
+    listCarPageId = 8
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Become a host/ List your car Page ID
+    listCarFormPageId = 9
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=User profile Page ID
+    userProfilePageId = 22
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Verify Account guidelines Page ID
+    verifyAccountGuidelinesId = 11
+    # cat=plugin.tx_jaapprentals/pageUids; type=int; label=Site Users Storage Page ID
+    siteUsersStoragePageId = 14
+
+    ## Social Login credentials
+    # cat=plugin.tx_jaapprentals/socialLogin; type=string; label=Google Client ID
+    googleClientId = 1081528971980-v4vorpdoajht3r0omgo9ioro7d224qka.apps.googleusercontent.com
+    # cat=plugin.tx_jaapprentals/socialLogin; type=string; label=Google Client Secret
+    googleClientSecret = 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
+    # cat=plugin.tx_jaapprentals/socialLogin; type=string; label=Google Client Secret
+    facebookAppId = 366726587860238
+    # cat=plugin.tx_jaapprentals/socialLogin; type=string; label=Google Client Secret
+    facebookClientSecret = e5e4dd06edb45241f76827ea63a5a73c
+
+    ## Account verification
+    accountVerifyPage = 10
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=Access protected pages
+    verifiedAccessProtectedPages = 9
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=Admin user accounts verification page
+    adminUserAccountsVerificationPage = 13
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=Account Verifier Phone Numbers
+    accountVerifierPhoneNumbers = +491782459376,+237672815351
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=List car form page slug
+    listCarFormPageSlug = /list-your-car/list-car-form
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=List car form page slug
+    confirmBookingPageSlug = /bookings/confirm-booking
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=List car form page slug
+    carDetailPageSlug = /home/car-detail
+    # cat=plugin.tx_jaapprentals/accountVerification; type=string; label=Verify account page slug
+    verifyAccountPageSlug = /login/verify-account
+
+    ## Shortlinks
+    # cat=plugin.tx_jaapprentals/shortlinks; type=string; label=Account verification page shortlink name
+    accountVerificationPageShortlinkName = AccountVerificationPageDev
+    # cat=plugin.tx_jaapprentals/shortlinks; type=string; label=Account verification page shortlink name on Live/Prod
+    accountVerificationPageShortlinkNameProd = AccountVerificationPageLive
+    # cat=plugin.tx_jaapprentals/shortlinks; type=string; label=Admin user accounts verification page shortlink name on Dev
+    adminUserVerifyPageShortlinkName = AdminUserVerifyPageDev
+    # cat=plugin.tx_jaapprentals/shortlinks; type=string; label=Admin user accounts verification page shortlink name on Live/Prod
+    adminUserVerifyPageShortlinkNameLive = AdminUserVerifyPageLive
+    # cat=plugin.tx_jaapprentals/shortlinks; type=string; label=Home page shortlink name on Live/Prod
+    homeLive = Home
+
+    ## Pagination
+    # cat=plugin.tx_jaapprentals/pagination; type=string; label=Listings Per page Desktop
+    listingsPerPageDesktop = 6
+    # cat=plugin.tx_jaapprentals/pagination; type=string; label=Listings Per page Mobile
+    listingsPerPageMobile = 3
+
+    ## Others
+    iconsDirectory = typo3conf/ext/jaapp_rentals/Resources/Public/Icons/Web
+    fuelTypes = Petrol,Gas,Hybrid
+    abbreviatedLogo = EXT:jaapp_site_package/Resources/Public/Images/logo-abb.jpeg
+
+    # cat=plugin.tx_jaapprentals/shortlinks; type=string; label=
+    homeLive = Home
+  }
+}

@@ -1,0 +1,14 @@
+<button class="btn btn-primary review mb-1 float-right"
+        id="btn{booking.uid}"
+        data-id="{booking.uid}"
+        data-toggle="modal"
+        data-subject="{booking.owner.firstName}"
+        data-listing="{booking.listing.make} {booking.listing.model} {booking.listing.year}"
+        data-target="#reviewModal">
+    Write a review
+</button><br />
+<f:if condition="{bookingStatus} == 'waitingGuest'">
+    <span class="reviewStatusBadge badge badge-secondary">
+        Host has written review
+    </span>
+</f:if>

@@ -1,0 +1,114 @@
+<f:asset.css identifier="select2Css" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<f:asset.script identifier="select2Js" src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" />
+<f:asset.script identifier="colorFieldManipulations"
+                src="EXT:jaapp_site_package/Resources/Public/JavaScript/Dist/JsPartials/colorFieldManipulations.js" />
+<f:asset.script identifier="yearGenerator"
+                src="EXT:jaapp_rentals/Resources/Public/JavaScript/JsPartials/yearGenerator.js" />
+
+<!-- The Modal -->
+<div class="modal fade" id="filterModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content rounded-0">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">{f:translate(id: 'filterModal.filterResults')}</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <form id="filterForm">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label>{f:translate(id: 'carListing.year')}</label>
+                            <select name="year" class="formInput filterField yearList">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>{f:translate(id: 'carListing.make')}</label>
+                            <f:form.select name="make"
+                                           class="formInput filterField"
+                                           options="{makes}"
+                                           prependOptionLabel="{f:translate(id: 'filterModal.select')}"
+                                           optionValueField="name" optionLabelField="name" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>{f:translate(id: 'carListing.transmission')}</label>
+                            <f:form.select name="transmission"
+                                           class="formInput filterField"
+                                           options="{transmissions}"
+                                           prependOptionLabel="{f:translate(id: 'filterModal.select')}" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>{f:translate(id: 'carListing.fuelType')}</label>
+                            <f:form.select name="fuelType"
+                                           class="formInput filterField"
+                                           options="{fuelTypes}"
+                                           prependOptionLabel="{f:translate(id: 'filterModal.select')}" />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>{f:translate(id: 'carListing.color')}</label>
+                            <select name="color" class="formInput filterField colorField">
+                                <option>{f:translate(id: 'filterModal.select')}</option>
+                                <f:for each="{colors}" as="color">
+                                    <option value="{color.uid}">{color.name} {color.code}</option>
+                                </f:for>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label>{f:translate(id: 'carListing.type')}</label>
+                            <f:form.select name="vehicleType"
+                                           class="formInput filterField"
+                                           options="{vehicleTypes}"
+                                           prependOptionLabel="{f:translate(id: 'filterModal.select')}"
+                                           optionValueField="uid" optionLabelField="name" />
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="card">
+                                    <div class="card-header -pointer" data-toggle="collapse" data-target="#features">
+                                        <label class="card__label">
+                                            {f:translate(id: 'carListing.features')}
+                                        </label>
+                                    </div>
+                                    <div id="features" class="collapse input checkbox">
+                                        <div class="card-body">
+                                            <f:for each="{features}" as="feature">
+                                                <div class="form-check d-inline-block">
+                                                    <label class="form-check-label d-flex align-items-baseline">
+                                                        <f:form.checkbox
+                                                            name="features"
+                                                            multiple="1"
+                                                            class="d-inline-block filterField"
+                                                            value="{feature.uid}"
+                                                        />
+                                                        <span class="d-inline-block ml-2 -reducedLineHeight">
+                                                            {feature.name}
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </f:for>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">
+                    {f:translate(id: 'filterModal.close')}
+                </button>
+                <button type="button" class="btn btn-default resetSearchResultsFilterForm">
+                    {f:translate(id: 'filterModal.resetFilters')}
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

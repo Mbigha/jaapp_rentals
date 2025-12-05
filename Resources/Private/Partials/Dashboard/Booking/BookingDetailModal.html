@@ -1,0 +1,64 @@
+<!-- Confirm delete modal-->
+<div class="modal fade" id="bookingDetailModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header" id="bookingDetailModalHeader">
+                <h2 class="modal-title" id="bookingDetailModalTitle">{jsp:translate(key: 'bookingDetails')}</h2>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="bookingDetailModalBody">
+                <div class="d-flex mb-2">
+                    <strong>{jsp:translate(key: 'vehicleName')}:&nbsp;</strong>
+                    <span class="vehicle-name">vehicleName</span>
+                </div>
+                <div class="d-flex mb-2">
+                    <div>
+                        <strong>{jsp:translate(key: 'pickupDate')}:&nbsp;</strong>
+                        <span class="pickup-date">Date</span>
+                    </div>
+                    <div class="ms-3">
+                        <strong>{jsp:translate(key: 'pickupTime')}:&nbsp;</strong>
+                        <span class="pickup-time">Pickup time</span>
+                    </div>
+                </div>
+                <div class="d-flex mb-2">
+                    <div>
+                        <strong>{jsp:translate(key: 'returnDate')}:&nbsp;</strong>
+                        <span class="return-date">Return date</span>
+                    </div>
+                    <div class="ms-3">
+                        <strong>{jsp:translate(key: 'returnTime')}:</strong>
+                        <span class="return-time">Return time</span>
+                    </div>
+                </div>
+                <div class="d-flex mb-2">
+                    <strong class="text-start">{jsp:translate(key: 'pickupAndReturnLocation')}:&nbsp;</strong>
+                    <span class="location-det text-start"> location</span>
+                </div>
+                <div class="d-flex mb-2">
+                    <strong>{jsp:translate(key: 'rentalDuration')}:&nbsp;</strong>
+                    <span class="rental-duration"> duration</span>
+                </div>
+                <div class="d-flex mb-2">
+                    <strong>{jsp:translate(key: 'totalAmount')}:&nbsp;</strong>
+                    <span class="total-amount">amount</span>
+                </div>
+                <div class="d-flex mb-2">
+                    <strong>{jsp:translate(key: 'host')}:&nbsp;</strong>
+                    <span class="host">host</span>
+                </div>
+                <div class="d-flex mb-2">
+                    <strong>{jsp:translate(key: 'guest')}:&nbsp;</strong>
+                    <span class="guest">guest</span>
+                </div>
+            </div>
+            <div class="modal-footer" id="bookingDetailModalFooter">
+                <button type="button" class="secondary-btn text-capitalize" data-bs-dismiss="modal">
+                    {jsp:translate(key: 'close')}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

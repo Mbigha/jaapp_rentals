@@ -1,0 +1,8 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          finishersDefinition:
+            StoreListCarFormData:
+              implementationClassName: 'Jaapp\JaappRentals\Domain\Finishers\StoreListCarFormDataFinisher'
